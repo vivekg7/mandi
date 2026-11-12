@@ -1,0 +1,134 @@
+# Roadmap
+
+What to build next, in order, and why. As of 2026-11-12 (app v1.0). "Done"
+means built and in the working tree, not yet released.
+
+The order weighs how much an item helps a farmer or trader against how much it
+costs to build. Everything here keeps the app's promises: **no ads, no tracking,
+no analytics, no account, no server beyond the static files on the `data`
+branch**, and no permission that isn't plainly needed. If an idea breaks one of
+those promises, it doesn't ship.
+
+**Priority:** P1 next, P2 after that, P3 when there is time.
+**Size:** S = a day or less, M = a few days, L = needs pipeline or data-format
+work as well as app work.
+
+| #   | Item                                         | Area     | Priority | Size | Status     |
+| --- | -------------------------------------------- | -------- | -------- | ---- | ---------- |
+| 1   | Translate the interface, Hindi first         | Language | P1       | M    | Hindi done |
+| 2   | In-app language picker                       | Language | P1       | S    | Done       |
+| 3   | Commodity names in the state's language      | Language | P2       | M    | Planned    |
+| 4   | Romanised search (`pyaz`, `aloo`)            | Language | P1       | S    | Done       |
+| 5   | State and district names in Hindi            | Language | P3       | M    | Planned    |
+| 6   | "Where should I sell?" comparison            | Feature  | P1       | S    | Done       |
+| 7   | Sort search results by price                 | Feature  | P1       | S    | Done       |
+| 8   | MSP reference and below-MSP flag             | Feature  | P1       | S    | Done       |
+| 9   | Local price alerts                           | Feature  | P2       | M    | Planned    |
+| 10  | Share a price to WhatsApp                    | Feature  | P1       | S    | Done       |
+| 11  | Home-screen widget                           | Feature  | P2       | M    | Planned    |
+| 12  | A year of history                            | Feature  | P3       | L    | Planned    |
+| 13  | Useful first launch (home district)          | UI/UX    | P1       | M    | Done       |
+| 14  | Filter and group a market's commodities      | UI/UX    | P1       | S    | Done       |
+| 15  | Readable trend chart                         | UI/UX    | P1       | S    | Done       |
+| 16  | Large-text pass                              | UI/UX    | P2       | S    | Planned    |
+| 17  | Voice search                                 | UI/UX    | P2       | S    | Planned    |
+| 18  | Per-commodity files so search downloads less | Data     | P3       | L    | Planned    |
+| 19  | Publish on F-Droid                           | Reach    | P2       | S    | Planned    |
+
+## Language
+
+Most of the people the app is for don't read English comfortably. Today the
+interface is English only (`app/src/main/res/values/strings.xml`, with no
+`values-*` translations), and Hindi appears only in the 77 commodity names in
+`core/CommodityNames.kt`. This is the biggest single barrier.
+
+1. **Translate the interface.** Start with Hindi, then Marathi, Gujarati,
+   Punjabi, Telugu, Kannada, Tamil and Bengali, the languages of the states that
+   report the most rows. `strings.xml` holds only about 60 strings, so each
+   language is a small, contained job. A native speaker should review machine
+   translations before they ship. A wrong word in a price app costs trust.
+2. **In-app language picker.** Many phones are set to English even when the
+   user doesn't read it well, so the app can't rely on the system language.
+   Android's per-app language setting (`LocaleManager`, available from API 33,
+   with a locale config on API 31–32) lets the user choose a language without
+   changing the whole phone.
+3. **Commodity names in the state's language.** Show Tamil next to the English
+   name in Tamil Nadu and Marathi in Maharashtra, not Hindi everywhere. This
+   extends `CommodityNames` from one map to one map per language.
+4. **Romanised search.** `CommodityNames.matches` only does substring matching on
+   the English and Devanagari names, so `pyaj`, `pyaz`, `aloo`, `tamatar` or
+   `lahsun` find nothing. A table of common spellings fixes this cheaply, and it
+   is how people actually type on an English keyboard.
+5. **State and district names in Hindi.** Lower priority because the English
+   names are mostly recognisable already. This needs a curated table, since the
+   upstream data is English only.
+
+## Features
+
+6. **"Where should I sell?"** On the detail screen, list the same commodity,
+   variety and grade at other markets in the same district and state, sorted by
+   modal price. A farmer's real question isn't "what is the price here" but
+   "where do I get the most". The state file is already on the device, so this
+   needs no new data.
+7. **Sort search results by price.** `Search.kt` sorts by commodity, then date,
+   then state and market alphabetically. A seller wants the highest price first
+   and a buyer the lowest. Offer a sort toggle (highest, lowest, latest).
+8. **MSP reference.** For crops with a Minimum Support Price (wheat, paddy,
+   pulses, oilseeds, cotton), show the current MSP and flag a mandi price below
+   it. It's a small yearly table bundled in the app, citing the government press
+   release it came from, and it gives the farmer a fair-price baseline.
+9. **Local price alerts.** WorkManager checks the published files after each
+   pipeline run (10:30, 13:30, 16:30 and 19:30 IST) and notifies when a starred
+   price crosses a level the user set, or moves more than some percentage. The
+   check runs on the phone, so there's no server and nothing about the user
+   leaves the device. It needs the notification permission, which is asked for
+   only when the user sets up an alert.
+10. **Share a price.** In rural India, prices travel by WhatsApp forward. A share
+    button sends a short text through the system share sheet: commodity, market,
+    price, date, "via Mandi". No permission is needed, and it spreads the app.
+11. **Home-screen widget** (Glance) for starred prices, so people can see them
+    without opening the app.
+12. **A year of history.** Thirty days can't show seasonal patterns. Weekly
+    averages kept for a year would barely grow the files and would allow "same
+    time last year". This needs a new history file in the pipeline and a
+    data-format version bump (see [data-format.md](data-format.md)).
+
+## UI/UX
+
+13. **Useful first launch.** On first launch the home screen is empty, with two
+    identical "Browse markets" buttons. Instead, ask once for the user's state
+    and district, then show "Today in your district": the main crops at nearby
+    markets, with favourites above them. Use the chosen state as the default
+    search filter in place of the current guess (`MandiViewModel.homeState`,
+    which counts favourites).
+14. **Filter and group a market's commodities.** `MarketScreen` shows every
+    commodity in one flat alphabetical list. A filter box, plus groups
+    (vegetables, fruits, grains, pulses, oilseeds, spices), makes a big market
+    usable.
+15. **Readable trend chart.** The 30-day line has no price scale and can't be
+    inspected. Add a few price labels and tap or drag to see one day's price.
+16. **Large-text pass.** Many users are older and run large system fonts. Check
+    every screen at 150–200% font scale, especially the price column in search
+    results.
+17. **Voice search.** Add a mic button that starts the system speech recogniser
+    (`RecognizerIntent`) in the app's language. The recogniser runs in its own
+    process, so the app needs no microphone permission.
+
+## Data and reach
+
+18. **Per-commodity files.** Search downloads every state's file. On a 2G
+    connection that's slow, so the pipeline would also publish one small file
+    per commodity for search to fetch instead. This needs a data-format
+    addition.
+19. **F-Droid.** The fastlane metadata layout F-Droid reads is already in
+    `fastlane/metadata/android/en-US/`. What's left is the inclusion request and
+    a reproducible build check. It reaches exactly the privacy-minded audience
+    this app is built for.
+
+## Rejected for now
+
+- **"Markets near me" by GPS.** It would add the location permission to an app
+  whose pitch is that it asks for almost nothing. A home district chosen once
+  (item 13) covers most of the need.
+- **Arrival quantities.** The data.gov.in resource only has min, max and modal
+  prices, not tonnage, so there's nothing to show.

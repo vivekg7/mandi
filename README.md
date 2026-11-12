@@ -42,6 +42,8 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
 - Hindi names next to common commodities.
 - Material You colours, dark theme, Android 12+.
 
+What comes next, and why, is in [docs/roadmap.md](docs/roadmap.md).
+
 ## Permissions
 
 | Permission | Why                                                                                                                |
