@@ -12,6 +12,8 @@ import androidx.lifecycle.viewModelScope
 import com.crylo.mandi.core.Area
 import com.crylo.mandi.core.AreaCommodity
 import com.crylo.mandi.core.AreaSummary
+import com.crylo.mandi.core.CommodityData
+import com.crylo.mandi.core.CommodityList
 import com.crylo.mandi.core.MandiIndex
 import com.crylo.mandi.core.PriceRow
 import com.crylo.mandi.core.Search
@@ -24,8 +26,12 @@ import com.crylo.mandi.data.Favourites
 import com.crylo.mandi.data.HomeArea
 import com.crylo.mandi.data.MandiRepository
 import com.crylo.mandi.ui.widget.MandiWidget
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
 import java.time.LocalDate
@@ -75,7 +81,31 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
 
     var query by mutableStateOf("")
         private set
-    var searchLoading by mutableStateOf(false)
+
+    /** True while search is waiting to download, or downloading, what the query needs. */
+    val searchLoading: Boolean get() = searchWaiting || searchDownloads > 0
+    private var searchWaiting by mutableStateOf(false)
+    private var searchDownloads by mutableIntStateOf(0)
+    private var searchWait: Job? = null
+
+    /**
+     * The list of per-commodity files, which search fetches when it opens. Null until then,
+     * and when the data branch has none (it predates them) or the phone is offline with none
+     * saved: search then reads every state file, as it did before these files existed.
+     */
+    private var commodityList by mutableStateOf<CommodityList?>(null)
+
+    /** The index stamp [commodityList] was last asked for at, whatever came of it; see [loadCommodityList]. */
+    private var commodityListAskedFor: String? = null
+    private var commodityListAsked = false
+    private var commodityListLoad: Deferred<CommodityList?>? = null
+
+    /** Commodity files search has loaded, by slug. */
+    private val commodityFiles = mutableStateMapOf<String, CommodityData>()
+    private val loadingCommodities = mutableSetOf<String>()
+
+    /** Changes whenever search has new commodity data, so the screen knows to search again. */
+    var searchData by mutableIntStateOf(0)
         private set
 
     /** The state search is narrowed to, by slug; `null` is all India. */
@@ -112,7 +142,9 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
             }
             Screen.Search -> {
                 if (!searchStatePicked) searchState = homeState()
-                if (query.isNotBlank()) loadAllStates()
+                // Now, even with no query: the commodity list is what tells the first keystrokes
+                // which files to fetch.
+                loadSearchData(wait = false)
             }
             else -> Unit
         }
@@ -133,6 +165,8 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
                 index = loaded.value
                 offline = loaded.offline
                 failed = false
+                // Online again, or a new run: a list that couldn't be had is worth asking for again.
+                if (!loaded.offline && commodityList == null) commodityListAsked = false
                 // States already opened, every state that holds a favourite, and the home
                 // state, whose markets the home screen summarises.
                 val slugs = (states.keys + histories.keys + favourites.map { it.stateSlug } + listOfNotNull(homeArea?.stateSlug))
@@ -234,7 +268,19 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
         searchState = homeState()
     }
 
-    fun rowFor(key: SeriesKey): PriceRow? = states[key.stateSlug]?.find(key)
+    /**
+     * The state file's row. Until that file arrives, as when a search result is opened before
+     * its state has been loaded, the same row from the commodity file search read it from.
+     */
+    fun rowFor(key: SeriesKey): PriceRow? {
+        states[key.stateSlug]?.let { return it.find(key) }
+        return commodityFiles.values.firstNotNullOfOrNull { it.find(key) }
+    }
+
+    /** Every commodity name search knows of, for matching what the voice recogniser heard. */
+    fun knownCommodities(): Set<String> =
+        states.values.flatMapTo(HashSet()) { state -> state.rows.map { it.key.commodity } }
+            .apply { commodityList?.commodities?.mapTo(this) { it.name } }
 
     fun historyFor(key: SeriesKey): List<Double?> = histories[key.stateSlug]?.valuesFor(key).orEmpty()
 
@@ -243,27 +289,119 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
     fun updateQuery(text: String) {
         if (text.trim() != query.trim()) searchLimit = SEARCH_PAGE
         query = text
-        if (text.isNotBlank()) loadAllStates()
+        loadSearchData(wait = true)
     }
 
-    /** Commodity search is all-India, so it needs every state file (small, and cached). */
-    private fun loadAllStates() {
-        val all = index?.states?.map { it.slug } ?: return
-        val missing = all.filter { states[it]?.generated != generatedFor(it) }
-        if (missing.isEmpty() || searchLoading) return
-        viewModelScope.launch {
-            searchLoading = true
-            try {
-                missing.map { async { loadState(it) } }.awaitAll()
-            } finally {
-                searchLoading = false
+    /**
+     * Downloads what the query needs: the files of the commodities it matches, or, without
+     * those files, every state's file.
+     *
+     * While the user is typing, the download waits for a pause ([SEARCH_WAIT_MS]). Each
+     * prefix of a word matches different commodities ("on" matches 17, from coconut to
+     * water melon, where "onion" matches two), and on 2G fetching every prefix's files would
+     * cost more than the one search asked for. A two-letter query someone stops at still
+     * loads, so [Search.MIN_QUERY] means what it did. Only the wait is cancelled by the next
+     * keystroke; a download that has started is finished and saved.
+     */
+    private fun loadSearchData(wait: Boolean) {
+        searchWait?.cancel()
+        searchWaiting = false
+        if (!searchNeedsDownload()) return
+        // The first letter downloads at once when there are no commodity files, as before.
+        val waitFirst = wait && query.trim().length >= Search.MIN_QUERY
+        searchWaiting = waitFirst
+        searchWait = viewModelScope.launch {
+            if (waitFirst) delay(SEARCH_WAIT_MS)
+            searchWaiting = false
+            val q = query
+            viewModelScope.launch {
+                searchDownloads++
+                try {
+                    fetchSearchData(q)
+                } finally {
+                    searchDownloads--
+                }
             }
         }
     }
 
+    /** False when everything the query needs is loaded and current, so typing on costs nothing. */
+    private fun searchNeedsDownload(): Boolean {
+        if (!commodityListAsked || commodityListAskedFor != index?.generated) return true
+        val list = commodityList
+            ?: return query.isNotBlank() && index?.states?.any { states[it.slug]?.generated != generatedFor(it.slug) } == true
+        return Search.filesFor(list, query).any { commodityFiles[it]?.generated != list.generated }
+    }
+
+    private suspend fun fetchSearchData(query: String) {
+        val list = loadCommodityList()
+        if (list == null) {
+            if (query.isNotBlank()) loadAllStates()
+            return
+        }
+        val loaded = coroutineScope {
+            Search.filesFor(list, query).map { async { loadCommodity(it, list.generated) } }.awaitAll()
+        }
+        // A file that couldn't be had (offline with no saved copy): the same rows are in the
+        // state files, which Search.rows falls back to.
+        if (false in loaded) loadAllStates()
+    }
+
+    /**
+     * The commodity list for the current index, asked for once per index stamp. A data branch
+     * from before these files answers 404; asking again on every keystroke would only repeat
+     * that, so search reads state files until a new run or a refresh that goes through.
+     */
+    private suspend fun loadCommodityList(): CommodityList? {
+        val stamp = index?.generated
+        if (commodityListAsked && commodityListAskedFor == stamp) return commodityList
+        // Opening search and the first keystrokes can both ask before the first answer is back.
+        commodityListLoad?.takeIf { it.isActive }?.let { return it.await() }
+        val load = viewModelScope.async {
+            try {
+                val loaded = repository.commodityList(stamp)
+                if (loaded.offline) offline = true
+                commodityList = loaded.value
+                searchData++
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                // Keeps a list already loaded for an earlier stamp: its files are still good to read.
+            }
+            commodityListAsked = true
+            commodityListAskedFor = stamp
+            commodityList
+        }
+        commodityListLoad = load
+        return load.await()
+    }
+
+    /** True when the file is loaded (or being loaded by another search); false when it can't be had. */
+    private suspend fun loadCommodity(slug: String, generated: String): Boolean {
+        if (commodityFiles[slug]?.generated == generated || !loadingCommodities.add(slug)) return true
+        return try {
+            val loaded = repository.commodity(slug, generated)
+            commodityFiles[slug] = loaded.value
+            searchData++
+            if (loaded.offline) offline = true
+            true
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            false
+        } finally {
+            loadingCommodities.remove(slug)
+        }
+    }
+
+    /** Without commodity files, search needs every state's file (cached until the next run). */
+    private suspend fun loadAllStates() {
+        val all = index?.states?.map { it.slug } ?: return
+        val missing = all.filter { states[it]?.generated != generatedFor(it) }
+        coroutineScope { missing.map { async { loadState(it) } }.awaitAll() }
+    }
+
     fun searchResults(): SearchResult =
         Search.run(
-            states.values.asSequence().flatMap { it.rows.asSequence() },
+            Search.rows(commodityList, commodityFiles, states.values, query),
             query,
             searchState,
             searchLimit,
@@ -301,5 +439,8 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
 
     private companion object {
         const val SEARCH_PAGE = 300
+
+        /** A pause in typing, long enough to skip the letters of a word typed in one go. */
+        const val SEARCH_WAIT_MS = 400L
     }
 }

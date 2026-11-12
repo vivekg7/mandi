@@ -81,6 +81,44 @@ object Search {
         return within.thenByDescending { it.arrival }.then(TIES)
     }
 
+    /**
+     * The commodity files a search for [query] needs: those of every commodity it matches, by
+     * the same rule [run] filters rows with, so no matching row can be in a file left out.
+     * Empty below [MIN_QUERY], where [run] finds nothing anyway.
+     */
+    fun filesFor(list: CommodityList, query: String): Set<String> {
+        val q = query.trim()
+        if (q.length < MIN_QUERY) return emptySet()
+        return list.commodities.filter { CommodityNames.matches(it.name, q) }.mapTo(LinkedHashSet()) { it.slug }
+    }
+
+    /**
+     * The rows to search: each matching commodity's own file where it is loaded, and the
+     * loaded state files' rows for the rest.
+     *
+     * Search only needs the commodities that match, and their files together are a few
+     * per cent of every state's (see docs/data-format.md). Until a file arrives, or when it
+     * can't be had (an older data branch has none, or the phone is offline with nothing
+     * saved), the same rows come from whichever state files are loaded, as they did before
+     * these files existed. A commodity's rows come from one source only, so none is counted
+     * twice, and both sources hold the same rows, so the result is the same either way.
+     *
+     * [files] are by slug; [list] null means there are no commodity files to use.
+     */
+    fun rows(
+        list: CommodityList?,
+        files: Map<String, CommodityData>,
+        states: Collection<StateData>,
+        query: String,
+    ): Sequence<PriceRow> {
+        val fromFiles = list?.let { filesFor(it, query) }.orEmpty().filter { it in files }.toSet()
+        val fromStates = states.asSequence().flatMap { it.rows.asSequence() }
+        if (fromFiles.isEmpty()) return fromStates
+        val covered = HashMap<String, Boolean>()
+        return fromFiles.asSequence().flatMap { files.getValue(it).rows.asSequence() } +
+            fromStates.filter { row -> !covered.getOrPut(row.key.commodity) { list?.slugOf(row.key.commodity) in fromFiles } }
+    }
+
     fun run(
         rows: Sequence<PriceRow>,
         query: String,

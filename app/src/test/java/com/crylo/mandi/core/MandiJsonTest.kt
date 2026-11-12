@@ -2,6 +2,7 @@ package com.crylo.mandi.core
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Test
 import java.time.LocalDate
 
@@ -60,6 +61,40 @@ class MandiJsonTest {
     @Test(expected = MandiJson.FormatException::class)
     fun rejectsGarbage() {
         MandiJson.parseIndex("<html>404</html>")
+    }
+
+    @Test
+    fun parsesCommodityList() {
+        val list = MandiJson.parseCommodityList(
+            """{"v":1,"generated":"g","commodities":[["Bitter gourd","bitter-gourd"],["Onion","onion"],["broken"]]}""",
+        )
+        assertEquals("g", list.generated)
+        assertEquals(listOf(CommodityEntry("Bitter gourd", "bitter-gourd"), CommodityEntry("Onion", "onion")), list.commodities)
+        assertEquals("onion", list.slugOf("Onion"))
+        assertNull(list.slugOf("Wheat"))
+    }
+
+    @Test
+    fun parsesCommodityRowsAsStateRowsWithTheirState() {
+        val row = """"Nashik","Lasalgaon","Onion","Red","FAQ","2026-11-10",1800,2400,2200,"2026-11-09",2100"""
+        val commodity = MandiJson.parseCommodity(
+            """{"v":1,"generated":"g","rows":[["Maharashtra",$row],["","x"],["Goa"]]}""",
+        )
+        val state = MandiJson.parseState("""{"v":1,"state":"Maharashtra","generated":"g","rows":[[$row]]}""")
+        assertEquals(state.rows, commodity.rows)
+        assertEquals("g", commodity.generated)
+    }
+
+    @Test
+    fun commodityFilesHaveTheirOwnVersion() {
+        // A future commodity layout must not make the app misread it, nor touch the state files.
+        assertThrows(MandiJson.FormatException::class.java) {
+            MandiJson.parseCommodityList("""{"v":2,"generated":"g","commodities":[]}""")
+        }
+        assertThrows(MandiJson.FormatException::class.java) {
+            MandiJson.parseCommodity("""{"v":2,"generated":"g","rows":[]}""")
+        }
+        assertThrows(MandiJson.FormatException::class.java) { MandiJson.parseCommodity("404: Not Found") }
     }
 
     @Test

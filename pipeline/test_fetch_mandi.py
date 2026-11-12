@@ -168,5 +168,102 @@ class PipelineTest(unittest.TestCase):
         self.assertFalse((self.out / "states/goa.json").exists())
 
 
+class CommodityFilesTest(unittest.TestCase):
+    """The per-commodity files search reads instead of every state file."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.out = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def load(self, relative):
+        return json.loads((self.out / relative).read_text(encoding="utf-8"))
+
+    RECORDS = (
+        record(),
+        record(market="Agra", commodity="Onion", variety="Red"),
+        record(state="Goa", district="North Goa", market="Mapusa", commodity="Onion"),
+        record(
+            state="Goa", district="North Goa", market="Mapusa", commodity="Bottle gourd"
+        ),
+    )
+
+    def test_shapes(self):
+        fm.run(self.out, self.RECORDS, NOW)
+        listing = self.load("commodities.json")
+        self.assertEqual(listing["v"], 1)
+        self.assertEqual(listing["generated"], self.load("index.json")["generated"])
+        self.assertEqual(
+            listing["commodities"],
+            [["Bottle gourd", "bottle-gourd"], ["Onion", "onion"], ["Wheat", "wheat"]],
+        )
+        onion = self.load("commodities/onion.json")
+        self.assertEqual(onion["v"], 1)
+        self.assertEqual(
+            onion["rows"][0],
+            ["Goa", "North Goa", "Mapusa", "Onion", "Dara", "FAQ", "2026-11-10"]
+            + [2400, 2500, 2450, None, None],
+        )
+        self.assertEqual([r[0] for r in onion["rows"]], ["Goa", "Uttar Pradesh"])
+
+    def test_rows_are_the_state_rows_with_the_state_in_front(self):
+        fm.run(self.out, self.RECORDS, NOW)
+        fm.run(self.out, [record(modal_price="2500")], NOW)  # adds a previous price
+        from_states = sorted(
+            [state["name"], *row]
+            for state in self.load("index.json")["states"]
+            for row in self.load(f"states/{state['slug']}.json")["rows"]
+        )
+        listing = self.load("commodities.json")["commodities"]
+        from_commodities = sorted(
+            row
+            for slug in {slug for _, slug in listing}
+            for row in self.load(f"commodities/{slug}.json")["rows"]
+        )
+        self.assertEqual(from_commodities, from_states)
+        # Every name in the state files is listed, so search can find its file.
+        self.assertEqual({name for name, _ in listing}, {r[3] for r in from_states})
+
+    def test_names_that_slugify_alike_share_a_file(self):
+        fm.run(
+            self.out,
+            [
+                record(commodity="Bhindi(Ladies Finger)"),
+                record(market="Agra", commodity="Bhindi (Ladies Finger)"),
+            ],
+            NOW,
+        )
+        listing = self.load("commodities.json")["commodities"]
+        self.assertEqual({slug for _, slug in listing}, {"bhindi-ladies-finger"})
+        self.assertEqual(len(listing), 2)
+        rows = self.load("commodities/bhindi-ladies-finger.json")["rows"]
+        self.assertEqual(len(rows), 2)
+
+    def test_a_name_without_letters_still_gets_a_file(self):
+        slug = fm.commodity_slug("चना")
+        self.assertTrue(slug.startswith("c-"))
+        self.assertEqual(slug, fm.commodity_slug("चना"))
+
+    def test_files_of_commodities_no_longer_reported_are_removed(self):
+        fm.run(self.out, [record(arrival_date="01/10/2026", commodity="Old")], NOW)
+        self.assertTrue((self.out / "commodities/old.json").exists())
+        fm.run(self.out, [record()], NOW)
+        self.assertFalse((self.out / "commodities/old.json").exists())
+        self.assertTrue((self.out / "commodities/wheat.json").exists())
+
+    def test_the_files_installed_apps_read_are_unchanged(self):
+        # v1.0 reads these; the commodity files are only added beside them.
+        fm.run(self.out, self.RECORDS, NOW)
+        index = self.load("index.json")
+        self.assertEqual(set(index), {"v", "generated", "source", "states"})
+        self.assertEqual(index["v"], 1)
+        state = self.load("states/goa.json")
+        self.assertEqual(set(state), {"v", "state", "generated", "rows"})
+        self.assertEqual(state["v"], 1)
+        self.assertEqual({len(r) for r in state["rows"]}, {11})
+
+
 if __name__ == "__main__":
     unittest.main()

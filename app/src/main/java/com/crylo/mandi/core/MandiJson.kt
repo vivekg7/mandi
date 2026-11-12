@@ -18,6 +18,13 @@ import java.time.LocalDate
 object MandiJson {
     const val SUPPORTED_VERSION = 1
 
+    /**
+     * The commodity files (`commodities.json`, `commodities/<slug>.json`) carry their own
+     * version, separate from the state files', so their layout can change without touching
+     * the files every installed app reads. An unknown one makes search read state files.
+     */
+    const val COMMODITY_VERSION = 1
+
     class FormatException(message: String) : Exception(message)
 
     fun parseIndex(text: String): MandiIndex {
@@ -38,20 +45,44 @@ object MandiJson {
     fun parseState(text: String): StateData {
         val root = parseRoot(text)
         val state = root.string("state")
+        val rows = root.array("rows").mapNotNull { element -> priceRow(state, element as? JsonArray, 0) }
+        return StateData(state, root.string("generated"), rows)
+    }
+
+    /** The list of commodity files: `[name, slug]` pairs. */
+    fun parseCommodityList(text: String): CommodityList {
+        val root = parseRoot(text, COMMODITY_VERSION)
+        val commodities = root.array("commodities").mapNotNull { element ->
+            val c = element as? JsonArray ?: return@mapNotNull null
+            if (c.size < 2) return@mapNotNull null
+            CommodityEntry(c.text(0), c.text(1)).takeIf { it.name.isNotEmpty() && it.slug.isNotEmpty() }
+        }
+        return CommodityList(root.string("generated"), commodities)
+    }
+
+    /** A commodity file: state file rows with the state name put in front. */
+    fun parseCommodity(text: String): CommodityData {
+        val root = parseRoot(text, COMMODITY_VERSION)
         val rows = root.array("rows").mapNotNull { element ->
             val r = element as? JsonArray ?: return@mapNotNull null
-            if (r.size < 11) return@mapNotNull null
-            PriceRow(
-                key = SeriesKey(state, r.text(0), r.text(1), r.text(2), r.text(3), r.text(4)),
-                arrival = date(r.text(5)) ?: return@mapNotNull null,
-                min = r.number(6) ?: return@mapNotNull null,
-                max = r.number(7) ?: return@mapNotNull null,
-                modal = r.number(8) ?: return@mapNotNull null,
-                previousDate = date(r.text(9)),
-                previousModal = r.number(10),
-            )
+            if (r.isEmpty()) return@mapNotNull null
+            priceRow(r.text(0).ifEmpty { return@mapNotNull null }, r, 1)
         }
-        return StateData(state, root.string("generated"), rows)
+        return CommodityData(root.string("generated"), rows)
+    }
+
+    /** A state file row, read from position [at] on; null if it is short or a price is missing. */
+    private fun priceRow(state: String, r: JsonArray?, at: Int): PriceRow? {
+        if (r == null || r.size < at + 11) return null
+        return PriceRow(
+            key = SeriesKey(state, r.text(at), r.text(at + 1), r.text(at + 2), r.text(at + 3), r.text(at + 4)),
+            arrival = date(r.text(at + 5)) ?: return null,
+            min = r.number(at + 6) ?: return null,
+            max = r.number(at + 7) ?: return null,
+            modal = r.number(at + 8) ?: return null,
+            previousDate = date(r.text(at + 9)),
+            previousModal = r.number(at + 10),
+        )
     }
 
     fun parseHistory(text: String): StateHistory {
@@ -68,7 +99,7 @@ object MandiJson {
         return StateHistory(root.string("generated"), days, series)
     }
 
-    private fun parseRoot(text: String): JsonObject {
+    private fun parseRoot(text: String, supported: Int = SUPPORTED_VERSION): JsonObject {
         val root = try {
             Json.parseToJsonElement(text).jsonObject
         } catch (e: IllegalArgumentException) {
@@ -76,7 +107,7 @@ object MandiJson {
         }
         val version = (root["v"] as? JsonPrimitive)?.intOrNull
         // A newer pipeline may change the row layout; refuse rather than misread prices.
-        if (version != SUPPORTED_VERSION) throw FormatException("unsupported format version $version")
+        if (version != supported) throw FormatException("unsupported format version $version")
         return root
     }
 

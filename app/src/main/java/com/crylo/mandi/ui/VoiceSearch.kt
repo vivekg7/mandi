@@ -42,10 +42,11 @@ fun VoiceSearchButton(vm: MandiViewModel) {
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode != Activity.RESULT_OK) return@rememberLauncherForActivityResult
         val heard = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS).orEmpty()
-        // Whatever is loaded now: often only the home state before the first search, which
-        // still holds the common crops. With no match the first guess is still used, cleaned.
-        val commodities = vm.states.values.flatMapTo(HashSet()) { state -> state.rows.map { it.key.commodity } }
-        val query = VoiceQuery.best(heard, commodities) ?: return@rememberLauncherForActivityResult
+        // Whatever is loaded now: the commodity list search fetched on opening, which names
+        // every crop, or without it the loaded states (often only the home state before the
+        // first search, which still holds the common crops). With no match the first guess
+        // is still used, cleaned.
+        val query = VoiceQuery.best(heard, vm.knownCommodities()) ?: return@rememberLauncherForActivityResult
         vm.updateQuery(query)
         // The keyboard would cover half of the results that were just asked for.
         focus.clearFocus()

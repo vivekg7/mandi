@@ -68,6 +68,25 @@ data class StateData(val name: String, val generated: String, val rows: List<Pri
     fun find(key: SeriesKey): PriceRow? = rows.firstOrNull { it.key == key }
 }
 
+/** A commodity's name as the rows spell it, and the slug of the file that holds its rows. */
+data class CommodityEntry(val name: String, val slug: String)
+
+/**
+ * Every commodity in the published data, so search can tell which files to fetch from the
+ * query alone. Its [generated] stamp is what the commodity files are checked against, the
+ * way state files are checked against the index's.
+ */
+data class CommodityList(val generated: String, val commodities: List<CommodityEntry>) {
+    private val slugs by lazy { commodities.associate { it.name to it.slug } }
+
+    fun slugOf(commodity: String): String? = slugs[commodity]
+}
+
+/** One commodity's rows from every state (the state files' rows, regrouped). */
+data class CommodityData(val generated: String, val rows: List<PriceRow>) {
+    fun find(key: SeriesKey): PriceRow? = rows.firstOrNull { it.key == key }
+}
+
 /** Modal prices per day for every series of one state; `null` where a market did not report. */
 data class StateHistory(
     val generated: String,

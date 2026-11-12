@@ -1,5 +1,7 @@
 package com.crylo.mandi.data
 
+import com.crylo.mandi.core.CommodityData
+import com.crylo.mandi.core.CommodityList
 import com.crylo.mandi.core.MandiIndex
 import com.crylo.mandi.core.MandiJson
 import com.crylo.mandi.core.StateData
@@ -29,6 +31,8 @@ class MandiRepository(
 ) {
     private val states = mutableMapOf<String, StateData>()
     private val histories = mutableMapOf<String, StateHistory>()
+    private val commodityLists = mutableMapOf<String, CommodityList>()
+    private val commodities = mutableMapOf<String, CommodityData>()
 
     /** Always tries the network: the index is what tells us whether anything changed. */
     suspend fun index(): Loaded<MandiIndex> = load("index.json", MandiJson::parseIndex)
@@ -51,6 +55,18 @@ class MandiRepository(
 
     suspend fun history(slug: String, generated: String?): Loaded<StateHistory> =
         cachedOrLoad(histories, "history/$slug.json", slug, generated, { it.generated }, MandiJson::parseHistory)
+
+    /**
+     * The list of commodity files, checked against the index's stamp as a state file is.
+     * Fetched when search opens rather than folded into the index, which every refresh and
+     * the background price check download; most of those never search.
+     */
+    suspend fun commodityList(generated: String?): Loaded<CommodityList> =
+        cachedOrLoad(commodityLists, "commodities.json", "", generated, { it.generated }, MandiJson::parseCommodityList)
+
+    /** One commodity's rows from every state, checked against the commodity list's stamp. */
+    suspend fun commodity(slug: String, generated: String?): Loaded<CommodityData> =
+        cachedOrLoad(commodities, "commodities/$slug.json", slug, generated, { it.generated }, MandiJson::parseCommodity)
 
     private suspend fun <T> cachedOrLoad(
         memory: MutableMap<String, T>,

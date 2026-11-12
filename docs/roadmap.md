@@ -32,7 +32,7 @@ work as well as app work.
 | 15  | Readable trend chart                         | UI/UX    | P1       | S    | Done                                    |
 | 16  | Large-text pass                              | UI/UX    | P2       | S    | Done                                    |
 | 17  | Voice search                                 | UI/UX    | P2       | S    | Done                                    |
-| 18  | Per-commodity files so search downloads less | Data     | P3       | L    | Planned                                 |
+| 18  | Per-commodity files so search downloads less | Data     | P3       | L    | Done                                    |
 | 19  | Publish on F-Droid                           | Reach    | P2       | S    | Planned                                 |
 
 ## Language
@@ -141,7 +141,18 @@ barrier.
 18. **Per-commodity files.** Search downloads every state's file. On a 2G
     connection that's slow, so the pipeline would also publish one small file
     per commodity for search to fetch instead. This needs a data-format
-    addition.
+    addition. _Done:_ the pipeline also writes `commodities.json` (every
+    commodity name and its file) and `commodities/<slug>.json` (that
+    commodity's rows from every state), with their own format version. The
+    state files are unchanged, so v1.0 keeps working. Search matches the query
+    against the list, fetches the matching files in parallel and caches them;
+    a first search for onion now downloads 9.6 KB gzipped instead of 99 KB
+    (62 KB raw instead of 1.15 MB), tomato 8.3 KB, and "gourd", which matches
+    nine gourds, 15.7 KB. Where the files are missing (the data branch until
+    the pipeline runs this code) or can't be had offline, search reads the
+    state files as before, with the same results. Downloads wait for a pause
+    in typing, so the letters of a word don't each fetch their own matches.
+    Details and measurements in [data-format.md](data-format.md).
 19. **F-Droid.** The fastlane metadata layout F-Droid reads is already in
     `fastlane/metadata/android/en-US/`. What's left is the inclusion request and
     a reproducible build check. It reaches exactly the privacy-minded audience

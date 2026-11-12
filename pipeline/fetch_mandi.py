@@ -12,6 +12,8 @@ Output layout (all inside ``--out``)::
     index.json            states with row counts and their latest arrival date
     states/<slug>.json    latest price per series, with the previous day's modal
     history/<slug>.json   up to HISTORY_DAYS of modal prices per series
+    commodities.json      every commodity name with the slug of its file
+    commodities/<slug>.json  one commodity's rows from every state, for search
 
 A *series* is one (district, market, commodity, variety, grade) combination.
 
@@ -28,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import math
 import os
@@ -45,6 +48,10 @@ PAGE_SIZE = 1000
 HISTORY_DAYS = 30
 LATEST_MAX_AGE_DAYS = 7
 FORMAT_VERSION = 1
+# The commodity files are versioned on their own: only search reads them, and
+# only app versions that know them, so their layout can change without bumping
+# (and breaking) the files every installed app reads.
+COMMODITY_FORMAT_VERSION = 1
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 USER_AGENT = "Mandi/1.0"
 
@@ -345,12 +352,54 @@ def build_outputs(states: dict[str, dict], generated: str) -> dict[str, dict]:
         "source": "data.gov.in resource " + RESOURCE_ID,
         "states": index_states,
     }
+    files.update(build_commodity_outputs(files, generated))
     return files
+
+
+def commodity_slug(name: str) -> str:
+    # slugify keeps only a-z and 0-9; a name with neither still needs a file name.
+    return slugify(name) or "c-" + hashlib.sha1(name.encode()).hexdigest()[:10]
+
+
+def build_commodity_outputs(files: dict[str, dict], generated: str) -> dict[str, dict]:
+    """Regroup the state files' rows by commodity, for search.
+
+    Search matches commodity names only, so with these it downloads the few
+    commodities that match instead of every state's file. Each row is a state
+    file's row with the state name put in front; nothing is recomputed, so the
+    two can never disagree. Names that slugify alike (upstream spelling drift
+    such as "Bhindi(Ladies Finger)" and "Bhindi (Ladies Finger)") share one
+    file, and the list maps each name to it.
+    """
+    by_slug: dict[str, list] = {}
+    slugs: dict[str, str] = {}
+    for path in sorted(files):
+        if not path.startswith("states/"):
+            continue
+        state_file = files[path]
+        for row in state_file["rows"]:
+            slug = slugs.setdefault(row[2], commodity_slug(row[2]))
+            by_slug.setdefault(slug, []).append([state_file["state"], *row])
+    outputs: dict[str, dict] = {
+        f"commodities/{slug}.json": {
+            "v": COMMODITY_FORMAT_VERSION,
+            "generated": generated,
+            # By state name, then the state file's own order.
+            "rows": sorted(rows, key=lambda r: r[0]),
+        }
+        for slug, rows in by_slug.items()
+    }
+    outputs["commodities.json"] = {
+        "v": COMMODITY_FORMAT_VERSION,
+        "generated": generated,
+        "commodities": [[name, slugs[name]] for name in sorted(slugs)],
+    }
+    return outputs
 
 
 def write_outputs(out: Path, files: dict[str, dict]) -> None:
     # Remove files of states that dropped out, so the branch mirrors the index.
-    for folder in ("states", "history"):
+    for folder in ("states", "history", "commodities"):
         for old in (out / folder).glob("*.json"):
             if f"{folder}/{old.name}" not in files:
                 old.unlink()

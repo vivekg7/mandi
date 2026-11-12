@@ -421,7 +421,7 @@ private fun SearchScreen(vm: MandiViewModel) {
             val atTop by remember {
                 derivedStateOf { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 }
             }
-            val results = remember(vm.query, vm.states.size, vm.index, vm.searchState, vm.searchSort, vm.searchLimit) {
+            val results = remember(vm.query, vm.states.size, vm.searchData, vm.index, vm.searchState, vm.searchSort, vm.searchLimit) {
                 vm.searchResults()
             }
             if (vm.query.trim().length >= Search.MIN_QUERY) {
@@ -431,7 +431,7 @@ private fun SearchScreen(vm: MandiViewModel) {
                     StateChips(vm, results)
                 }
             }
-            // States load one by one after the first keystrokes, and their rows sort in among
+            // Files load one by one after the first keystrokes, and their rows sort in among
             // the ones already shown, so new rows usually land above the first visible one. A
             // keyed list holds that row in place, which opened the results mid-list with no
             // hint that anything sat above. Stay pinned to the top unless the user has scrolled away.

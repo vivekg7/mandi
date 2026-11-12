@@ -95,8 +95,9 @@ talks to data.gov.in:
   previous output from the `data` branch, runs the fetch and pushes the result.
 - `pipeline/fetch_mandi.py` (Python standard library only) pages through the whole
   dataset and normalises names, dates and prices. It merges the result with the
-  previous run's files and writes compact JSON: an index, one file per state, and
-  a rolling 30-day history per state. The format is in
+  previous run's files and writes compact JSON: an index, one file per state, a
+  rolling 30-day history per state, and the same rows regrouped into one file
+  per commodity for search. The format is in
   [docs/data-format.md](docs/data-format.md).
 - The output is force-pushed as a single commit to the `data` branch. History
   lives inside the files, so keeping a commit per run would only make the
@@ -233,8 +234,14 @@ release.
   prices, and averaging them would be misleading.
 - **No database.** The app only shows the last published files, so the cache is
   just those files on disk. Favourites are a string set in SharedPreferences.
-- **Search is all-India.** It downloads every state's file once (they are small
-  and cached until the next pipeline run).
+- **Search is all-India, and downloads only what matches.** The pipeline also
+  publishes each commodity's rows from every state in a file of its own, and a
+  list of commodity names. Search matches the query against the list and fetches
+  just those files, in parallel and cached until the next run: a first search
+  for onion downloads 9.6 KB gzipped instead of every state's file (99 KB). Where
+  those files are missing or can't be had offline, it reads the state files, with
+  the same results. Measurements and fallback rules are in
+  [docs/data-format.md](docs/data-format.md#commodity-files-for-search).
 - **Search filters by state before it limits.** Results come 300 at a time, with
   "Showing 300 of N" and a button for more. Tamil Nadu reports more than half the
   rows for common vegetables, so a plain limit over the all-India list used to

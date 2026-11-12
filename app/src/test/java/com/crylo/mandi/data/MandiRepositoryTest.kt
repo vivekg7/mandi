@@ -60,6 +60,36 @@ class MandiRepositoryTest {
         assertEquals(1, downloads)
     }
 
+    private val list = """{"v":1,"generated":"g1","commodities":[["Onion","onion"]]}"""
+    private val onion = """{"v":1,"generated":"g1","rows":[["Goa","North Goa","Mapusa","Onion","Red","FAQ","2026-11-10",2000,2200,2100,null,null]]}"""
+
+    @Test
+    fun commodityFilesAreSavedAndCheckedAgainstTheListStamp() = runBlocking {
+        var downloads = 0
+        val files = mapOf("base/commodities.json" to list, "base/commodities/onion.json" to onion)
+        val repository = MandiRepository(folder.root, "base") { url -> downloads++; files.getValue(url) }
+        assertEquals("onion", repository.commodityList("g1").value.slugOf("Onion"))
+        assertEquals(1, repository.commodity("onion", "g1").value.rows.size)
+        assertEquals(2, downloads)
+
+        // Same stamp from a fresh start: read from disk. Offline at a newer stamp: the saved copy.
+        val offline = MandiRepository(folder.root, "base") { throw IOException("offline") }
+        assertFalse(offline.commodity("onion", "g1").offline)
+        assertTrue(offline.commodity("onion", "g2").offline)
+        assertTrue(offline.commodityList("g2").offline)
+    }
+
+    @Test
+    fun aDataBranchWithoutCommodityFilesFailsSoSearchCanFallBack() = runBlocking {
+        // raw.githubusercontent.com answers 404 for a file the branch lacks.
+        val repository = MandiRepository(folder.root, "base") { url ->
+            if ("commodities" in url) throw IOException("HTTP 404 for $url") else goa
+        }
+        assertTrue(runCatching { repository.commodityList("g1") }.exceptionOrNull() is IOException)
+        assertTrue(runCatching { repository.commodity("onion", "g1") }.exceptionOrNull() is IOException)
+        assertEquals("Goa", repository.state("goa", "g1").value.name)
+    }
+
     @Test(expected = IOException::class)
     fun failsWhenOfflineWithNothingSaved(): Unit = runBlocking {
         MandiRepository(folder.root, "base") { throw IOException("offline") }.index()

@@ -11,6 +11,12 @@ identifier and nothing about you, your location or your favourites. GitHub
 sees the usual request metadata, such as your IP address, under
 [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
+GitHub also sees which files are requested, and the files are named after what
+they hold: a state, or a crop. So its logs could show which states you opened
+and, because search downloads only the files of the crops that match what you
+type, which crops you searched for. The files themselves are the same for
+everyone; nothing in a request is specific to you.
+
 The app never contacts data.gov.in or any other server. The government data is
 fetched by a scheduled job on the developer's own server, not by your phone.
 
