@@ -33,7 +33,7 @@ work as well as app work.
 | 16  | Large-text pass                              | UI/UX    | P2       | S    | Done                                    |
 | 17  | Voice search                                 | UI/UX    | P2       | S    | Done                                    |
 | 18  | Per-commodity files so search downloads less | Data     | P3       | L    | Done                                    |
-| 19  | Publish on F-Droid                           | Reach    | P2       | S    | Planned                                 |
+| 19  | Publish on F-Droid                           | Reach    | P2       | S    | Ready to submit                         |
 
 ## Language
 
@@ -192,10 +192,15 @@ barrier.
     state files as before, with the same results. Downloads wait for a pause
     in typing, so the letters of a word don't each fetch their own matches.
     Details and measurements in [data-format.md](data-format.md).
-19. **F-Droid.** The fastlane metadata layout F-Droid reads is already in
-    `fastlane/metadata/android/en-US/`. What's left is the inclusion request and
-    a reproducible build check. It reaches exactly the privacy-minded audience
-    this app is built for.
+19. **F-Droid.** It reaches exactly the privacy-minded audience this app is
+    built for. _Ready to submit:_ the build is reproducible (identical unsigned
+    APKs from different directories, CPU counts and F-Droid's own build
+    container), so F-Droid can ship the developer-signed APK from GitHub; no
+    dependency or anti-feature stands in the way; the recipe is drafted and
+    passes `fdroid lint`; and the fastlane listing now has Hindi. What's left
+    is the maintainer's part: push a `v1.0` tag, publish the APK as a GitHub
+    release, and open the fdroiddata merge request. The steps and the recipe
+    are in the README's "Releasing on F-Droid".
 
 ## Rejected for now
 

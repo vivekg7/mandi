@@ -2,19 +2,26 @@ Daily wholesale (APMC mandi) crop prices from markets across India, from the gov
 
 <b>Features</b>
 <ul>
-<li>Browse by state, district and market, with min, max and modal price for every commodity the market reported</li>
-<li>Search a commodity across all markets in India, in English or Hindi, and narrow it to one state</li>
+<li>In English, Hindi, Marathi, Gujarati, Punjabi, Bengali, Tamil, Telugu, Kannada or Malayalam, picked inside the app (all but English and Hindi await a native speaker's review)</li>
+<li>Choose your state and district once, from a list (not GPS), to see today's prices in your district on the home screen</li>
+<li>Browse by state, district and market, with min, max and modal price for every commodity the market reported, grouped into vegetables, fruits, cereals, pulses and more, with a filter box</li>
+<li>Search a commodity across all markets in India, in English, Hindi, Hindi typed in English letters (pyaz) or a regional language, highest, lowest or latest price first, and narrow it to one state</li>
+<li>Voice search through your phone's own speech recogniser; the app has no microphone permission</li>
+<li>Where to sell: the same crop at other markets in the district and state, highest price first</li>
+<li>The Minimum Support Price for crops that have one, with a note when the mandi price is below it</li>
 <li>Favourites on the home screen with today's price and the change since the previous report</li>
-<li>Price per quintal and per kg</li>
-<li>30-day trend line</li>
-<li>Arrival date always shown, and highlighted when a market has not reported for two days or more</li>
+<li>Price alerts: a notification when a price goes above or below a level you set, checked on the phone</li>
+<li>A home-screen widget with up to five starred prices</li>
+<li>Share a price to WhatsApp or any app</li>
+<li>Price per quintal and per kg, and a 30-day trend chart with a rupee scale; as a year of prices builds up, a one-year chart and the price in the same week last year</li>
+<li>Arrival date always shown, and highlighted when a price is two or more days old</li>
 <li>Works offline with the last downloaded prices</li>
-<li>Hindi names for common commodities</li>
+<li>Commodity, state and district names in your language</li>
 <li>Material You colours and dark theme</li>
 </ul>
 
 <b>Privacy</b>
-No ads, no analytics, no tracking, no account. The only network access is downloading the published price files from GitHub. Your favourites stay on your device.
+No ads, no analytics, no tracking, no account. The only network access is downloading the published price files from GitHub. Your favourites, alerts and home area stay on your device.
 
 Prices are updated four times a day by an open-source scheduled job that reads the data.gov.in API, so the app itself needs no API key.
 

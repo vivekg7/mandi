@@ -258,11 +258,14 @@ release.
   users install, and `keystore.properties` points at the _upload_ key. A lost
   upload key can be reset from the Play Console. A lost app signing key could not
   be, which is why Google keeps it. The R8 mapping file is inside the bundle, so
-  Play deobfuscates crash reports without a separate upload.
+  Play deobfuscates crash reports without a separate upload. Once the app is on
+  F-Droid, the upload key is also the key every F-Droid and GitHub install
+  trusts, and nothing can reset it there (below), so keep it backed up.
 - **Store listing.** Text, icon, feature graphic and screenshots are in
-  [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US). F-Droid
+  [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US), with a
+  Hindi listing (text only; it reuses the English images) in `hi-IN/`. F-Droid
   reads the same layout. Bump `versionCode` and add
-  `changelogs/<versionCode>.txt` for every release.
+  `changelogs/<versionCode>.txt` in both languages for every release.
 - **Screenshots** must be no taller than 2:1. Most current phones are taller, so
   take them with the emulator's display set to `adb shell wm size 1080x2160`, and
   run `adb shell wm size reset` afterwards.
@@ -270,6 +273,151 @@ release.
   in the app and in the listing, that it is not affiliated with the government, and
   to link the source. The note under every price list does this. Keep it if that
   screen is reworked.
+
+## Releasing on F-Droid
+
+Ready to submit; the merge request to
+[fdroiddata](https://gitlab.com/fdroid/fdroiddata) hasn't been made. F-Droid
+builds each version from source and publishes the APK from the GitHub release
+only if its own build matches it apart from the signature (a
+[reproducible build](https://f-droid.org/docs/Reproducible_Builds/)). So
+F-Droid, GitHub and sideloaded installs are the same file under the same key,
+and F-Droid never holds a key for the app. The key is the Play _upload_ key;
+Play users run Google's re-signed copy, so switching between Play and F-Droid
+means reinstalling.
+
+**Why it qualifies** (checked against the
+[inclusion policy](https://f-droid.org/docs/Inclusion_Policy/) and
+[anti-features](https://f-droid.org/docs/Anti-Features/)):
+
+- Every dependency is free software from Google Maven or Maven Central:
+  AndroidX, Compose, Glance, WorkManager and kotlinx-serialization (Apache-2.0),
+  with no Play Services, Firebase or other closed library. `fdroid scanner`
+  finds nothing in the source or the APK.
+- `dependenciesInfo` is off, so there is no Google-encrypted dependency block in
+  the APK signing block, which F-Droid rejects.
+- MIT licence ([LICENSE](LICENSE)). The mandi prices, under the Government Open
+  Data License – India, are downloaded at run time, not shipped in the APK.
+- No anti-feature applies. NonFreeNet is for apps that depend on a _proprietary_
+  service: the app reads static files that this repository's own MIT pipeline
+  builds from open data, and GitHub only hosts them. Requests carry no
+  identifier, so it isn't Tracking. Voice search hands off to the phone's
+  recogniser when one exists, so it isn't NonFreeDep. The one a reviewer could
+  raise is TetheredNet, since the data URL is fixed (`MandiRepository.BASE_URL`);
+  the answer is that anyone can run `pipeline/` and point a fork at their own
+  branch. If they apply it anyway, accept it; the fix would be a setting for
+  the data URL.
+
+**Reproducibility, as checked.** Built from clean clones at the same commit
+with no `keystore.properties`: two directories on macOS, again with one CPU
+(`-XX:ActiveProcessorCount=1 --max-workers=1`), and with `fdroid build` in
+F-Droid's own build container (Debian, JDK 21, 12 CPUs). The unsigned APKs were
+identical, `assets/dexopt/baseline.prof` included, and the signature of an APK
+signed by this build with a throwaway key copied onto them and verified
+(`apksigcopier compare`), which is the check F-Droid runs.
+
+If F-Droid's check ever fails on `assets/dexopt/baseline.prof` or `.profm`
+(they can depend on the build machine's CPU count), F-Droid's documented fix is
+to stop AGP writing them, in `app/build.gradle.kts`:
+
+```kotlin
+tasks.whenTaskAdded { if (name.contains("ArtProfile")) enabled = false }
+```
+
+It isn't applied now because the files have matched, and it would drop the
+startup profile Compose ships for every install, Play's included.
+
+**Submitting (once).**
+
+1. Tag the commit the Play v1.0 APK was built from, which the APK records, and
+   publish that APK on GitHub under the name the recipe expects:
+   ```sh
+   unzip -p local/releases/v1.0/mandi-v1.0.apk META-INF/version-control-info.textproto
+   git tag v1.0 <revision from above> && git push origin v1.0
+   gh release create v1.0 local/releases/v1.0/mandi-v1.0.apk --title "Mandi 1.0" \
+     --notes-file fastlane/metadata/android/en-US/changelogs/1.txt
+   ```
+   To start F-Droid on the current features instead, release v1.1 first (below)
+   and change `versionName`, `versionCode` and `commit` in the recipe.
+2. Check it reproduces, from a clean clone at the tag with no
+   `keystore.properties` (`pip install apksigcopier`; `apksigner` from the SDK's
+   build-tools on `PATH`):
+   ```sh
+   git clone --branch v1.0 https://github.com/vivekg7/mandi /tmp/mandi-check
+   (cd /tmp/mandi-check && ./gradlew -q assembleRelease)
+   apksigcopier compare local/releases/v1.0/mandi-v1.0.apk \
+     --unsigned /tmp/mandi-check/app/build/outputs/apk/release/app-release-unsigned.apk && echo match
+   ```
+3. Fork fdroiddata on GitLab, clone the fork to `~/fdroiddata`, and add
+   `metadata/com.crylo.mandi.yml`, with `commit:` set to the full hash
+   (`git rev-parse v1.0`), which fdroiddata prefers to a tag name:
+
+   <!-- prettier-ignore -->
+   ```yaml
+   Categories:
+     - Market & Price
+   License: MIT
+   AuthorName: Vivek Kumar Gupta
+   SourceCode: https://github.com/vivekg7/mandi
+   IssueTracker: https://github.com/vivekg7/mandi/issues
+   Changelog: https://github.com/vivekg7/mandi/releases
+
+   AutoName: Mandi
+
+   RepoType: git
+   Repo: https://github.com/vivekg7/mandi.git
+   Binaries: https://github.com/vivekg7/mandi/releases/download/v%v/mandi-v%v.apk
+
+   Builds:
+     - versionName: '1.0'
+       versionCode: 1
+       commit: v1.0
+       subdir: app
+       gradle:
+         - yes
+
+   AllowedAPKSigningKeys: f1b53606d8561ae43072454b5b0e5abf82090ccc36cf928982dea78cc6d45dba
+
+   AutoUpdateMode: Version
+   UpdateCheckMode: Tags ^v[\d.]+$
+   CurrentVersion: '1.0'
+   CurrentVersionCode: 1
+   ```
+
+   `AllowedAPKSigningKeys` is the SHA-256 of the upload certificate
+   (`apksigner verify --print-certs` on the archived APK).
+
+4. Build it the way F-Droid will, in its container (Docker; add
+   `--platform linux/amd64` on Apple silicon):
+   ```sh
+   git clone --depth=1 https://gitlab.com/fdroid/fdroidserver ~/fdroidserver
+   docker run --rm -itu vagrant --entrypoint /bin/bash \
+     -v ~/fdroiddata:/build:z -v ~/fdroidserver:/home/vagrant/fdroidserver:Z \
+     registry.gitlab.com/fdroid/fdroidserver:buildserver
+   # inside the container:
+   . /etc/profile
+   export PATH="$fdroidserver:$PATH" PYTHONPATH="$fdroidserver"
+   export JAVA_HOME=$(java -XshowSettings:properties -version 2>&1 >/dev/null | grep java.home | awk -F= '{print $2}' | tr -d ' ')
+   cd /build
+   fdroid readmeta && fdroid rewritemeta com.crylo.mandi && fdroid lint com.crylo.mandi
+   fdroid build -v -l com.crylo.mandi
+   ```
+   It should end with "compared built binary to supplied reference binary
+   successfully".
+5. Commit as `New App: com.crylo.mandi`, push a branch named after the app id,
+   wait for the fork's pipeline to pass, and open the merge request, filling in
+   its template.
+
+**Every release after that.** Bump `versionCode` and `versionName`, add the
+changelogs, then archive (above) from a clean tree at exactly the commit you
+tag. Push the tag `v<versionName>` and create the GitHub release `v<versionName>`
+with `mandi-v<versionName>.apk` attached. F-Droid finds new `v…` tags by itself
+(`UpdateCheckMode: Tags`) and builds them, so a release with no tag, or no
+higher `versionCode`, never reaches F-Droid, and one whose APK is missing from
+its GitHub release or doesn't match is skipped. Never move a pushed tag. The
+APK records the commit it was built from
+(`META-INF/version-control-info.textproto`), so an APK built from any other
+commit, or a dirty tree, can't match F-Droid's build.
 
 ## Design notes
 
