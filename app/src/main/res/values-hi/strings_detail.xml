@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Where to sell -->
+    <string name="compare_title">कहाँ बेचें</string>
+    <string name="compare_subtitle">दूसरी मंडियों का मॉडल भाव, और %1$s से फ़र्क</string>
+    <string name="compare_district">%1$s ज़िले में</string>
+    <string name="compare_state">%1$s में बाकी जगह</string>
+    <string name="compare_none_district">पिछले 7 दिनों में इस ज़िले की किसी और मंडी ने इसका भाव नहीं भेजा।</string>
+    <string name="compare_none_state">पिछले 7 दिनों में राज्य की किसी और मंडी ने इसका भाव नहीं भेजा।</string>
+    <string name="compare_any_variety">%1$s का भाव कम मंडियों ने भेजा, इसलिए सभी किस्में दिखाई गई हैं। अलग-अलग किस्मों का भाव अलग होता है।</string>
+    <string name="compare_show_all">सभी %1$d देखें</string>
+    <string name="compare_show_fewer">कम दिखाएं</string>
+
+    <!-- MSP -->
+    <string name="msp_line">एमएसपी %1$s: %2$s/क्विंटल</string>
+    <string name="msp_below">एमएसपी से %1$s कम</string>
+    <string name="msp_lower_rate">%1$s की दर, जो दो दरों में कम है। इस रिपोर्ट में नहीं लिखा कि कौन-सी दर लागू है।</string>
+    <string name="msp_paddy_common">सामान्य धान</string>
+    <string name="msp_paddy_grade_a">ग्रेड ए धान</string>
+    <string name="msp_jowar_hybrid">हाइब्रिड ज्वार</string>
+    <string name="msp_jowar_maldandi">मालदंडी ज्वार</string>
+    <string name="msp_cotton_medium">मध्यम रेशे वाली कपास</string>
+    <string name="msp_cotton_long">लंबे रेशे वाली कपास</string>
+
+    <!-- Share -->
+    <string name="share">शेयर करें</string>
+    <string name="share_chooser">भाव शेयर करें</string>
+    <string name="share_price">%1$s/क्विंटल (%2$s/किलो) · %3$s</string>
+    <string name="share_range">न्यूनतम %1$s · अधिकतम %2$s</string>
+    <string name="share_via">Mandi ऐप से</string>
+</resources>

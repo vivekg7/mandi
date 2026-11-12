@@ -21,6 +21,13 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
   starred prices are in.
 - Favourites (a commodity, variety and grade at a market) on the home screen with
   today's modal price and the change against the previous reported day.
+- "Where to sell": the same commodity, variety and grade at other markets in the
+  district and the rest of the state, highest modal price first, with the
+  difference from this market.
+- The Minimum Support Price for crops that have one (paddy, wheat, millets,
+  pulses, oilseeds, cotton), for the marketing season of the arrival date, with a
+  note when the mandi price is below it.
+- Share a price as a short text to WhatsApp or any app.
 - Prices per quintal and per kg.
 - A 30-day trend sparkline from the published history.
 - The arrival date is always shown. Markets report late and not every day, so a
@@ -210,6 +217,10 @@ release.
 - **Old prices sort after fresh ones.** Prices are carried forward up to 7 days,
   so sorting by price alone would put a stale price on top exactly when the market
   has since moved. Price sorts list today's and yesterday's prices first.
+- **MSP is a bundled table, not data.** Figures change once a year and are copied
+  by hand from the Cabinet's PIB press releases, each season cited in
+  `core/Msp.kt`. A crop that couldn't be verified is left out, and outside a
+  listed season nothing is shown: a wrong MSP is worse than none.
 - **Prices stay in 0–9 in every language.** Mandi boards and most users read
   prices that way, so `Money` builds digits from `Long.toString`, which never
   switches script.

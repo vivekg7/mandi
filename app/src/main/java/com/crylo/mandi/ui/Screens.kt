@@ -45,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -485,8 +486,15 @@ private class PinnedResults {
 private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
     val row = vm.rowFor(key)
     val favourite = vm.isFavourite(key)
+    val context = LocalContext.current
     Scaffold(topBar = {
         MandiTopBar(key.commodity, onBack = { vm.back() }) {
+            // Nothing to share until there is a price.
+            if (row != null) {
+                IconButton(onClick = { sharePrice(context, row) }) {
+                    Icon(painterResource(R.drawable.ic_share), stringResource(R.string.share))
+                }
+            }
             IconButton(onClick = { vm.toggleFavourite(key) }) {
                 Icon(
                     painterResource(if (favourite) R.drawable.ic_star else R.drawable.ic_star_outline),
@@ -532,6 +540,7 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
                             stringResource(R.string.range_line, Money.quintal(row.min), Money.quintal(row.max)),
                             style = MaterialTheme.typography.bodyMedium,
                         )
+                        MspNote(row, Modifier.padding(top = 4.dp))
                         Spacer(Modifier.height(4.dp))
                         Text(
                             stringResource(R.string.arrival_date_line, formatDay(row.arrival)),
@@ -551,6 +560,9 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
                     }
                 }
             }
+            // Right under the price: "where do I get more for this" is the question a
+            // seller brings to this screen.
+            item { CompareCard(vm, row) }
             item { TrendCard(vm, key) }
             item {
                 Card(Modifier.fillMaxWidth()) {

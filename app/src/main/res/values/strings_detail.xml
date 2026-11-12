@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Detail screen: market comparison, MSP and sharing. Kept apart from strings.xml so
+     these features can change without touching the shared file. -->
+<resources>
+    <!-- Where to sell -->
+    <string name="compare_title">Where to sell</string>
+    <string name="compare_subtitle">Modal price at other markets, and the difference from %1$s</string>
+    <string name="compare_district">In %1$s district</string>
+    <string name="compare_state">Rest of %1$s</string>
+    <string name="compare_none_district">No other market in this district reported it in the last 7 days.</string>
+    <string name="compare_none_state">No market elsewhere in the state reported it in the last 7 days.</string>
+    <string name="compare_any_variety">Few other markets reported %1$s, so every variety is shown. Varieties differ in quality and price.</string>
+    <string name="compare_show_all">Show all %1$d</string>
+    <string name="compare_show_fewer">Show fewer</string>
+
+    <!-- MSP -->
+    <string name="msp_line">MSP %1$s: %2$s/qtl</string>
+    <string name="msp_below">Below MSP by %1$s</string>
+    <string name="msp_lower_rate">%1$s, the lower of two rates. This report does not say which applies.</string>
+    <string name="msp_paddy_common">Common paddy</string>
+    <string name="msp_paddy_grade_a">Grade A paddy</string>
+    <string name="msp_jowar_hybrid">Hybrid jowar</string>
+    <string name="msp_jowar_maldandi">Maldandi jowar</string>
+    <string name="msp_cotton_medium">Medium staple cotton</string>
+    <string name="msp_cotton_long">Long staple cotton</string>
+
+    <!-- Share -->
+    <string name="share">Share</string>
+    <string name="share_chooser">Share price</string>
+    <string name="share_commodity" translatable="false">%1$s (%2$s)</string>
+    <string name="share_price">%1$s/qtl (%2$s/kg) · %3$s</string>
+    <string name="share_range">Min %1$s · Max %2$s</string>
+    <string name="share_via">via Mandi app</string>
+</resources>
