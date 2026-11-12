@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Marathi; needs a native speaker's review before release. -->
+<resources>
+    <!-- Where to sell -->
+    <string name="compare_title">कुठे विकावे</string>
+    <string name="compare_subtitle">इतर बाजारांतील सर्वसाधारण भाव, आणि %1$s शी फरक</string>
+    <string name="compare_district">%1$s जिल्ह्यात</string>
+    <string name="compare_state">%1$s मध्ये इतर ठिकाणी</string>
+    <string name="compare_none_district">गेल्या 7 दिवसांत या जिल्ह्यातील इतर कोणत्याही बाजाराने याचा भाव कळवला नाही.</string>
+    <string name="compare_none_state">गेल्या 7 दिवसांत राज्यातील इतर कोणत्याही बाजाराने याचा भाव कळवला नाही.</string>
+    <string name="compare_any_variety">%1$s चा भाव कमी बाजारांनी कळवला, म्हणून सर्व जाती दाखवल्या आहेत. वेगवेगळ्या जातींचा भाव वेगळा असतो.</string>
+    <string name="compare_show_all">सर्व %1$s पहा</string>
+    <string name="compare_show_fewer">कमी दाखवा</string>
+
+    <!-- MSP: हमीभाव is the everyday Marathi word for it. -->
+    <string name="msp_line">हमीभाव %1$s: %2$s/क्विंटल</string>
+    <string name="msp_below">हमीभावापेक्षा %1$s कमी</string>
+    <string name="msp_lower_rate">%1$s चा दर, जो दोन दरांपैकी कमी आहे. कोणता दर लागू आहे हे या माहितीत लिहिलेले नाही.</string>
+    <string name="msp_paddy_common">साधा भात</string>
+    <string name="msp_paddy_grade_a">ग्रेड ए भात</string>
+    <string name="msp_jowar_hybrid">हायब्रीड ज्वारी</string>
+    <string name="msp_jowar_maldandi">मालदांडी ज्वारी</string>
+    <string name="msp_cotton_medium">मध्यम धाग्याचा कापूस</string>
+    <string name="msp_cotton_long">लांब धाग्याचा कापूस</string>
+
+    <!-- Share -->
+    <string name="share">शेअर करा</string>
+    <string name="share_chooser">भाव शेअर करा</string>
+    <string name="share_price">%1$s/क्विंटल (%2$s/किलो) · %3$s</string>
+    <string name="share_range">किमान %1$s · कमाल %2$s</string>
+    <string name="share_via">Mandi ॲपवरून</string>
+</resources>

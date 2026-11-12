@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Malayalam; needs a native speaker's review before release. -->
+<resources>
+    <!-- Where to sell -->
+    <string name="compare_title">എവിടെ വിൽക്കാം</string>
+    <string name="compare_subtitle">മറ്റു മാർക്കറ്റുകളിലെ മോഡൽ വില, %1$s മാർക്കറ്റുമായുള്ള വ്യത്യാസം</string>
+    <string name="compare_district">%1$s ജില്ലയിൽ</string>
+    <string name="compare_state">%1$s സംസ്ഥാനത്തെ മറ്റിടങ്ങൾ</string>
+    <string name="compare_none_district">കഴിഞ്ഞ 7 ദിവസത്തിൽ ഈ ജില്ലയിലെ മറ്റൊരു മാർക്കറ്റിൽ നിന്നും ഇതിന്റെ വില വന്നിട്ടില്ല.</string>
+    <string name="compare_none_state">കഴിഞ്ഞ 7 ദിവസത്തിൽ സംസ്ഥാനത്തെ മറ്റൊരു മാർക്കറ്റിൽ നിന്നും ഇതിന്റെ വില വന്നിട്ടില്ല.</string>
+    <string name="compare_any_variety">കുറച്ച് മാർക്കറ്റുകൾ മാത്രമേ %1$s വില അയച്ചുള്ളൂ, അതിനാൽ എല്ലാ ഇനങ്ങളും കാണിക്കുന്നു. ഇനം മാറുമ്പോൾ ഗുണവും വിലയും മാറും.</string>
+    <string name="compare_show_all">എല്ലാം കാണിക്കുക (%1$s)</string>
+    <string name="compare_show_fewer">കുറച്ച് കാണിക്കുക</string>
+
+    <!-- MSP: താങ്ങുവില is what farmers and Malayalam papers call it. -->
+    <string name="msp_line">താങ്ങുവില %1$s: %2$s/ക്വിന്റൽ</string>
+    <string name="msp_below">താങ്ങുവിലയേക്കാൾ %1$s കുറവ്</string>
+    <string name="msp_lower_rate">%1$s നിരക്ക്, രണ്ട് നിരക്കുകളിൽ കുറഞ്ഞത്. ഏതാണ് ബാധകം എന്ന് ഈ റിപ്പോർട്ടിൽ ഇല്ല.</string>
+    <string name="msp_paddy_common">സാധാരണ നെല്ല്</string>
+    <string name="msp_paddy_grade_a">എ ഗ്രേഡ് നെല്ല്</string>
+    <!-- Sorghum is മണിച്ചോളം; plain ചോളം means maize in Malayalam. -->
+    <string name="msp_jowar_hybrid">ഹൈബ്രിഡ് മണിച്ചോളം</string>
+    <string name="msp_jowar_maldandi">മാൽദണ്ടി മണിച്ചോളം</string>
+    <string name="msp_cotton_medium">ഇടത്തരം നാരുള്ള പരുത്തി</string>
+    <string name="msp_cotton_long">നീളമുള്ള നാരുള്ള പരുത്തി</string>
+
+    <!-- Share -->
+    <string name="share">ഷെയർ ചെയ്യുക</string>
+    <string name="share_chooser">വില ഷെയർ ചെയ്യുക</string>
+    <string name="share_price">%1$s/ക്വിന്റൽ (%2$s/കിലോ) · %3$s</string>
+    <string name="share_range">കുറഞ്ഞത് %1$s · കൂടിയത് %2$s</string>
+    <string name="share_via">Mandi ആപ്പ് വഴി</string>
+</resources>

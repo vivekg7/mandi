@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Malayalam (വില, മാർക്കറ്റ്, വിള, ക്വിന്റൽ); needs a native speaker's review before release. -->
+<resources>
+    <string name="app_name">Mandi</string>
+
+    <string name="back">തിരികെ</string>
+    <string name="search">വിള തിരയുക</string>
+    <string name="refresh">പുതുക്കുക</string>
+    <string name="clear">മായ്ക്കുക</string>
+    <string name="retry">വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="loading">ലോഡ് ചെയ്യുന്നു…</string>
+    <string name="browse_markets">മാർക്കറ്റുകൾ കാണുക</string>
+
+    <string name="updated_status">വില അപ്‌ഡേറ്റ് ചെയ്തത്: %1$s</string>
+    <string name="offline_status">ഓഫ്‌ലൈൻ · സേവ് ചെയ്ത വിലകൾ കാണിക്കുന്നു (%1$s)</string>
+    <string name="load_failed">വിലകൾ ലോഡ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ നോക്കിയിട്ട് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="no_favourites">ഏതെങ്കിലും മാർക്കറ്റിലെ ഒരു വിളയ്ക്ക് സ്റ്റാർ (★) ഇടുക, അതിന്റെ വില ദിവസവും ഇവിടെ കാണാം.</string>
+    <string name="no_recent_report">കഴിഞ്ഞ 7 ദിവസത്തിൽ വില വന്നിട്ടില്ല</string>
+    <string name="unit_note">വിലകൾ ക്വിന്റലിന് (100 കിലോ) രൂപയിലാണ്. ഓരോ മാർക്കറ്റും അഗ്‌മാർക്ക്‌നെറ്റിന് (Agmarknet) അയച്ചതുപോലെ, data.gov.in-ൽ വന്നത്. ഏറ്റവും കൂടുതൽ കച്ചവടം നടന്ന വിലയാണ് മോഡൽ വില.</string>
+    <!-- Required by Google Play in every language the app shows: translate faithfully, don't soften. -->
+    <string name="not_affiliated">Mandi ഒരു സ്വതന്ത്ര, ഓപ്പൺ സോഴ്‌സ് ആപ്പാണ്. ഇതിന് ഇന്ത്യാ ഗവൺമെന്റുമായോ അഗ്‌മാർക്ക്‌നെറ്റുമായോ (Agmarknet) data.gov.in-നുമായോ ഒരു ബന്ധവുമില്ല, അവർ ഇതിന് അംഗീകാരമോ പിന്തുണയോ നൽകിയിട്ടുമില്ല.</string>
+    <string name="source_link">വിവരം: data.gov.in</string>
+
+    <string name="choose_state">സംസ്ഥാനം തിരഞ്ഞെടുക്കുക</string>
+    <string name="search_title">തിരയുക</string>
+    <!-- Both scripts, so it is clear either kind of keyboard works. -->
+    <string name="search_hint">വിള, ഉദാ: സവാള അല്ലെങ്കിൽ Onion</string>
+    <string name="no_results">കഴിഞ്ഞ 7 ദിവസത്തിൽ ഒരു മാർക്കറ്റിൽ നിന്നും ഈ വിളയുടെ വില വന്നിട്ടില്ല.</string>
+    <string name="no_results_in_state">കഴിഞ്ഞ 7 ദിവസത്തിൽ %1$s സംസ്ഥാനത്തെ ഒരു മാർക്കറ്റിൽ നിന്നും ഈ വിളയുടെ വില വന്നിട്ടില്ല.</string>
+    <string name="all_india">ഇന്ത്യ മുഴുവൻ</string>
+    <string name="search_chip">%1$s · %2$s</string>
+    <string name="search_showing">ആകെ %2$s, കാണിക്കുന്നത് %1$s</string>
+    <string name="search_show_more">കൂടുതൽ കാണിക്കുക</string>
+
+    <string name="per_quintal">%1$s/ക്വിന്റൽ</string>
+    <string name="per_kg">%1$s/കിലോ</string>
+    <string name="market_line">%1$s, %2$s</string>
+    <string name="place_line">%1$s, %2$s, %3$s</string>
+    <string name="range_line">കുറഞ്ഞത് %1$s · കൂടിയത് %2$s (ക്വിന്റലിന്)</string>
+    <string name="modal_price">മോഡൽ വില</string>
+    <string name="arrival_date_line">ചരക്ക് എത്തിയ തീയതി: %1$s</string>
+    <string name="previous_line">മുൻപത്തെ വില %1$s: %2$s/ക്വിന്റൽ</string>
+
+    <string name="arrival_today">ഇന്നത്തെ വില</string>
+    <string name="arrival_yesterday">ഇന്നലത്തെ വില</string>
+    <plurals name="arrival_days_old">
+        <item quantity="one">വില: %1$s · %2$s ദിവസം പഴയത്</item>
+        <item quantity="other">വില: %1$s · %2$s ദിവസം പഴയത്</item>
+    </plurals>
+
+    <string name="change_up">കൂടി</string>
+    <string name="change_down">കുറഞ്ഞു</string>
+    <string name="change_none">മാറ്റമില്ല</string>
+    <string name="change_unknown">മുൻപത്തെ വില ഇല്ല</string>
+
+    <string name="add_favourite">സ്റ്റാർ ഇടുക</string>
+    <string name="remove_favourite">സ്റ്റാർ മാറ്റുക</string>
+
+    <string name="trend_title">കഴിഞ്ഞ 30 ദിവസം</string>
+    <string name="trend_description">മോഡൽ വിലയുടെ ഏറ്റക്കുറച്ചിൽ</string>
+    <string name="trend_not_enough">ഏറ്റക്കുറച്ചിൽ കാണിക്കാൻ ആവശ്യത്തിന് വിലകൾ ഇനിയും വന്നിട്ടില്ല.</string>
+    <string name="trend_range">കുറഞ്ഞത് %1$s · കൂടിയത് %2$s (ക്വിന്റലിന്)</string>
+
+    <string name="variety">ഇനം</string>
+    <string name="grade">ഗ്രേഡ്</string>
+    <string name="market">മാർക്കറ്റ്</string>
+    <string name="district">ജില്ല</string>
+    <string name="state">സംസ്ഥാനം</string>
+
+    <plurals name="market_count">
+        <item quantity="one">%1$s മാർക്കറ്റ്</item>
+        <item quantity="other">%1$s മാർക്കറ്റുകൾ</item>
+    </plurals>
+    <plurals name="commodity_count">
+        <item quantity="one">%1$s വിള</item>
+        <item quantity="other">%1$s വിളകൾ</item>
+    </plurals>
+</resources>

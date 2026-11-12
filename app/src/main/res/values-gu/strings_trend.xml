@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Gujarati; needs a native speaker's review before release. -->
+<resources>
+    <string name="trend_selected">%1$s · %2$s</string>
+    <string name="trend_chart_description">ભાવનો ચાર્ટ. %2$s એ %1$s, %4$s એ %3$s. નીચો %5$s, ઊંચો %6$s પ્રતિ ક્વિન્ટલ.</string>
+    <plurals name="trend_reported_of">
+        <item quantity="one">%2$s માંથી %1$s દિવસ ભાવ આવ્યો</item>
+        <item quantity="other">%2$s માંથી %1$s દિવસ ભાવ આવ્યો</item>
+    </plurals>
+    <string name="trend_gap_note">તૂટક લાઇન: એ દિવસોમાં ભાવ આવ્યો નથી</string>
+</resources>

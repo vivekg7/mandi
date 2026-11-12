@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Marathi; needs a native speaker's review before release. -->
+<resources>
+    <string name="search_sort_highest">सर्वात जास्त भाव</string>
+    <string name="search_sort_lowest">सर्वात कमी भाव</string>
+    <string name="search_sort_latest">सर्वात ताजा भाव</string>
+    <string name="search_sort_description">भावाचा क्रम बदला, आत्ता %1$s</string>
+</resources>

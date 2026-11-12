@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Telugu; needs a native speaker's review before release. -->
+<resources>
+    <!-- Where to sell -->
+    <string name="compare_title">ఎక్కడ అమ్మాలి</string>
+    <string name="compare_subtitle">ఇతర మార్కెట్లలో మోడల్ ధర, %1$s మార్కెట్‌తో తేడా</string>
+    <string name="compare_district">%1$s జిల్లాలో</string>
+    <string name="compare_state">%1$s రాష్ట్రంలో మిగతా చోట్ల</string>
+    <string name="compare_none_district">గత 7 రోజుల్లో ఈ జిల్లాలోని ఇంకే మార్కెట్ నుంచీ దీని ధర రాలేదు.</string>
+    <string name="compare_none_state">గత 7 రోజుల్లో రాష్ట్రంలోని ఇంకే మార్కెట్ నుంచీ దీని ధర రాలేదు.</string>
+    <string name="compare_any_variety">%1$s ధర కొన్ని మార్కెట్ల నుంచే వచ్చింది, అందుకే అన్ని రకాలూ చూపిస్తున్నాం. రకాన్ని బట్టి నాణ్యత, ధర మారుతాయి.</string>
+    <string name="compare_show_all">అన్నీ చూపించండి (%1$s)</string>
+    <string name="compare_show_fewer">తక్కువ చూపించండి</string>
+
+    <!-- MSP: మద్దతు ధర is what farmers and Telugu papers call it. -->
+    <string name="msp_line">మద్దతు ధర %1$s: %2$s/క్వింటాల్</string>
+    <string name="msp_below">మద్దతు ధర కంటే %1$s తక్కువ</string>
+    <string name="msp_lower_rate">%1$s ధర, రెండు ధరల్లో తక్కువది. ఏది వర్తిస్తుందో ఈ వివరాల్లో లేదు.</string>
+    <string name="msp_paddy_common">కామన్ రకం వరి</string>
+    <string name="msp_paddy_grade_a">ఏ-గ్రేడ్ వరి</string>
+    <string name="msp_jowar_hybrid">హైబ్రిడ్ జొన్న</string>
+    <string name="msp_jowar_maldandi">మాల్దండి జొన్న</string>
+    <string name="msp_cotton_medium">మధ్యస్థ పింజ పత్తి</string>
+    <string name="msp_cotton_long">పొడవు పింజ పత్తి</string>
+
+    <!-- Share -->
+    <string name="share">షేర్ చేయండి</string>
+    <string name="share_chooser">ధర షేర్ చేయండి</string>
+    <string name="share_price">%1$s/క్వింటాల్ (%2$s/కిలో) · %3$s</string>
+    <string name="share_range">కనిష్ఠ %1$s · గరిష్ఠ %2$s</string>
+    <string name="share_via">Mandi యాప్ ద్వారా</string>
+</resources>

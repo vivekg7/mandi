@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Punjabi (Gurmukhi); needs a native speaker's review before release. -->
+<resources>
+    <string name="search_sort_highest">ਸਭ ਤੋਂ ਉੱਚਾ ਭਾਅ</string>
+    <string name="search_sort_lowest">ਸਭ ਤੋਂ ਘੱਟ ਭਾਅ</string>
+    <string name="search_sort_latest">ਸਭ ਤੋਂ ਤਾਜ਼ਾ ਭਾਅ</string>
+    <string name="search_sort_description">ਭਾਅ ਦੀ ਤਰਤੀਬ ਬਦਲੋ, ਹੁਣ %1$s</string>
+</resources>

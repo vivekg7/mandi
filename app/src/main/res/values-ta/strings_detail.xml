@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Tamil; needs a native speaker's review before release. -->
+<resources>
+    <!-- Where to sell -->
+    <string name="compare_title">எங்கே விற்கலாம்</string>
+    <string name="compare_subtitle">மற்ற சந்தைகளின் மாடல் விலை, %1$s சந்தையுடன் உள்ள வித்தியாசம்</string>
+    <string name="compare_district">%1$s மாவட்டத்தில்</string>
+    <string name="compare_state">%1$s மாநிலத்தில் மற்ற இடங்கள்</string>
+    <string name="compare_none_district">கடந்த 7 நாளில் இந்த மாவட்டத்தின் வேறு எந்தச் சந்தையிலிருந்தும் இதன் விலை வரவில்லை.</string>
+    <string name="compare_none_state">கடந்த 7 நாளில் மாநிலத்தின் வேறு எந்தச் சந்தையிலிருந்தும் இதன் விலை வரவில்லை.</string>
+    <string name="compare_any_variety">%1$s விலையைச் சில சந்தைகள் மட்டுமே அனுப்பின, அதனால் எல்லா ரகங்களும் காட்டப்படுகின்றன. ரகத்துக்கு ரகம் தரமும் விலையும் மாறும்.</string>
+    <string name="compare_show_all">எல்லாம் காட்டு (%1$s)</string>
+    <string name="compare_show_fewer">குறைவாகக் காட்டு</string>
+
+    <!-- MSP: ஆதரவு விலை is what farmers call it; the acronym is not used in Tamil speech. -->
+    <string name="msp_line">ஆதரவு விலை %1$s: %2$s/குவிண்டால்</string>
+    <string name="msp_below">ஆதரவு விலையை விட %1$s குறைவு</string>
+    <string name="msp_lower_rate">%1$s விலை, இரண்டு விலைகளில் குறைவானது. எது பொருந்தும் என்று இந்த விவரத்தில் இல்லை.</string>
+    <string name="msp_paddy_common">பொது ரக நெல்</string>
+    <string name="msp_paddy_grade_a">ஏ கிரேடு நெல்</string>
+    <string name="msp_jowar_hybrid">ஹைபிரிட் சோளம்</string>
+    <string name="msp_jowar_maldandi">மால்தண்டி சோளம்</string>
+    <string name="msp_cotton_medium">நடுத்தர இழை பருத்தி</string>
+    <string name="msp_cotton_long">நீள இழை பருத்தி</string>
+
+    <!-- Share -->
+    <string name="share">பகிர்</string>
+    <string name="share_chooser">விலையைப் பகிர்</string>
+    <string name="share_price">%1$s/குவிண்டால் (%2$s/கிலோ) · %3$s</string>
+    <string name="share_range">குறைந்தபட்சம் %1$s · அதிகபட்சம் %2$s</string>
+    <string name="share_via">Mandi ஆப் மூலம்</string>
+</resources>

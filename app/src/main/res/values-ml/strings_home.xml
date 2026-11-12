@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Malayalam; needs a native speaker's review before release. -->
+<resources>
+    <string name="home_area_title">നിങ്ങളുടെ പ്രദേശം തിരഞ്ഞെടുക്കുക</string>
+    <string name="home_area_body">അടുത്തുള്ള മാർക്കറ്റുകളിലെ ഇന്നത്തെ വില കാണുക. ഇത് പിന്നീട് മാറ്റാം.</string>
+    <string name="home_area_district">%1$s സംസ്ഥാനത്തെ ജില്ല</string>
+    <string name="home_area_whole_state">സംസ്ഥാനം മുഴുവൻ</string>
+    <string name="home_area_change_state">സംസ്ഥാനം മാറ്റുക</string>
+    <string name="home_area_skip">ഇപ്പോൾ വേണ്ട</string>
+    <string name="home_area_cancel">റദ്ദാക്കുക</string>
+    <string name="home_area_ask">അടുത്തുള്ള ഇന്നത്തെ വില കാണുക</string>
+    <string name="home_area_change">മാറ്റുക</string>
+    <!-- Place first, so no case ending has to be joined to an English place name. -->
+    <string name="today_in">%1$s: ഇന്നത്തെ വില</string>
+    <string name="today_empty">കഴിഞ്ഞ 7 ദിവസത്തിൽ ഇവിടത്തെ ഒരു മാർക്കറ്റിൽ നിന്നും വില വന്നിട്ടില്ല.</string>
+    <string name="today_hint">ഈ മാർക്കറ്റുകളിലെ മോഡൽ വില. %1$s സംസ്ഥാനത്തെ എല്ലാ മാർക്കറ്റുകളും കാണാൻ ഒരു വിളയിൽ തൊടുക.</string>
+    <string name="price_range_quintal">%1$s – %2$s/ക്വിന്റൽ</string>
+    <string name="price_range_kg">%1$s – %2$s/കിലോ</string>
+
+    <string name="market_filter_hint">ഇവിടെ തിരയുക, ഉദാ: Onion</string>
+    <string name="market_filter_none">ഈ മാർക്കറ്റിൽ “%1$s” എന്നതുമായി ചേരുന്നതൊന്നുമില്ല.</string>
+    <string name="category_header">%1$s · %2$s</string>
+    <string name="category_vegetables">പച്ചക്കറികൾ</string>
+    <string name="category_fruits">പഴങ്ങൾ</string>
+    <string name="category_cereals">ധാന്യങ്ങൾ</string>
+    <string name="category_pulses">പയറുവർഗങ്ങൾ</string>
+    <string name="category_oilseeds">എണ്ണക്കുരുക്കൾ</string>
+    <string name="category_spices">സുഗന്ധവ്യഞ്ജനങ്ങൾ</string>
+    <string name="category_flowers">പൂക്കൾ</string>
+    <string name="category_other">മറ്റുള്ളവ</string>
+</resources>

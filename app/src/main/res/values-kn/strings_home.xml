@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Kannada; needs a native speaker's review before release. -->
+<resources>
+    <string name="home_area_title">ನಿಮ್ಮ ಪ್ರದೇಶ ಆರಿಸಿ</string>
+    <string name="home_area_body">ನಿಮ್ಮ ಹತ್ತಿರದ ಮಾರುಕಟ್ಟೆಗಳ ಇಂದಿನ ಬೆಲೆ ನೋಡಿ. ಇದನ್ನು ಆಮೇಲೆ ಬದಲಿಸಬಹುದು.</string>
+    <string name="home_area_district">%1$s ರಾಜ್ಯದಲ್ಲಿ ಜಿಲ್ಲೆ</string>
+    <string name="home_area_whole_state">ಇಡೀ ರಾಜ್ಯ</string>
+    <string name="home_area_change_state">ರಾಜ್ಯ ಬದಲಿಸಿ</string>
+    <string name="home_area_skip">ಈಗ ಬೇಡ</string>
+    <string name="home_area_cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="home_area_ask">ನಿಮ್ಮ ಹತ್ತಿರದ ಇಂದಿನ ಬೆಲೆ ನೋಡಿ</string>
+    <string name="home_area_change">ಬದಲಿಸಿ</string>
+    <!-- Place first, so no case ending has to be joined to an English place name. -->
+    <string name="today_in">%1$s: ಇಂದಿನ ಬೆಲೆ</string>
+    <string name="today_empty">ಕಳೆದ 7 ದಿನಗಳಲ್ಲಿ ಇಲ್ಲಿನ ಯಾವ ಮಾರುಕಟ್ಟೆಯಿಂದಲೂ ಬೆಲೆ ಬಂದಿಲ್ಲ.</string>
+    <string name="today_hint">ಈ ಮಾರುಕಟ್ಟೆಗಳ ಮಾದರಿ ಬೆಲೆ. %1$s ರಾಜ್ಯದ ಎಲ್ಲಾ ಮಾರುಕಟ್ಟೆಗಳನ್ನು ನೋಡಲು ಒಂದು ಬೆಳೆಯನ್ನು ಒತ್ತಿ.</string>
+    <string name="price_range_quintal">%1$s – %2$s/ಕ್ವಿಂಟಾಲ್</string>
+    <string name="price_range_kg">%1$s – %2$s/ಕೆಜಿ</string>
+
+    <string name="market_filter_hint">ಇಲ್ಲಿ ಹುಡುಕಿ, ಉದಾ: Onion</string>
+    <string name="market_filter_none">ಈ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ “%1$s” ಗೆ ಹೊಂದುವುದು ಏನೂ ಇಲ್ಲ.</string>
+    <string name="category_header">%1$s · %2$s</string>
+    <string name="category_vegetables">ತರಕಾರಿಗಳು</string>
+    <string name="category_fruits">ಹಣ್ಣುಗಳು</string>
+    <string name="category_cereals">ಧಾನ್ಯಗಳು</string>
+    <string name="category_pulses">ಬೇಳೆಕಾಳುಗಳು</string>
+    <string name="category_oilseeds">ಎಣ್ಣೆಕಾಳುಗಳು</string>
+    <string name="category_spices">ಮಸಾಲೆಗಳು</string>
+    <string name="category_flowers">ಹೂವುಗಳು</string>
+    <string name="category_other">ಇತರೆ</string>
+</resources>

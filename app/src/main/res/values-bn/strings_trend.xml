@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Bengali; needs a native speaker's review before release. -->
+<resources>
+    <string name="trend_selected">%1$s · %2$s</string>
+    <string name="trend_chart_description">দামের চার্ট। %2$s-এ %1$s, %4$s-এ %3$s। সবচেয়ে কম %5$s, সবচেয়ে বেশি %6$s প্রতি কুইন্টাল।</string>
+    <plurals name="trend_reported_of">
+        <item quantity="one">%2$s দিনের মধ্যে %1$s দিন দাম এসেছে</item>
+        <item quantity="other">%2$s দিনের মধ্যে %1$s দিন দাম এসেছে</item>
+    </plurals>
+    <string name="trend_gap_note">ভাঙা লাইন: ওই দিনগুলোতে দাম আসেনি</string>
+</resources>

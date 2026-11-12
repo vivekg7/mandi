@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Kannada; needs a native speaker's review before release. -->
+<resources>
+    <string name="search_sort_highest">ಹೆಚ್ಚು ಬೆಲೆ</string>
+    <string name="search_sort_lowest">ಕಡಿಮೆ ಬೆಲೆ</string>
+    <string name="search_sort_latest">ಹೊಸ ಬೆಲೆ</string>
+    <string name="search_sort_description">ಕ್ರಮ ಬದಲಿಸಿ, ಈಗ %1$s</string>
+</resources>

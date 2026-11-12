@@ -32,8 +32,8 @@
     <string name="no_results">पिछले 7 दिन में किसी मंडी से इस फसल का भाव नहीं आया।</string>
     <string name="no_results_in_state">पिछले 7 दिन में %1$s की किसी मंडी से इस फसल का भाव नहीं आया।</string>
     <string name="all_india">पूरा भारत</string>
-    <string name="search_chip">%1$s · %2$d</string>
-    <string name="search_showing">%2$d में से %1$d दिख रहे हैं</string>
+    <string name="search_chip">%1$s · %2$s</string>
+    <string name="search_showing">%2$s में से %1$s दिख रहे हैं</string>
     <string name="search_show_more">और दिखाएँ</string>
 
     <string name="per_quintal">%1$s/क्विंटल</string>
@@ -48,8 +48,8 @@
     <string name="arrival_today">आज का भाव</string>
     <string name="arrival_yesterday">कल का भाव</string>
     <plurals name="arrival_days_old">
-        <item quantity="one">%1$s का भाव · %2$d दिन पुराना</item>
-        <item quantity="other">%1$s का भाव · %2$d दिन पुराना</item>
+        <item quantity="one">%1$s का भाव · %2$s दिन पुराना</item>
+        <item quantity="other">%1$s का भाव · %2$s दिन पुराना</item>
     </plurals>
 
     <string name="change_up">बढ़ा</string>
@@ -72,11 +72,11 @@
     <string name="state">राज्य</string>
 
     <plurals name="market_count">
-        <item quantity="one">%1$d मंडी</item>
-        <item quantity="other">%1$d मंडियाँ</item>
+        <item quantity="one">%1$s मंडी</item>
+        <item quantity="other">%1$s मंडियाँ</item>
     </plurals>
     <plurals name="commodity_count">
-        <item quantity="one">%1$d फसल</item>
-        <item quantity="other">%1$d फसलें</item>
+        <item quantity="one">%1$s फसल</item>
+        <item quantity="other">%1$s फसलें</item>
     </plurals>
 </resources>

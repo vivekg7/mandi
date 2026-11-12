@@ -10,7 +10,7 @@
     <string name="compare_none_district">No other market in this district reported it in the last 7 days.</string>
     <string name="compare_none_state">No market elsewhere in the state reported it in the last 7 days.</string>
     <string name="compare_any_variety">Few other markets reported %1$s, so every variety is shown. Varieties differ in quality and price.</string>
-    <string name="compare_show_all">Show all %1$d</string>
+    <string name="compare_show_all">Show all %1$s</string>
     <string name="compare_show_fewer">Show fewer</string>
 
     <!-- MSP -->

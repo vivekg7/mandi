@@ -14,13 +14,21 @@ object Languages {
      * Each name is in its own script, so someone stuck in a language they can't read can
      * still find theirs.
      *
-     * Before adding a language whose default digits aren't 0–9 (Marathi and Bengali, for
-     * example): `%d` in a string resource is formatted with the locale's own digits, while
-     * prices (`Money`) always use 0–9, so the counts would come out in a different script
-     * from the prices next to them.
+     * Hindi first, as the most widely read; the rest roughly in order of how many rows their
+     * states report. All but Hindi are machine translations awaiting a native speaker's review.
+     * Counts are passed to strings as text, never `%d` (see DigitsTest), so Marathi's and
+     * Bengali's own digits never show up next to prices written in 0–9.
      */
     val all = listOf(
         Language("en", "English"),
         Language("hi", "हिन्दी"),
+        Language("mr", "मराठी"),
+        Language("gu", "ગુજરાતી"),
+        Language("pa", "ਪੰਜਾਬੀ"),
+        Language("bn", "বাংলা"),
+        Language("ta", "தமிழ்"),
+        Language("te", "తెలుగు"),
+        Language("kn", "ಕನ್ನಡ"),
+        Language("ml", "മലയാളം"),
     )
 }

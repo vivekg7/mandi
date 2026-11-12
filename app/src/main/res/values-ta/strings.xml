@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Tamil (விலை, சந்தை, வரத்து, குவிண்டால்); needs a native speaker's review before release. -->
+<resources>
+    <string name="app_name">Mandi</string>
+
+    <string name="back">பின்செல்</string>
+    <string name="search">பயிரைத் தேடு</string>
+    <string name="refresh">புதுப்பி</string>
+    <string name="clear">அழி</string>
+    <string name="retry">மீண்டும் முயற்சி செய்</string>
+    <string name="loading">லோட் ஆகிறது…</string>
+    <string name="browse_markets">சந்தைகளைப் பார்</string>
+
+    <string name="updated_status">விலை அப்டேட் ஆனது: %1$s</string>
+    <string name="offline_status">ஆஃப்லைன் · சேமித்த விலைகள் காட்டப்படுகின்றன (%1$s)</string>
+    <string name="load_failed">விலைகளைக் கொண்டுவர முடியவில்லை. இன்டர்நெட் இணைப்பைப் பார்த்துவிட்டு மீண்டும் முயற்சி செய்யுங்கள்.</string>
+    <string name="no_favourites">ஒரு சந்தையில் ஒரு பயிருக்கு ஸ்டார் (★) போடுங்கள், அதன் விலை தினமும் இங்கே தெரியும்.</string>
+    <string name="no_recent_report">கடந்த 7 நாளில் விலை வரவில்லை</string>
+    <string name="unit_note">விலைகள் ஒரு குவிண்டாலுக்கு (100 கிலோ) ரூபாயில் உள்ளன. ஒவ்வொரு சந்தையும் அக்மார்க்நெட்டுக்கு (Agmarknet) அனுப்பியபடி, data.gov.in தளத்தில் வெளியானவை. மாடல் விலை என்பது அதிக வியாபாரம் நடந்த விலை.</string>
+    <!-- Required by Google Play in every language the app shows: translate faithfully, don't soften. -->
+    <string name="not_affiliated">Mandi ஒரு சுதந்திரமான, ஓப்பன் சோர்ஸ் ஆப். இதற்கு இந்திய அரசு, அக்மார்க்நெட் (Agmarknet) அல்லது data.gov.in உடன் எந்தத் தொடர்பும் இல்லை; அவை இதை அங்கீகரிக்கவோ ஆதரிக்கவோ இல்லை.</string>
+    <string name="source_link">தகவல் மூலம்: data.gov.in</string>
+
+    <string name="choose_state">மாநிலத்தைத் தேர்ந்தெடு</string>
+    <string name="search_title">தேடல்</string>
+    <!-- Both scripts, so it is clear either kind of keyboard works. -->
+    <string name="search_hint">பயிர், எ.கா. வெங்காயம் அல்லது Onion</string>
+    <string name="no_results">கடந்த 7 நாளில் எந்தச் சந்தையிலிருந்தும் இந்தப் பயிரின் விலை வரவில்லை.</string>
+    <string name="no_results_in_state">கடந்த 7 நாளில் %1$s மாநிலத்தின் எந்தச் சந்தையிலிருந்தும் இந்தப் பயிரின் விலை வரவில்லை.</string>
+    <string name="all_india">இந்தியா முழுவதும்</string>
+    <string name="search_chip">%1$s · %2$s</string>
+    <string name="search_showing">மொத்தம் %2$s, அதில் %1$s காட்டப்படுகிறது</string>
+    <string name="search_show_more">மேலும் காட்டு</string>
+
+    <string name="per_quintal">%1$s/குவிண்டால்</string>
+    <string name="per_kg">%1$s/கிலோ</string>
+    <string name="market_line">%1$s, %2$s</string>
+    <string name="place_line">%1$s, %2$s, %3$s</string>
+    <string name="range_line">குறைந்த விலை %1$s · அதிக விலை %2$s (குவிண்டாலுக்கு)</string>
+    <string name="modal_price">மாடல் விலை</string>
+    <string name="arrival_date_line">வரத்து தேதி: %1$s</string>
+    <string name="previous_line">முந்தைய விலை %1$s: %2$s/குவிண்டால்</string>
+
+    <string name="arrival_today">இன்றைய விலை</string>
+    <string name="arrival_yesterday">நேற்றைய விலை</string>
+    <plurals name="arrival_days_old">
+        <item quantity="one">%1$s விலை · %2$s நாள் பழையது</item>
+        <item quantity="other">%1$s விலை · %2$s நாள் பழையது</item>
+    </plurals>
+
+    <string name="change_up">ஏறியது</string>
+    <string name="change_down">இறங்கியது</string>
+    <string name="change_none">மாற்றம் இல்லை</string>
+    <string name="change_unknown">முந்தைய விலை இல்லை</string>
+
+    <string name="add_favourite">ஸ்டார் போடு</string>
+    <string name="remove_favourite">ஸ்டாரை எடு</string>
+
+    <string name="trend_title">கடந்த 30 நாள்</string>
+    <string name="trend_description">மாடல் விலையின் ஏற்ற இறக்கம்</string>
+    <string name="trend_not_enough">ஏற்ற இறக்கத்தைக் காட்ட இன்னும் போதுமான விலைகள் வரவில்லை.</string>
+    <string name="trend_range">குறைந்த விலை %1$s · அதிக விலை %2$s (குவிண்டாலுக்கு)</string>
+
+    <string name="variety">ரகம்</string>
+    <string name="grade">கிரேடு</string>
+    <string name="market">சந்தை</string>
+    <string name="district">மாவட்டம்</string>
+    <string name="state">மாநிலம்</string>
+
+    <plurals name="market_count">
+        <item quantity="one">%1$s சந்தை</item>
+        <item quantity="other">%1$s சந்தைகள்</item>
+    </plurals>
+    <plurals name="commodity_count">
+        <item quantity="one">%1$s பயிர்</item>
+        <item quantity="other">%1$s பயிர்கள்</item>
+    </plurals>
+</resources>

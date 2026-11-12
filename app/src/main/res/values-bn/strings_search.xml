@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Bengali; needs a native speaker's review before release. -->
+<resources>
+    <string name="search_sort_highest">সবচেয়ে বেশি দাম</string>
+    <string name="search_sort_lowest">সবচেয়ে কম দাম</string>
+    <string name="search_sort_latest">সবচেয়ে নতুন দাম</string>
+    <string name="search_sort_description">দামের ক্রম বদলান, এখন %1$s</string>
+</resources>

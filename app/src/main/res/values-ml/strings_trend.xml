@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Malayalam; needs a native speaker's review before release. -->
+<resources>
+    <string name="trend_selected">%1$s · %2$s</string>
+    <string name="trend_chart_description">വിലയുടെ ചാർട്ട്. %2$s: %1$s, %4$s: %3$s. കുറഞ്ഞത് %5$s, കൂടിയത് %6$s (ക്വിന്റലിന്).</string>
+    <plurals name="trend_reported_of">
+        <item quantity="one">%2$s ദിവസത്തിൽ %1$s ദിവസം വില വന്നു</item>
+        <item quantity="other">%2$s ദിവസത്തിൽ %1$s ദിവസം വില വന്നു</item>
+    </plurals>
+    <string name="trend_gap_note">കുത്തുവര: ആ ദിവസങ്ങളിൽ വില വന്നില്ല</string>
+</resources>

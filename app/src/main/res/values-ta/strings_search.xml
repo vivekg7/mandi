@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Tamil; needs a native speaker's review before release. -->
+<resources>
+    <string name="search_sort_highest">அதிக விலை</string>
+    <string name="search_sort_lowest">குறைந்த விலை</string>
+    <string name="search_sort_latest">புதிய விலை</string>
+    <string name="search_sort_description">வரிசையை மாற்று, இப்போது %1$s</string>
+</resources>

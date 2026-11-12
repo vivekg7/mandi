@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Telugu (ధర, మార్కెట్, పంట, క్వింటాల్); needs a native speaker's review before release. -->
+<resources>
+    <string name="app_name">Mandi</string>
+
+    <string name="back">వెనుకకు</string>
+    <string name="search">పంట వెతకండి</string>
+    <string name="refresh">రిఫ్రెష్ చేయండి</string>
+    <string name="clear">క్లియర్ చేయండి</string>
+    <string name="retry">మళ్ళీ ప్రయత్నించండి</string>
+    <string name="loading">లోడ్ అవుతోంది…</string>
+    <string name="browse_markets">మార్కెట్లు చూడండి</string>
+
+    <string name="updated_status">ధరలు అప్‌డేట్ అయ్యాయి: %1$s</string>
+    <string name="offline_status">ఆఫ్‌లైన్ · సేవ్ చేసిన ధరలు చూపిస్తున్నాం (%1$s)</string>
+    <string name="load_failed">ధరలు లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్ చూసి మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="no_favourites">ఏదైనా మార్కెట్‌లో ఒక పంటకు స్టార్ (★) పెట్టండి, దాని ధర రోజూ ఇక్కడ కనిపిస్తుంది.</string>
+    <string name="no_recent_report">గత 7 రోజుల్లో ధర రాలేదు</string>
+    <string name="unit_note">ధరలు క్వింటాల్‌కు (100 కిలోలు) రూపాయల్లో ఉన్నాయి. ప్రతి మార్కెట్ అగ్‌మార్క్‌నెట్‌కు (Agmarknet) పంపినట్లుగా, data.gov.in లో వచ్చినవి. మోడల్ ధర అంటే ఎక్కువ వ్యాపారం జరిగిన ధర.</string>
+    <!-- Required by Google Play in every language the app shows: translate faithfully, don't soften. -->
+    <string name="not_affiliated">Mandi ఒక స్వతంత్ర, ఓపెన్ సోర్స్ యాప్. దీనికి భారత ప్రభుత్వం, అగ్‌మార్క్‌నెట్ (Agmarknet) లేదా data.gov.in తో ఎలాంటి సంబంధం లేదు, అవి దీన్ని ఆమోదించలేదు, సమర్థించలేదు.</string>
+    <string name="source_link">సమాచారం: data.gov.in</string>
+
+    <string name="choose_state">రాష్ట్రం ఎంచుకోండి</string>
+    <string name="search_title">వెతకండి</string>
+    <!-- Both scripts, so it is clear either kind of keyboard works. -->
+    <string name="search_hint">పంట, ఉదా: ఉల్లిపాయ లేదా Onion</string>
+    <string name="no_results">గత 7 రోజుల్లో ఏ మార్కెట్ నుంచీ ఈ పంట ధర రాలేదు.</string>
+    <string name="no_results_in_state">గత 7 రోజుల్లో %1$s రాష్ట్రంలోని ఏ మార్కెట్ నుంచీ ఈ పంట ధర రాలేదు.</string>
+    <string name="all_india">భారతదేశం అంతా</string>
+    <string name="search_chip">%1$s · %2$s</string>
+    <string name="search_showing">మొత్తం %2$s, అందులో %1$s చూపిస్తున్నాం</string>
+    <string name="search_show_more">ఇంకా చూపించండి</string>
+
+    <string name="per_quintal">%1$s/క్వింటాల్</string>
+    <string name="per_kg">%1$s/కిలో</string>
+    <string name="market_line">%1$s, %2$s</string>
+    <string name="place_line">%1$s, %2$s, %3$s</string>
+    <string name="range_line">తక్కువ %1$s · ఎక్కువ %2$s (క్వింటాల్‌కు)</string>
+    <string name="modal_price">మోడల్ ధర</string>
+    <string name="arrival_date_line">సరుకు వచ్చిన తేదీ: %1$s</string>
+    <string name="previous_line">గత ధర %1$s: %2$s/క్వింటాల్</string>
+
+    <string name="arrival_today">ఈరోజు ధర</string>
+    <string name="arrival_yesterday">నిన్నటి ధర</string>
+    <plurals name="arrival_days_old">
+        <item quantity="one">%1$s ధర · %2$s రోజు పాతది</item>
+        <item quantity="other">%1$s ధర · %2$s రోజుల పాతది</item>
+    </plurals>
+
+    <string name="change_up">పెరిగింది</string>
+    <string name="change_down">తగ్గింది</string>
+    <string name="change_none">మార్పు లేదు</string>
+    <string name="change_unknown">గత ధర లేదు</string>
+
+    <string name="add_favourite">స్టార్ పెట్టండి</string>
+    <string name="remove_favourite">స్టార్ తీసేయండి</string>
+
+    <string name="trend_title">గత 30 రోజులు</string>
+    <string name="trend_description">మోడల్ ధర హెచ్చుతగ్గులు</string>
+    <string name="trend_not_enough">హెచ్చుతగ్గులు చూపించడానికి ఇంకా సరిపడా ధరలు రాలేదు.</string>
+    <string name="trend_range">తక్కువ %1$s · ఎక్కువ %2$s (క్వింటాల్‌కు)</string>
+
+    <string name="variety">రకం</string>
+    <string name="grade">గ్రేడ్</string>
+    <string name="market">మార్కెట్</string>
+    <string name="district">జిల్లా</string>
+    <string name="state">రాష్ట్రం</string>
+
+    <plurals name="market_count">
+        <item quantity="one">%1$s మార్కెట్</item>
+        <item quantity="other">%1$s మార్కెట్లు</item>
+    </plurals>
+    <plurals name="commodity_count">
+        <item quantity="one">%1$s పంట</item>
+        <item quantity="other">%1$s పంటలు</item>
+    </plurals>
+</resources>

@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Counts are %s, passed as Int.toString(), never %d: %d takes the locale's digits
+     (Devanagari in Marathi, Bengali digits in Bengali), and the app shows 0–9 everywhere,
+     as prices do. DigitsTest fails on a %d in any language. -->
 <resources>
     <string name="app_name">Mandi</string>
 
@@ -25,8 +28,8 @@
     <string name="no_results">No market reported this commodity in the last 7 days.</string>
     <string name="no_results_in_state">No market in %1$s reported this commodity in the last 7 days.</string>
     <string name="all_india">All India</string>
-    <string name="search_chip">%1$s · %2$d</string>
-    <string name="search_showing">Showing %1$d of %2$d</string>
+    <string name="search_chip">%1$s · %2$s</string>
+    <string name="search_showing">Showing %1$s of %2$s</string>
     <string name="search_show_more">Show more</string>
 
     <string name="per_quintal">%1$s/qtl</string>
@@ -41,8 +44,8 @@
     <string name="arrival_today">Reported today</string>
     <string name="arrival_yesterday">Reported yesterday</string>
     <plurals name="arrival_days_old">
-        <item quantity="one">Reported %1$s · %2$d day old</item>
-        <item quantity="other">Reported %1$s · %2$d days old</item>
+        <item quantity="one">Reported %1$s · %2$s day old</item>
+        <item quantity="other">Reported %1$s · %2$s days old</item>
     </plurals>
 
     <string name="change_up">Up</string>
@@ -65,11 +68,11 @@
     <string name="state">State</string>
 
     <plurals name="market_count">
-        <item quantity="one">%1$d market</item>
-        <item quantity="other">%1$d markets</item>
+        <item quantity="one">%1$s market</item>
+        <item quantity="other">%1$s markets</item>
     </plurals>
     <plurals name="commodity_count">
-        <item quantity="one">%1$d commodity</item>
-        <item quantity="other">%1$d commodities</item>
+        <item quantity="one">%1$s commodity</item>
+        <item quantity="other">%1$s commodities</item>
     </plurals>
 </resources>

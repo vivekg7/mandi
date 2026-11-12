@@ -13,40 +13,46 @@ those promises, it doesn't ship.
 **Size:** S = a day or less, M = a few days, L = needs pipeline or data-format
 work as well as app work.
 
-| #   | Item                                         | Area     | Priority | Size | Status     |
-| --- | -------------------------------------------- | -------- | -------- | ---- | ---------- |
-| 1   | Translate the interface, Hindi first         | Language | P1       | M    | Hindi done |
-| 2   | In-app language picker                       | Language | P1       | S    | Done       |
-| 3   | Commodity names in the state's language      | Language | P2       | M    | Done       |
-| 4   | Romanised search (`pyaz`, `aloo`)            | Language | P1       | S    | Done       |
-| 5   | State and district names in Hindi            | Language | P3       | M    | Planned    |
-| 6   | "Where should I sell?" comparison            | Feature  | P1       | S    | Done       |
-| 7   | Sort search results by price                 | Feature  | P1       | S    | Done       |
-| 8   | MSP reference and below-MSP flag             | Feature  | P1       | S    | Done       |
-| 9   | Local price alerts                           | Feature  | P2       | M    | Planned    |
-| 10  | Share a price to WhatsApp                    | Feature  | P1       | S    | Done       |
-| 11  | Home-screen widget                           | Feature  | P2       | M    | Planned    |
-| 12  | A year of history                            | Feature  | P3       | L    | Planned    |
-| 13  | Useful first launch (home district)          | UI/UX    | P1       | M    | Done       |
-| 14  | Filter and group a market's commodities      | UI/UX    | P1       | S    | Done       |
-| 15  | Readable trend chart                         | UI/UX    | P1       | S    | Done       |
-| 16  | Large-text pass                              | UI/UX    | P2       | S    | Planned    |
-| 17  | Voice search                                 | UI/UX    | P2       | S    | Planned    |
-| 18  | Per-commodity files so search downloads less | Data     | P3       | L    | Planned    |
-| 19  | Publish on F-Droid                           | Reach    | P2       | S    | Planned    |
+| #   | Item                                         | Area     | Priority | Size | Status                                  |
+| --- | -------------------------------------------- | -------- | -------- | ---- | --------------------------------------- |
+| 1   | Translate the interface, Hindi first         | Language | P1       | M    | Done; all but Hindi await native review |
+| 2   | In-app language picker                       | Language | P1       | S    | Done                                    |
+| 3   | Commodity names in the state's language      | Language | P2       | M    | Done                                    |
+| 4   | Romanised search (`pyaz`, `aloo`)            | Language | P1       | S    | Done                                    |
+| 5   | State and district names in Hindi            | Language | P3       | M    | Planned                                 |
+| 6   | "Where should I sell?" comparison            | Feature  | P1       | S    | Done                                    |
+| 7   | Sort search results by price                 | Feature  | P1       | S    | Done                                    |
+| 8   | MSP reference and below-MSP flag             | Feature  | P1       | S    | Done                                    |
+| 9   | Local price alerts                           | Feature  | P2       | M    | Planned                                 |
+| 10  | Share a price to WhatsApp                    | Feature  | P1       | S    | Done                                    |
+| 11  | Home-screen widget                           | Feature  | P2       | M    | Planned                                 |
+| 12  | A year of history                            | Feature  | P3       | L    | Planned                                 |
+| 13  | Useful first launch (home district)          | UI/UX    | P1       | M    | Done                                    |
+| 14  | Filter and group a market's commodities      | UI/UX    | P1       | S    | Done                                    |
+| 15  | Readable trend chart                         | UI/UX    | P1       | S    | Done                                    |
+| 16  | Large-text pass                              | UI/UX    | P2       | S    | Planned                                 |
+| 17  | Voice search                                 | UI/UX    | P2       | S    | Planned                                 |
+| 18  | Per-commodity files so search downloads less | Data     | P3       | L    | Planned                                 |
+| 19  | Publish on F-Droid                           | Reach    | P2       | S    | Planned                                 |
 
 ## Language
 
-Most of the people the app is for don't read English comfortably. Today the
-interface is English only (`app/src/main/res/values/strings.xml`, with no
-`values-*` translations), and Hindi appears only in the 77 commodity names in
-`core/CommodityNames.kt`. This is the biggest single barrier.
+Most of the people the app is for don't read English comfortably. Before this
+work the interface was English only, and Hindi appeared only in the 77
+commodity names in `core/CommodityNames.kt`. This was the biggest single
+barrier.
 
 1. **Translate the interface.** Start with Hindi, then Marathi, Gujarati,
    Punjabi, Telugu, Kannada, Tamil and Bengali, the languages of the states that
    report the most rows. `strings.xml` holds only about 60 strings, so each
    language is a small, contained job. A native speaker should review machine
    translations before they ship. A wrong word in a price app costs trust.
+   _Done:_ Hindi, plus Marathi, Gujarati, Punjabi, Bengali, Tamil, Telugu,
+   Kannada and Malayalam (Malayalam added because Keralam reports more rows
+   than any other state). All but Hindi are machine translations awaiting a
+   native speaker's review. Counts are passed to strings
+   as text, so they stay 0–9 next to prices, in languages whose default digits
+   aren't (Marathi, Bengali).
 2. **In-app language picker.** Many phones are set to English even when the
    user doesn't read it well, so the app can't rely on the system language.
    Android's per-app language setting (`LocaleManager`, available from API 33,

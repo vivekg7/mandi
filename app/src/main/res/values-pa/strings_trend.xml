@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Punjabi (Gurmukhi); needs a native speaker's review before release. -->
+<resources>
+    <string name="trend_selected">%1$s · %2$s</string>
+    <string name="trend_chart_description">ਭਾਅ ਦਾ ਚਾਰਟ। %2$s ਨੂੰ %1$s, %4$s ਨੂੰ %3$s। ਸਭ ਤੋਂ ਘੱਟ %5$s, ਸਭ ਤੋਂ ਵੱਧ %6$s ਪ੍ਰਤੀ ਕੁਇੰਟਲ।</string>
+    <plurals name="trend_reported_of">
+        <item quantity="one">%2$s ਵਿੱਚੋਂ %1$s ਦਿਨ ਭਾਅ ਆਇਆ</item>
+        <item quantity="other">%2$s ਵਿੱਚੋਂ %1$s ਦਿਨ ਭਾਅ ਆਇਆ</item>
+    </plurals>
+    <string name="trend_gap_note">ਟੁੱਟੀ ਲਾਈਨ: ਉਨ੍ਹਾਂ ਦਿਨਾਂ ਵਿੱਚ ਮੰਡੀ ਤੋਂ ਭਾਅ ਨਹੀਂ ਆਇਆ</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Bengali; needs a native speaker's review before release. -->
+<resources>
+    <string name="home_area_title">আপনার এলাকা বেছে নিন</string>
+    <string name="home_area_body">আপনার কাছের বাজারগুলোর আজকের দাম দেখুন। পরে এটা বদলাতে পারবেন।</string>
+    <string name="home_area_district">%1$s-এর জেলা</string>
+    <string name="home_area_whole_state">পুরো রাজ্য</string>
+    <string name="home_area_change_state">রাজ্য বদলান</string>
+    <string name="home_area_skip">এখন নয়</string>
+    <string name="home_area_cancel">বাতিল</string>
+    <string name="home_area_ask">আপনার কাছের আজকের দাম দেখুন</string>
+    <string name="home_area_change">বদলান</string>
+    <string name="today_in">আজ %1$s-এ</string>
+    <string name="today_empty">গত 7 দিনে এখানকার কোনো বাজার থেকে দাম আসেনি।</string>
+    <string name="today_hint">এই বাজারগুলোর মডেল দাম। %1$s-এর সব বাজার দেখতে কোনো ফসলে ট্যাপ করুন।</string>
+    <string name="price_range_quintal">%1$s – %2$s/কুইন্টাল</string>
+    <string name="price_range_kg">%1$s – %2$s/কেজি</string>
+
+    <string name="market_filter_hint">এখানে খুঁজুন, যেমন Onion বা piyaj</string>
+    <string name="market_filter_none">এই বাজারে “%1$s”-এর সঙ্গে মেলে এমন কিছু নেই।</string>
+    <string name="category_header">%1$s · %2$s</string>
+    <string name="category_vegetables">সবজি</string>
+    <string name="category_fruits">ফল</string>
+    <string name="category_cereals">দানাশস্য</string>
+    <string name="category_pulses">ডাল</string>
+    <string name="category_oilseeds">তেলবীজ</string>
+    <string name="category_spices">মশলা</string>
+    <string name="category_flowers">ফুল</string>
+    <string name="category_other">অন্যান্য</string>
+</resources>

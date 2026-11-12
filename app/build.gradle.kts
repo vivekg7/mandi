@@ -77,6 +77,13 @@ android {
     }
 }
 
+// LanguagesTest and DigitsTest read the string resources straight from src/main/res, which
+// Gradle doesn't otherwise count as a unit-test input: a new language folder would get a
+// cached pass from before it existed.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/res").withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

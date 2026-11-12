@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Kannada (ಬೆಲೆ, ಮಾರುಕಟ್ಟೆ, ಆವಕ, ಕ್ವಿಂಟಾಲ್); needs a native speaker's review before release. -->
+<resources>
+    <string name="app_name">Mandi</string>
+
+    <string name="back">ಹಿಂದೆ</string>
+    <string name="search">ಬೆಳೆ ಹುಡುಕಿ</string>
+    <string name="refresh">ರಿಫ್ರೆಶ್ ಮಾಡಿ</string>
+    <string name="clear">ಅಳಿಸಿ</string>
+    <string name="retry">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="loading">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="browse_markets">ಮಾರುಕಟ್ಟೆಗಳನ್ನು ನೋಡಿ</string>
+
+    <string name="updated_status">ಬೆಲೆಗಳು ಅಪ್‌ಡೇಟ್ ಆಗಿವೆ: %1$s</string>
+    <string name="offline_status">ಆಫ್‌ಲೈನ್ · ಉಳಿಸಿದ ಬೆಲೆಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ (%1$s)</string>
+    <string name="load_failed">ಬೆಲೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="no_favourites">ಯಾವುದಾದರೂ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಒಂದು ಬೆಳೆಗೆ ಸ್ಟಾರ್ (★) ಹಾಕಿ, ಅದರ ಬೆಲೆ ದಿನಾ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.</string>
+    <string name="no_recent_report">ಕಳೆದ 7 ದಿನಗಳಲ್ಲಿ ಬೆಲೆ ಬಂದಿಲ್ಲ</string>
+    <string name="unit_note">ಬೆಲೆಗಳು ಕ್ವಿಂಟಾಲ್‌ಗೆ (100 ಕೆಜಿ) ರೂಪಾಯಿಗಳಲ್ಲಿವೆ. ಪ್ರತಿ ಮಾರುಕಟ್ಟೆ ಅಗ್‌ಮಾರ್ಕ್‌ನೆಟ್‌ಗೆ (Agmarknet) ಕಳಿಸಿದಂತೆ, data.gov.in ನಲ್ಲಿ ಪ್ರಕಟವಾದವು. ಮಾದರಿ ಬೆಲೆ ಎಂದರೆ ಹೆಚ್ಚು ವ್ಯಾಪಾರ ನಡೆದ ಬೆಲೆ.</string>
+    <!-- Required by Google Play in every language the app shows: translate faithfully, don't soften. -->
+    <string name="not_affiliated">Mandi ಒಂದು ಸ್ವತಂತ್ರ, ಓಪನ್ ಸೋರ್ಸ್ ಆ್ಯಪ್. ಇದಕ್ಕೆ ಭಾರತ ಸರ್ಕಾರ, ಅಗ್‌ಮಾರ್ಕ್‌ನೆಟ್ (Agmarknet) ಅಥವಾ data.gov.in ಜೊತೆ ಯಾವುದೇ ಸಂಬಂಧವಿಲ್ಲ, ಮತ್ತು ಅವು ಇದನ್ನು ಅನುಮೋದಿಸಿಲ್ಲ ಅಥವಾ ಬೆಂಬಲಿಸಿಲ್ಲ.</string>
+    <string name="source_link">ಮಾಹಿತಿ: data.gov.in</string>
+
+    <string name="choose_state">ರಾಜ್ಯ ಆರಿಸಿ</string>
+    <string name="search_title">ಹುಡುಕಿ</string>
+    <!-- Both scripts, so it is clear either kind of keyboard works. -->
+    <string name="search_hint">ಬೆಳೆ, ಉದಾ: ಈರುಳ್ಳಿ ಅಥವಾ Onion</string>
+    <string name="no_results">ಕಳೆದ 7 ದಿನಗಳಲ್ಲಿ ಯಾವ ಮಾರುಕಟ್ಟೆಯಿಂದಲೂ ಈ ಬೆಳೆಯ ಬೆಲೆ ಬಂದಿಲ್ಲ.</string>
+    <string name="no_results_in_state">ಕಳೆದ 7 ದಿನಗಳಲ್ಲಿ %1$s ರಾಜ್ಯದ ಯಾವ ಮಾರುಕಟ್ಟೆಯಿಂದಲೂ ಈ ಬೆಳೆಯ ಬೆಲೆ ಬಂದಿಲ್ಲ.</string>
+    <string name="all_india">ಇಡೀ ಭಾರತ</string>
+    <string name="search_chip">%1$s · %2$s</string>
+    <string name="search_showing">ಒಟ್ಟು %2$s, ಅದರಲ್ಲಿ %1$s ತೋರಿಸಲಾಗಿದೆ</string>
+    <string name="search_show_more">ಇನ್ನಷ್ಟು ತೋರಿಸಿ</string>
+
+    <string name="per_quintal">%1$s/ಕ್ವಿಂಟಾಲ್</string>
+    <string name="per_kg">%1$s/ಕೆಜಿ</string>
+    <string name="market_line">%1$s, %2$s</string>
+    <string name="place_line">%1$s, %2$s, %3$s</string>
+    <string name="range_line">ಕಡಿಮೆ %1$s · ಹೆಚ್ಚು %2$s (ಕ್ವಿಂಟಾಲ್‌ಗೆ)</string>
+    <!-- ಮಾದರಿ ಬೆಲೆ is the term Karnataka APMC price lists use for the modal price. -->
+    <string name="modal_price">ಮಾದರಿ ಬೆಲೆ</string>
+    <string name="arrival_date_line">ಆವಕ ದಿನಾಂಕ: %1$s</string>
+    <string name="previous_line">ಹಿಂದಿನ ಬೆಲೆ %1$s: %2$s/ಕ್ವಿಂಟಾಲ್</string>
+
+    <string name="arrival_today">ಇಂದಿನ ಬೆಲೆ</string>
+    <string name="arrival_yesterday">ನಿನ್ನೆಯ ಬೆಲೆ</string>
+    <plurals name="arrival_days_old">
+        <item quantity="one">%1$s ರ ಬೆಲೆ · %2$s ದಿನ ಹಳೆಯದು</item>
+        <item quantity="other">%1$s ರ ಬೆಲೆ · %2$s ದಿನ ಹಳೆಯದು</item>
+    </plurals>
+
+    <string name="change_up">ಏರಿದೆ</string>
+    <string name="change_down">ಇಳಿದಿದೆ</string>
+    <string name="change_none">ಬದಲಾವಣೆ ಇಲ್ಲ</string>
+    <string name="change_unknown">ಹಿಂದಿನ ಬೆಲೆ ಇಲ್ಲ</string>
+
+    <string name="add_favourite">ಸ್ಟಾರ್ ಹಾಕಿ</string>
+    <string name="remove_favourite">ಸ್ಟಾರ್ ತೆಗೆಯಿರಿ</string>
+
+    <string name="trend_title">ಕಳೆದ 30 ದಿನ</string>
+    <string name="trend_description">ಮಾದರಿ ಬೆಲೆಯ ಏರಿಳಿತ</string>
+    <string name="trend_not_enough">ಏರಿಳಿತ ತೋರಿಸಲು ಇನ್ನೂ ಸಾಕಷ್ಟು ಬೆಲೆಗಳು ಬಂದಿಲ್ಲ.</string>
+    <string name="trend_range">ಕಡಿಮೆ %1$s · ಹೆಚ್ಚು %2$s (ಕ್ವಿಂಟಾಲ್‌ಗೆ)</string>
+
+    <string name="variety">ತಳಿ</string>
+    <string name="grade">ಗ್ರೇಡ್</string>
+    <string name="market">ಮಾರುಕಟ್ಟೆ</string>
+    <string name="district">ಜಿಲ್ಲೆ</string>
+    <string name="state">ರಾಜ್ಯ</string>
+
+    <plurals name="market_count">
+        <item quantity="one">%1$s ಮಾರುಕಟ್ಟೆ</item>
+        <item quantity="other">%1$s ಮಾರುಕಟ್ಟೆಗಳು</item>
+    </plurals>
+    <plurals name="commodity_count">
+        <item quantity="one">%1$s ಬೆಳೆ</item>
+        <item quantity="other">%1$s ಬೆಳೆಗಳು</item>
+    </plurals>
+</resources>

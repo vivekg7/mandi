@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Telugu; needs a native speaker's review before release. -->
+<resources>
+    <string name="trend_selected">%1$s · %2$s</string>
+    <string name="trend_chart_description">ధరల చార్ట్. %2$s నాడు %1$s, %4$s నాడు %3$s. తక్కువ %5$s, ఎక్కువ %6$s (క్వింటాల్‌కు).</string>
+    <plurals name="trend_reported_of">
+        <item quantity="one">%2$s రోజులో %1$s రోజు ధర వచ్చింది</item>
+        <item quantity="other">%2$s రోజుల్లో %1$s రోజులు ధర వచ్చింది</item>
+    </plurals>
+    <string name="trend_gap_note">చుక్కల గీత: ఆ రోజుల్లో ధర రాలేదు</string>
+</resources>

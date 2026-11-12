@@ -113,7 +113,7 @@ private fun OfferList(
         TextButton(onClick = { expanded = !expanded }, modifier = Modifier.padding(horizontal = 4.dp)) {
             Text(
                 if (expanded) stringResource(R.string.compare_show_fewer)
-                else stringResource(R.string.compare_show_all, offers.size),
+                else stringResource(R.string.compare_show_all, offers.size.toString()),
             )
         }
     }

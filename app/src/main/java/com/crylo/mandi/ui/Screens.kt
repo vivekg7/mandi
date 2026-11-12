@@ -306,7 +306,7 @@ private fun StatesScreen(vm: MandiViewModel) {
         items(states, key = { it.slug }) { state ->
             SimpleRow(
                 state.name,
-                pluralStringResource(R.plurals.market_count, state.markets, state.markets) +
+                pluralStringResource(R.plurals.market_count, state.markets, state.markets.toString()) +
                     (state.latest?.let { " · " + formatDay(it) } ?: ""),
             ) { vm.navigate(Screen.Districts(state.slug)) }
         }
@@ -321,7 +321,7 @@ private fun DistrictsScreen(vm: MandiViewModel, slug: String) {
         if (data == null && slug !in vm.loadingStates) item { Message(stringResource(R.string.load_failed), null) {} }
         items(data?.districts.orEmpty(), key = { it }) { district ->
             val markets = data!!.markets(district).size
-            SimpleRow(district, pluralStringResource(R.plurals.market_count, markets, markets)) {
+            SimpleRow(district, pluralStringResource(R.plurals.market_count, markets, markets.toString())) {
                 vm.navigate(Screen.Markets(slug, district))
             }
         }
@@ -336,7 +336,7 @@ private fun MarketsScreen(vm: MandiViewModel, slug: String, district: String) {
             val rows = data!!.rowsAt(district, market)
             SimpleRow(
                 market,
-                pluralStringResource(R.plurals.commodity_count, rows.size, rows.size) +
+                pluralStringResource(R.plurals.commodity_count, rows.size, rows.size.toString()) +
                     " · " + formatDay(rows.maxOf { it.arrival }),
             ) { vm.navigate(Screen.Market(slug, district, market)) }
         }
@@ -446,7 +446,7 @@ private fun SearchScreen(vm: MandiViewModel) {
                 if (results.rows.size < results.total) {
                     item {
                         Message(
-                            stringResource(R.string.search_showing, results.rows.size, results.total),
+                            stringResource(R.string.search_showing, results.rows.size.toString(), results.total.toString()),
                             stringResource(R.string.search_show_more),
                             vm::showMoreResults,
                         )
@@ -476,14 +476,14 @@ private fun StateChips(vm: MandiViewModel, results: SearchResult) {
             FilterChip(
                 selected = vm.searchState == null,
                 onClick = { vm.pickSearchState(null) },
-                label = { Text(stringResource(R.string.search_chip, stringResource(R.string.all_india), results.allIndia)) },
+                label = { Text(stringResource(R.string.search_chip, stringResource(R.string.all_india), results.allIndia.toString())) },
             )
         }
         items(chips, key = { it.slug }) { chip ->
             FilterChip(
                 selected = vm.searchState == chip.slug,
                 onClick = { vm.pickSearchState(chip.slug) },
-                label = { Text(stringResource(R.string.search_chip, chip.name, chip.count)) },
+                label = { Text(stringResource(R.string.search_chip, chip.name, chip.count.toString())) },
             )
         }
     }

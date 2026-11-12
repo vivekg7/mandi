@@ -78,7 +78,7 @@ internal fun TrendCard(vm: MandiViewModel, key: SeriesKey) {
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(Modifier.height(8.dp))
-            val reportedText = pluralStringResource(R.plurals.trend_reported_of, days.size, summary.reported, days.size)
+            val reportedText = pluralStringResource(R.plurals.trend_reported_of, days.size, summary.reported.toString(), days.size.toString())
             val description = stringResource(
                 R.string.trend_chart_description,
                 price(summary.first), day(summary.firstIndex),

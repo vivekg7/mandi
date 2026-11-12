@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Punjabi (Gurmukhi); needs a native speaker's review before release. -->
+<resources>
+    <string name="home_area_title">ਆਪਣਾ ਇਲਾਕਾ ਚੁਣੋ</string>
+    <string name="home_area_body">ਆਪਣੇ ਨੇੜੇ ਦੀਆਂ ਮੰਡੀਆਂ ਦੇ ਅੱਜ ਦੇ ਭਾਅ ਵੇਖੋ। ਇਹ ਬਾਅਦ ਵਿੱਚ ਬਦਲ ਸਕਦੇ ਹੋ।</string>
+    <string name="home_area_district">%1$s ਵਿੱਚ ਜ਼ਿਲ੍ਹਾ</string>
+    <string name="home_area_whole_state">ਪੂਰਾ ਸੂਬਾ</string>
+    <string name="home_area_change_state">ਸੂਬਾ ਬਦਲੋ</string>
+    <string name="home_area_skip">ਹਾਲੇ ਨਹੀਂ</string>
+    <string name="home_area_cancel">ਰੱਦ ਕਰੋ</string>
+    <string name="home_area_ask">ਆਪਣੇ ਨੇੜੇ ਦੇ ਅੱਜ ਦੇ ਭਾਅ ਵੇਖੋ</string>
+    <string name="home_area_change">ਬਦਲੋ</string>
+    <string name="today_in">ਅੱਜ %1$s ਵਿੱਚ</string>
+    <string name="today_empty">ਪਿਛਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ ਇੱਥੋਂ ਦੀ ਕਿਸੇ ਮੰਡੀ ਤੋਂ ਭਾਅ ਨਹੀਂ ਆਇਆ।</string>
+    <string name="today_hint">ਇਨ੍ਹਾਂ ਮੰਡੀਆਂ ਦੇ ਮਾਡਲ ਭਾਅ। %1$s ਦੀਆਂ ਸਾਰੀਆਂ ਮੰਡੀਆਂ ਵੇਖਣ ਲਈ ਕਿਸੇ ਫ਼ਸਲ ਨੂੰ ਛੂਹੋ।</string>
+    <string name="price_range_quintal">%1$s – %2$s/ਕੁਇੰਟਲ</string>
+    <string name="price_range_kg">%1$s – %2$s/ਕਿਲੋ</string>
+
+    <string name="market_filter_hint">ਇੱਥੇ ਲੱਭੋ, ਜਿਵੇਂ Onion ਜਾਂ piaz</string>
+    <string name="market_filter_none">ਇਸ ਮੰਡੀ ਵਿੱਚ “%1$s” ਨਾਲ ਮਿਲਦਾ ਕੁਝ ਨਹੀਂ ਹੈ।</string>
+    <string name="category_header">%1$s · %2$s</string>
+    <string name="category_vegetables">ਸਬਜ਼ੀਆਂ</string>
+    <string name="category_fruits">ਫਲ</string>
+    <string name="category_cereals">ਅਨਾਜ</string>
+    <string name="category_pulses">ਦਾਲਾਂ</string>
+    <string name="category_oilseeds">ਤੇਲ ਬੀਜ</string>
+    <string name="category_spices">ਮਸਾਲੇ</string>
+    <string name="category_flowers">ਫੁੱਲ</string>
+    <string name="category_other">ਹੋਰ</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Marathi; needs a native speaker's review before release. -->
+<resources>
+    <string name="trend_selected">%1$s · %2$s</string>
+    <string name="trend_chart_description">भावाचा चार्ट. %2$s ला %1$s, %4$s ला %3$s. किमान %5$s, कमाल %6$s प्रति क्विंटल.</string>
+    <plurals name="trend_reported_of">
+        <item quantity="one">%2$s पैकी %1$s दिवस भाव आला</item>
+        <item quantity="other">%2$s पैकी %1$s दिवस भाव आला</item>
+    </plurals>
+    <string name="trend_gap_note">तुटक रेषा: त्या दिवसांत भाव आलेला नाही</string>
+</resources>

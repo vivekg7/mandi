@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Telugu; needs a native speaker's review before release. -->
+<resources>
+    <string name="home_area_title">మీ ప్రాంతం ఎంచుకోండి</string>
+    <string name="home_area_body">మీ దగ్గరి మార్కెట్లలో ఈరోజు ధరలు చూడండి. దీన్ని తర్వాత మార్చుకోవచ్చు.</string>
+    <string name="home_area_district">%1$s రాష్ట్రంలో జిల్లా</string>
+    <string name="home_area_whole_state">రాష్ట్రం మొత్తం</string>
+    <string name="home_area_change_state">రాష్ట్రం మార్చండి</string>
+    <string name="home_area_skip">ఇప్పుడు వద్దు</string>
+    <string name="home_area_cancel">రద్దు చేయండి</string>
+    <string name="home_area_ask">మీ దగ్గరి ఈరోజు ధరలు చూడండి</string>
+    <string name="home_area_change">మార్చండి</string>
+    <!-- Place first, so no case ending has to be joined to an English place name. -->
+    <string name="today_in">%1$s: ఈరోజు ధరలు</string>
+    <string name="today_empty">గత 7 రోజుల్లో ఇక్కడి ఏ మార్కెట్ నుంచీ ధర రాలేదు.</string>
+    <string name="today_hint">ఈ మార్కెట్లలో మోడల్ ధరలు. %1$s రాష్ట్రంలోని అన్ని మార్కెట్లు చూడటానికి ఒక పంటను నొక్కండి.</string>
+    <string name="price_range_quintal">%1$s – %2$s/క్వింటాల్</string>
+    <string name="price_range_kg">%1$s – %2$s/కిలో</string>
+
+    <string name="market_filter_hint">ఇక్కడ వెతకండి, ఉదా: Onion</string>
+    <string name="market_filter_none">ఈ మార్కెట్‌లో “%1$s” కి సరిపోయేది ఏదీ లేదు.</string>
+    <string name="category_header">%1$s · %2$s</string>
+    <string name="category_vegetables">కూరగాయలు</string>
+    <string name="category_fruits">పండ్లు</string>
+    <string name="category_cereals">ధాన్యాలు</string>
+    <string name="category_pulses">పప్పులు</string>
+    <string name="category_oilseeds">నూనెగింజలు</string>
+    <string name="category_spices">మసాలాలు</string>
+    <string name="category_flowers">పూలు</string>
+    <string name="category_other">ఇతరాలు</string>
+</resources>

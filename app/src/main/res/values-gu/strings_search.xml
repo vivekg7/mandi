@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Gujarati; needs a native speaker's review before release. -->
+<resources>
+    <string name="search_sort_highest">સૌથી ઊંચો ભાવ</string>
+    <string name="search_sort_lowest">સૌથી નીચો ભાવ</string>
+    <string name="search_sort_latest">સૌથી તાજો ભાવ</string>
+    <string name="search_sort_description">ભાવનો ક્રમ બદલો, હમણાં %1$s</string>
+</resources>

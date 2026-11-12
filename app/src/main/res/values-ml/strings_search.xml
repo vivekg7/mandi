@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Malayalam; needs a native speaker's review before release. -->
+<resources>
+    <string name="search_sort_highest">കൂടിയ വില</string>
+    <string name="search_sort_lowest">കുറഞ്ഞ വില</string>
+    <string name="search_sort_latest">പുതിയ വില</string>
+    <string name="search_sort_description">ക്രമം മാറ്റുക, ഇപ്പോൾ %1$s</string>
+</resources>

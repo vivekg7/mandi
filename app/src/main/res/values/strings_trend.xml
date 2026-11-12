@@ -5,10 +5,10 @@
     <!-- Read by TalkBack for the trend chart: first price and its date, last price and
          its date, low, high. trend_reported_of follows it. -->
     <string name="trend_chart_description">Price chart. %1$s on %2$s, %3$s on %4$s. Low %5$s, high %6$s per quintal.</string>
-    <!-- The quantity is the number of days in the window (%2$d), which the noun follows. -->
+    <!-- The quantity is the number of days in the window (%2$s), which the noun follows. -->
     <plurals name="trend_reported_of">
-        <item quantity="one">Reported on %1$d of %2$d day</item>
-        <item quantity="other">Reported on %1$d of %2$d days</item>
+        <item quantity="one">Reported on %1$s of %2$s day</item>
+        <item quantity="other">Reported on %1$s of %2$s days</item>
     </plurals>
     <string name="trend_gap_note">Dashed line: no report on those days</string>
 </resources>

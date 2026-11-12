@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Punjabi (Gurmukhi); needs a native speaker's review before release. -->
+<resources>
+    <!-- Where to sell -->
+    <string name="compare_title">ਕਿੱਥੇ ਵੇਚੀਏ</string>
+    <string name="compare_subtitle">ਹੋਰ ਮੰਡੀਆਂ ਦਾ ਮਾਡਲ ਭਾਅ, ਅਤੇ %1$s ਨਾਲੋਂ ਫ਼ਰਕ</string>
+    <string name="compare_district">%1$s ਜ਼ਿਲ੍ਹੇ ਵਿੱਚ</string>
+    <string name="compare_state">%1$s ਵਿੱਚ ਬਾਕੀ ਥਾਂਵਾਂ</string>
+    <string name="compare_none_district">ਪਿਛਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ ਇਸ ਜ਼ਿਲ੍ਹੇ ਦੀ ਕਿਸੇ ਹੋਰ ਮੰਡੀ ਨੇ ਇਸਦਾ ਭਾਅ ਨਹੀਂ ਭੇਜਿਆ।</string>
+    <string name="compare_none_state">ਪਿਛਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ ਸੂਬੇ ਦੀ ਕਿਸੇ ਹੋਰ ਮੰਡੀ ਨੇ ਇਸਦਾ ਭਾਅ ਨਹੀਂ ਭੇਜਿਆ।</string>
+    <string name="compare_any_variety">%1$s ਦਾ ਭਾਅ ਥੋੜ੍ਹੀਆਂ ਮੰਡੀਆਂ ਨੇ ਭੇਜਿਆ, ਇਸ ਲਈ ਸਾਰੀਆਂ ਕਿਸਮਾਂ ਦਿਖਾਈਆਂ ਗਈਆਂ ਹਨ। ਵੱਖ-ਵੱਖ ਕਿਸਮਾਂ ਦਾ ਭਾਅ ਵੱਖਰਾ ਹੁੰਦਾ ਹੈ।</string>
+    <string name="compare_show_all">ਸਾਰੀਆਂ %1$s ਵੇਖੋ</string>
+    <string name="compare_show_fewer">ਘੱਟ ਵੇਖੋ</string>
+
+    <!-- MSP: Punjab's farmers say MSP itself. -->
+    <string name="msp_line">ਐੱਮਐੱਸਪੀ %1$s: %2$s/ਕੁਇੰਟਲ</string>
+    <string name="msp_below">ਐੱਮਐੱਸਪੀ ਤੋਂ %1$s ਘੱਟ</string>
+    <string name="msp_lower_rate">%1$s ਦਾ ਰੇਟ, ਜੋ ਦੋ ਰੇਟਾਂ ਵਿੱਚੋਂ ਘੱਟ ਹੈ। ਇਸ ਜਾਣਕਾਰੀ ਵਿੱਚ ਨਹੀਂ ਲਿਖਿਆ ਕਿ ਕਿਹੜਾ ਰੇਟ ਲਾਗੂ ਹੈ।</string>
+    <string name="msp_paddy_common">ਆਮ ਝੋਨਾ</string>
+    <string name="msp_paddy_grade_a">ਗ੍ਰੇਡ ਏ ਝੋਨਾ</string>
+    <string name="msp_jowar_hybrid">ਹਾਈਬ੍ਰਿਡ ਜਵਾਰ</string>
+    <string name="msp_jowar_maldandi">ਮਾਲਦੰਡੀ ਜਵਾਰ</string>
+    <string name="msp_cotton_medium">ਦਰਮਿਆਨੇ ਰੇਸ਼ੇ ਵਾਲੀ ਕਪਾਹ</string>
+    <string name="msp_cotton_long">ਲੰਬੇ ਰੇਸ਼ੇ ਵਾਲੀ ਕਪਾਹ</string>
+
+    <!-- Share -->
+    <string name="share">ਸ਼ੇਅਰ ਕਰੋ</string>
+    <string name="share_chooser">ਭਾਅ ਸ਼ੇਅਰ ਕਰੋ</string>
+    <string name="share_price">%1$s/ਕੁਇੰਟਲ (%2$s/ਕਿਲੋ) · %3$s</string>
+    <string name="share_range">ਸਭ ਤੋਂ ਘੱਟ %1$s · ਸਭ ਤੋਂ ਵੱਧ %2$s</string>
+    <string name="share_via">Mandi ਐਪ ਤੋਂ</string>
+</resources>

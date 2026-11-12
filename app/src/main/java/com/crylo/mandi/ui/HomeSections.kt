@@ -122,7 +122,7 @@ private fun AreaCommodityRow(item: AreaCommodity, stateSlug: String, onClick: ()
         },
         supportingContent = {
             Column {
-                Text(pluralStringResource(R.plurals.market_count, item.markets, item.markets))
+                Text(pluralStringResource(R.plurals.market_count, item.markets, item.markets.toString()))
                 ArrivalText(item.latest)
             }
         },

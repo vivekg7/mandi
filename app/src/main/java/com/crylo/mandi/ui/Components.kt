@@ -92,7 +92,7 @@ fun ArrivalText(date: LocalDate, modifier: Modifier = Modifier) {
     val text = when (days) {
         0L -> stringResource(R.string.arrival_today)
         1L -> stringResource(R.string.arrival_yesterday)
-        else -> pluralStringResource(R.plurals.arrival_days_old, days.toInt(), formatDay(date), days.toInt())
+        else -> pluralStringResource(R.plurals.arrival_days_old, days.toInt(), formatDay(date), days.toString())
     }
     Text(
         text,

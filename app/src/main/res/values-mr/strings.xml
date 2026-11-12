@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Marathi; needs a native speaker's review before release. -->
+<resources>
+    <string name="app_name">Mandi</string>
+
+    <string name="back">मागे</string>
+    <string name="search">शेतमाल शोधा</string>
+    <string name="refresh">रिफ्रेश करा</string>
+    <string name="clear">पुसा</string>
+    <string name="retry">पुन्हा प्रयत्न करा</string>
+    <string name="loading">लोड होत आहे…</string>
+    <string name="browse_markets">बाजार पहा</string>
+
+    <string name="updated_status">भाव अपडेट झाले: %1$s</string>
+    <string name="offline_status">ऑफलाइन · %1$s चे सेव्ह केलेले भाव दिसत आहेत</string>
+    <string name="load_failed">भाव लोड झाले नाहीत. इंटरनेट कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="no_favourites">एखाद्या बाजारातील शेतमालाला स्टार (★) लावा, त्याचा भाव रोज इथे दिसेल.</string>
+    <string name="no_recent_report">गेल्या 7 दिवसांत भाव आलेला नाही</string>
+    <!-- सर्वसाधारण दर is what Maharashtra APMC boards call the modal price. -->
+    <string name="unit_note">भाव रुपये प्रति क्विंटल (100 किलो) मध्ये आहेत, जसे प्रत्येक बाजाराने ॲगमार्कनेट (Agmarknet) ला कळवले आणि data.gov.in वर प्रसिद्ध झाले. सर्वसाधारण भाव म्हणजे ज्या भावाने सर्वात जास्त सौदे झाले तो भाव.</string>
+    <!-- Required by Google Play: translate faithfully, don't soften. -->
+    <string name="not_affiliated">Mandi हे एक स्वतंत्र, ओपन-सोर्स ॲप आहे. याचा भारत सरकार, ॲगमार्कनेट (Agmarknet) किंवा data.gov.in शी कोणताही संबंध नाही, आणि त्यांनी याला मान्यता किंवा पाठिंबा दिलेला नाही.</string>
+    <string name="source_link">स्रोत: data.gov.in</string>
+
+    <string name="choose_state">राज्य निवडा</string>
+    <string name="search_title">शोधा</string>
+    <!-- Both scripts, so it is clear either kind of keyboard works. -->
+    <string name="search_hint">शेतमाल, उदा. कांदा किंवा Onion</string>
+    <string name="no_results">गेल्या 7 दिवसांत कोणत्याही बाजारातून या शेतमालाचा भाव आलेला नाही.</string>
+    <string name="no_results_in_state">गेल्या 7 दिवसांत %1$s मधील कोणत्याही बाजारातून या शेतमालाचा भाव आलेला नाही.</string>
+    <string name="all_india">संपूर्ण भारत</string>
+    <string name="search_chip">%1$s · %2$s</string>
+    <string name="search_showing">%2$s पैकी %1$s दिसत आहेत</string>
+    <string name="search_show_more">आणखी दाखवा</string>
+
+    <string name="per_quintal">%1$s/क्विंटल</string>
+    <string name="per_kg">%1$s/किलो</string>
+    <string name="market_line">%1$s, %2$s</string>
+    <string name="place_line">%1$s, %2$s, %3$s</string>
+    <string name="range_line">किमान %1$s · कमाल %2$s प्रति क्विंटल</string>
+    <string name="modal_price">सर्वसाधारण भाव</string>
+    <string name="arrival_date_line">आवकेची तारीख: %1$s</string>
+    <string name="previous_line">आधीचा भाव %1$s: %2$s/क्विंटल</string>
+
+    <string name="arrival_today">आजचा भाव</string>
+    <string name="arrival_yesterday">कालचा भाव</string>
+    <plurals name="arrival_days_old">
+        <item quantity="one">%1$s चा भाव · %2$s दिवस जुना</item>
+        <item quantity="other">%1$s चा भाव · %2$s दिवस जुना</item>
+    </plurals>
+
+    <string name="change_up">वाढला</string>
+    <string name="change_down">घटला</string>
+    <string name="change_none">बदल नाही</string>
+    <string name="change_unknown">आधीचा भाव नाही</string>
+
+    <string name="add_favourite">स्टार लावा</string>
+    <string name="remove_favourite">स्टार काढा</string>
+
+    <string name="trend_title">गेले 30 दिवस</string>
+    <string name="trend_description">सर्वसाधारण भावाचा चढ-उतार</string>
+    <string name="trend_not_enough">चढ-उतार दाखवण्याइतके भाव अजून आलेले नाहीत.</string>
+    <string name="trend_range">किमान %1$s · कमाल %2$s प्रति क्विंटल</string>
+
+    <string name="variety">जात</string>
+    <string name="grade">ग्रेड</string>
+    <string name="market">बाजार</string>
+    <string name="district">जिल्हा</string>
+    <string name="state">राज्य</string>
+
+    <plurals name="market_count">
+        <item quantity="one">%1$s बाजार</item>
+        <item quantity="other">%1$s बाजार</item>
+    </plurals>
+    <plurals name="commodity_count">
+        <item quantity="one">%1$s शेतमाल</item>
+        <item quantity="other">%1$s शेतमाल</item>
+    </plurals>
+</resources>

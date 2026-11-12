@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Punjabi (Gurmukhi); needs a native speaker's review before release. -->
+<resources>
+    <string name="app_name">Mandi</string>
+
+    <string name="back">ਪਿੱਛੇ</string>
+    <string name="search">ਫ਼ਸਲ ਲੱਭੋ</string>
+    <string name="refresh">ਤਾਜ਼ਾ ਕਰੋ</string>
+    <string name="clear">ਮਿਟਾਓ</string>
+    <string name="retry">ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="loading">ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="browse_markets">ਮੰਡੀਆਂ ਵੇਖੋ</string>
+
+    <string name="updated_status">ਭਾਅ ਅੱਪਡੇਟ ਹੋਏ: %1$s</string>
+    <string name="offline_status">ਆਫ਼ਲਾਈਨ · %1$s ਦੇ ਸੇਵ ਕੀਤੇ ਭਾਅ ਦਿਖ ਰਹੇ ਹਨ</string>
+    <string name="load_failed">ਭਾਅ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ। ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਵੇਖੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="no_favourites">ਕਿਸੇ ਮੰਡੀ ਵਿੱਚ ਕਿਸੇ ਫ਼ਸਲ ਉੱਤੇ ਸਟਾਰ (★) ਲਾਓ, ਉਸਦਾ ਭਾਅ ਰੋਜ਼ ਇੱਥੇ ਦਿਖੇਗਾ।</string>
+    <string name="no_recent_report">ਪਿਛਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ ਭਾਅ ਨਹੀਂ ਆਇਆ</string>
+    <string name="unit_note">ਭਾਅ ਰੁਪਏ ਪ੍ਰਤੀ ਕੁਇੰਟਲ (100 ਕਿਲੋ) ਵਿੱਚ ਹਨ, ਜਿਵੇਂ ਹਰ ਮੰਡੀ ਨੇ ਐਗਮਾਰਕਨੈੱਟ (Agmarknet) ਨੂੰ ਭੇਜੇ ਅਤੇ data.gov.in ਉੱਤੇ ਜਾਰੀ ਹੋਏ। ਮਾਡਲ ਭਾਅ ਉਹ ਭਾਅ ਹੈ ਜਿਸ ਉੱਤੇ ਸਭ ਤੋਂ ਵੱਧ ਸੌਦੇ ਹੋਏ।</string>
+    <!-- Required by Google Play: translate faithfully, don't soften. -->
+    <string name="not_affiliated">Mandi ਇੱਕ ਆਜ਼ਾਦ, ਓਪਨ-ਸੋਰਸ ਐਪ ਹੈ। ਇਸਦਾ ਭਾਰਤ ਸਰਕਾਰ, ਐਗਮਾਰਕਨੈੱਟ (Agmarknet) ਜਾਂ data.gov.in ਨਾਲ ਕੋਈ ਸਬੰਧ ਨਹੀਂ ਹੈ, ਅਤੇ ਨਾ ਹੀ ਉਨ੍ਹਾਂ ਨੇ ਇਸਨੂੰ ਮਾਨਤਾ ਜਾਂ ਸਮਰਥਨ ਦਿੱਤਾ ਹੈ।</string>
+    <string name="source_link">ਸਰੋਤ: data.gov.in</string>
+
+    <!-- ਸੂਬਾ, not ਰਾਜ: the everyday Punjabi word for a state. -->
+    <string name="choose_state">ਸੂਬਾ ਚੁਣੋ</string>
+    <string name="search_title">ਲੱਭੋ</string>
+    <!-- Both scripts, so it is clear either kind of keyboard works. -->
+    <string name="search_hint">ਫ਼ਸਲ, ਜਿਵੇਂ ਪਿਆਜ਼ ਜਾਂ Onion</string>
+    <string name="no_results">ਪਿਛਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ ਕਿਸੇ ਮੰਡੀ ਤੋਂ ਇਸ ਫ਼ਸਲ ਦਾ ਭਾਅ ਨਹੀਂ ਆਇਆ।</string>
+    <string name="no_results_in_state">ਪਿਛਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ %1$s ਦੀ ਕਿਸੇ ਮੰਡੀ ਤੋਂ ਇਸ ਫ਼ਸਲ ਦਾ ਭਾਅ ਨਹੀਂ ਆਇਆ।</string>
+    <string name="all_india">ਸਾਰਾ ਭਾਰਤ</string>
+    <string name="search_chip">%1$s · %2$s</string>
+    <string name="search_showing">%2$s ਵਿੱਚੋਂ %1$s ਦਿਖ ਰਹੇ ਹਨ</string>
+    <string name="search_show_more">ਹੋਰ ਵੇਖੋ</string>
+
+    <string name="per_quintal">%1$s/ਕੁਇੰਟਲ</string>
+    <string name="per_kg">%1$s/ਕਿਲੋ</string>
+    <string name="market_line">%1$s, %2$s</string>
+    <string name="place_line">%1$s, %2$s, %3$s</string>
+    <string name="range_line">ਸਭ ਤੋਂ ਘੱਟ %1$s · ਸਭ ਤੋਂ ਵੱਧ %2$s ਪ੍ਰਤੀ ਕੁਇੰਟਲ</string>
+    <string name="modal_price">ਮਾਡਲ ਭਾਅ</string>
+    <string name="arrival_date_line">ਆਮਦ ਦੀ ਤਾਰੀਖ਼: %1$s</string>
+    <string name="previous_line">ਪਿਛਲਾ ਭਾਅ %1$s: %2$s/ਕੁਇੰਟਲ</string>
+
+    <string name="arrival_today">ਅੱਜ ਦਾ ਭਾਅ</string>
+    <string name="arrival_yesterday">ਕੱਲ੍ਹ ਦਾ ਭਾਅ</string>
+    <plurals name="arrival_days_old">
+        <item quantity="one">%1$s ਦਾ ਭਾਅ · %2$s ਦਿਨ ਪੁਰਾਣਾ</item>
+        <item quantity="other">%1$s ਦਾ ਭਾਅ · %2$s ਦਿਨ ਪੁਰਾਣਾ</item>
+    </plurals>
+
+    <string name="change_up">ਵਧਿਆ</string>
+    <string name="change_down">ਘਟਿਆ</string>
+    <string name="change_none">ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ</string>
+    <string name="change_unknown">ਪਿਛਲਾ ਭਾਅ ਨਹੀਂ</string>
+
+    <string name="add_favourite">ਸਟਾਰ ਲਾਓ</string>
+    <string name="remove_favourite">ਸਟਾਰ ਹਟਾਓ</string>
+
+    <string name="trend_title">ਪਿਛਲੇ 30 ਦਿਨ</string>
+    <string name="trend_description">ਮਾਡਲ ਭਾਅ ਦਾ ਉਤਾਰ-ਚੜ੍ਹਾਅ</string>
+    <string name="trend_not_enough">ਅਜੇ ਇੰਨੇ ਭਾਅ ਨਹੀਂ ਆਏ ਕਿ ਉਤਾਰ-ਚੜ੍ਹਾਅ ਦਿਖਾਇਆ ਜਾ ਸਕੇ।</string>
+    <string name="trend_range">ਸਭ ਤੋਂ ਘੱਟ %1$s · ਸਭ ਤੋਂ ਵੱਧ %2$s ਪ੍ਰਤੀ ਕੁਇੰਟਲ</string>
+
+    <string name="variety">ਕਿਸਮ</string>
+    <string name="grade">ਗ੍ਰੇਡ</string>
+    <string name="market">ਮੰਡੀ</string>
+    <string name="district">ਜ਼ਿਲ੍ਹਾ</string>
+    <string name="state">ਸੂਬਾ</string>
+
+    <plurals name="market_count">
+        <item quantity="one">%1$s ਮੰਡੀ</item>
+        <item quantity="other">%1$s ਮੰਡੀਆਂ</item>
+    </plurals>
+    <plurals name="commodity_count">
+        <item quantity="one">%1$s ਫ਼ਸਲ</item>
+        <item quantity="other">%1$s ਫ਼ਸਲਾਂ</item>
+    </plurals>
+</resources>

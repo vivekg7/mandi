@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Bengali; needs a native speaker's review before release. -->
+<resources>
+    <string name="app_name">Mandi</string>
+
+    <string name="back">পিছনে</string>
+    <string name="search">ফসল খুঁজুন</string>
+    <string name="refresh">রিফ্রেশ করুন</string>
+    <string name="clear">মুছুন</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+    <string name="loading">লোড হচ্ছে…</string>
+    <string name="browse_markets">বাজার দেখুন</string>
+
+    <string name="updated_status">দাম আপডেট হয়েছে: %1$s</string>
+    <string name="offline_status">অফলাইন · %1$s-এর সেভ করা দাম দেখানো হচ্ছে</string>
+    <string name="load_failed">দাম লোড করা গেল না। ইন্টারনেট কানেকশন দেখে আবার চেষ্টা করুন।</string>
+    <string name="no_favourites">কোনো বাজারে কোনো ফসলে স্টার (★) দিন, তার দাম রোজ এখানে দেখাবে।</string>
+    <string name="no_recent_report">গত 7 দিনে দাম আসেনি</string>
+    <string name="unit_note">দাম কুইন্টাল (100 কেজি) প্রতি টাকায়, যেমন প্রতিটি বাজার অ্যাগমার্কনেট (Agmarknet)-কে জানিয়েছে আর data.gov.in-এ প্রকাশ হয়েছে। মডেল দাম মানে যে দামে সবচেয়ে বেশি কেনাবেচা হয়েছে।</string>
+    <!-- Required by Google Play: translate faithfully, don't soften. -->
+    <string name="not_affiliated">Mandi একটি স্বাধীন, ওপেন-সোর্স অ্যাপ। ভারত সরকার, অ্যাগমার্কনেট (Agmarknet) বা data.gov.in-এর সঙ্গে এর কোনো সম্পর্ক নেই, এবং তারা এটিকে স্বীকৃতি বা সমর্থনও দেয়নি।</string>
+    <string name="source_link">সূত্র: data.gov.in</string>
+
+    <string name="choose_state">রাজ্য বেছে নিন</string>
+    <string name="search_title">খুঁজুন</string>
+    <!-- Both scripts, so it is clear either kind of keyboard works. -->
+    <string name="search_hint">ফসল, যেমন পেঁয়াজ বা Onion</string>
+    <string name="no_results">গত 7 দিনে কোনো বাজার থেকে এই ফসলের দাম আসেনি।</string>
+    <string name="no_results_in_state">গত 7 দিনে %1$s-এর কোনো বাজার থেকে এই ফসলের দাম আসেনি।</string>
+    <string name="all_india">সারা ভারত</string>
+    <string name="search_chip">%1$s · %2$s</string>
+    <!-- টি is the counting word Bengali puts after a number. -->
+    <string name="search_showing">%2$sটির মধ্যে %1$sটি দেখানো হচ্ছে</string>
+    <string name="search_show_more">আরও দেখুন</string>
+
+    <string name="per_quintal">%1$s/কুইন্টাল</string>
+    <string name="per_kg">%1$s/কেজি</string>
+    <string name="market_line">%1$s, %2$s</string>
+    <string name="place_line">%1$s, %2$s, %3$s</string>
+    <string name="range_line">সবচেয়ে কম %1$s · সবচেয়ে বেশি %2$s প্রতি কুইন্টাল</string>
+    <string name="modal_price">মডেল দাম</string>
+    <string name="arrival_date_line">আমদানির তারিখ: %1$s</string>
+    <string name="previous_line">আগের দাম %1$s: %2$s/কুইন্টাল</string>
+
+    <string name="arrival_today">আজকের দাম</string>
+    <string name="arrival_yesterday">গতকালের দাম</string>
+    <plurals name="arrival_days_old">
+        <item quantity="one">%1$s-এর দাম · %2$s দিনের পুরনো</item>
+        <item quantity="other">%1$s-এর দাম · %2$s দিনের পুরনো</item>
+    </plurals>
+
+    <string name="change_up">বেড়েছে</string>
+    <string name="change_down">কমেছে</string>
+    <string name="change_none">কোনো পরিবর্তন নেই</string>
+    <string name="change_unknown">আগের দাম নেই</string>
+
+    <string name="add_favourite">স্টার দিন</string>
+    <string name="remove_favourite">স্টার সরান</string>
+
+    <string name="trend_title">গত 30 দিন</string>
+    <string name="trend_description">মডেল দামের ওঠানামা</string>
+    <string name="trend_not_enough">ওঠানামা দেখানোর মতো যথেষ্ট দাম এখনও আসেনি।</string>
+    <string name="trend_range">সবচেয়ে কম %1$s · সবচেয়ে বেশি %2$s প্রতি কুইন্টাল</string>
+
+    <string name="variety">জাত</string>
+    <string name="grade">গ্রেড</string>
+    <string name="market">বাজার</string>
+    <string name="district">জেলা</string>
+    <string name="state">রাজ্য</string>
+
+    <plurals name="market_count">
+        <item quantity="one">%1$sটি বাজার</item>
+        <item quantity="other">%1$sটি বাজার</item>
+    </plurals>
+    <plurals name="commodity_count">
+        <item quantity="one">%1$sটি ফসল</item>
+        <item quantity="other">%1$sটি ফসল</item>
+    </plurals>
+</resources>

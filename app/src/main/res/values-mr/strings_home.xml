@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Marathi; needs a native speaker's review before release. -->
+<resources>
+    <string name="home_area_title">तुमचा भाग निवडा</string>
+    <string name="home_area_body">तुमच्या जवळच्या बाजारांचे आजचे भाव पहा. हे नंतर बदलता येईल.</string>
+    <string name="home_area_district">%1$s मधील जिल्हा</string>
+    <string name="home_area_whole_state">संपूर्ण राज्य</string>
+    <string name="home_area_change_state">राज्य बदला</string>
+    <string name="home_area_skip">आत्ता नको</string>
+    <string name="home_area_cancel">रद्द करा</string>
+    <string name="home_area_ask">तुमच्या जवळचे आजचे भाव पहा</string>
+    <string name="home_area_change">बदला</string>
+    <string name="today_in">आज %1$s मध्ये</string>
+    <string name="today_empty">गेल्या 7 दिवसांत इथल्या कोणत्याही बाजारातून भाव आलेला नाही.</string>
+    <string name="today_hint">या बाजारांचे सर्वसाधारण भाव. %1$s मधील सर्व बाजार पाहण्यासाठी शेतमालावर टॅप करा.</string>
+    <string name="price_range_quintal">%1$s – %2$s/क्विंटल</string>
+    <string name="price_range_kg">%1$s – %2$s/किलो</string>
+
+    <string name="market_filter_hint">इथे शोधा, उदा. Onion किंवा kanda</string>
+    <string name="market_filter_none">या बाजारात “%1$s” शी जुळणारे काही नाही.</string>
+    <string name="category_header">%1$s · %2$s</string>
+    <string name="category_vegetables">भाजीपाला</string>
+    <string name="category_fruits">फळे</string>
+    <string name="category_cereals">धान्य</string>
+    <string name="category_pulses">कडधान्ये</string>
+    <string name="category_oilseeds">तेलबिया</string>
+    <string name="category_spices">मसाले</string>
+    <string name="category_flowers">फुले</string>
+    <string name="category_other">इतर</string>
+</resources>

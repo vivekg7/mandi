@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Bengali; needs a native speaker's review before release. -->
+<resources>
+    <!-- Where to sell -->
+    <string name="compare_title">কোথায় বেচবেন</string>
+    <string name="compare_subtitle">অন্য বাজারের মডেল দাম, আর %1$s-এর সঙ্গে তফাত</string>
+    <string name="compare_district">%1$s জেলায়</string>
+    <string name="compare_state">%1$s-এর বাকি জায়গায়</string>
+    <string name="compare_none_district">গত 7 দিনে এই জেলার অন্য কোনো বাজার এর দাম পাঠায়নি।</string>
+    <string name="compare_none_state">গত 7 দিনে রাজ্যের অন্য কোনো বাজার এর দাম পাঠায়নি।</string>
+    <string name="compare_any_variety">%1$s-এর দাম অল্প কয়েকটি বাজার পাঠিয়েছে, তাই সব জাত দেখানো হয়েছে। আলাদা জাতের দাম আলাদা হয়।</string>
+    <string name="compare_show_all">সব %1$sটি দেখুন</string>
+    <string name="compare_show_fewer">কম দেখুন</string>
+
+    <!-- MSP: সহায়ক মূল্য is how West Bengal's procurement notices name it. -->
+    <string name="msp_line">সহায়ক মূল্য %1$s: %2$s/কুইন্টাল</string>
+    <string name="msp_below">সহায়ক মূল্যের চেয়ে %1$s কম</string>
+    <string name="msp_lower_rate">%1$s-এর দর, যা দুটি দরের মধ্যে কম। কোন দরটা ধরা হবে, এই তথ্যে তা লেখা নেই।</string>
+    <string name="msp_paddy_common">সাধারণ ধান</string>
+    <string name="msp_paddy_grade_a">গ্রেড এ ধান</string>
+    <string name="msp_jowar_hybrid">হাইব্রিড জোয়ার</string>
+    <string name="msp_jowar_maldandi">মালদান্ডি জোয়ার</string>
+    <string name="msp_cotton_medium">মাঝারি আঁশের তুলা</string>
+    <string name="msp_cotton_long">লম্বা আঁশের তুলা</string>
+
+    <!-- Share -->
+    <string name="share">শেয়ার করুন</string>
+    <string name="share_chooser">দাম শেয়ার করুন</string>
+    <string name="share_price">%1$s/কুইন্টাল (%2$s/কেজি) · %3$s</string>
+    <string name="share_range">সবচেয়ে কম %1$s · সবচেয়ে বেশি %2$s</string>
+    <string name="share_via">Mandi অ্যাপ থেকে</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Telugu; needs a native speaker's review before release. -->
+<resources>
+    <string name="search_sort_highest">ఎక్కువ ధర</string>
+    <string name="search_sort_lowest">తక్కువ ధర</string>
+    <string name="search_sort_latest">తాజా ధర</string>
+    <string name="search_sort_description">క్రమం మార్చండి, ఇప్పుడు %1$s</string>
+</resources>

@@ -8,7 +8,7 @@
     <string name="compare_none_district">पिछले 7 दिनों में इस ज़िले की किसी और मंडी ने इसका भाव नहीं भेजा।</string>
     <string name="compare_none_state">पिछले 7 दिनों में राज्य की किसी और मंडी ने इसका भाव नहीं भेजा।</string>
     <string name="compare_any_variety">%1$s का भाव कम मंडियों ने भेजा, इसलिए सभी किस्में दिखाई गई हैं। अलग-अलग किस्मों का भाव अलग होता है।</string>
-    <string name="compare_show_all">सभी %1$d देखें</string>
+    <string name="compare_show_all">सभी %1$s देखें</string>
     <string name="compare_show_fewer">कम दिखाएं</string>
 
     <!-- MSP -->

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Tamil; needs a native speaker's review before release. -->
+<resources>
+    <string name="trend_selected">%1$s · %2$s</string>
+    <string name="trend_chart_description">விலை வரைபடம். %2$s அன்று %1$s, %4$s அன்று %3$s. குறைந்தது %5$s, அதிகம் %6$s (குவிண்டாலுக்கு).</string>
+    <plurals name="trend_reported_of">
+        <item quantity="one">%2$s நாளில் %1$s நாள் விலை வந்தது</item>
+        <item quantity="other">%2$s நாளில் %1$s நாள் விலை வந்தது</item>
+    </plurals>
+    <string name="trend_gap_note">புள்ளிக்கோடு: அந்த நாட்களில் விலை வரவில்லை</string>
+</resources>

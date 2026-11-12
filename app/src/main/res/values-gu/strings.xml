@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Gujarati; needs a native speaker's review before release. -->
+<resources>
+    <string name="app_name">Mandi</string>
+
+    <string name="back">પાછા</string>
+    <!-- જણસી: the word Gujarat's market yards use for a traded commodity. -->
+    <string name="search">જણસી શોધો</string>
+    <string name="refresh">રિફ્રેશ કરો</string>
+    <string name="clear">ભૂંસો</string>
+    <string name="retry">ફરી પ્રયત્ન કરો</string>
+    <string name="loading">લોડ થઈ રહ્યું છે…</string>
+    <string name="browse_markets">બજાર જુઓ</string>
+
+    <string name="updated_status">ભાવ અપડેટ થયા: %1$s</string>
+    <string name="offline_status">ઑફલાઇન · %1$s ના સેવ કરેલા ભાવ દેખાય છે</string>
+    <string name="load_failed">ભાવ લોડ ન થઈ શક્યા. ઇન્ટરનેટ કનેક્શન તપાસો અને ફરી પ્રયત્ન કરો.</string>
+    <string name="no_favourites">કોઈ બજારમાં કોઈ જણસી પર સ્ટાર (★) લગાવો, તેનો ભાવ રોજ અહીં દેખાશે.</string>
+    <string name="no_recent_report">છેલ્લા 7 દિવસમાં ભાવ આવ્યો નથી</string>
+    <string name="unit_note">ભાવ રૂપિયા પ્રતિ ક્વિન્ટલ (100 કિલો) માં છે, જેમ દરેક બજારે એગમાર્કનેટ (Agmarknet) ને મોકલ્યા અને data.gov.in પર જાહેર થયા. મોડલ ભાવ એ ભાવ છે જેના પર સૌથી વધુ સોદા થયા.</string>
+    <!-- Required by Google Play: translate faithfully, don't soften. -->
+    <string name="not_affiliated">Mandi એક સ્વતંત્ર, ઓપન-સોર્સ એપ છે. તેનો ભારત સરકાર, એગમાર્કનેટ (Agmarknet) કે data.gov.in સાથે કોઈ સંબંધ નથી, અને તેમણે તેને માન્યતા કે સમર્થન આપ્યું નથી.</string>
+    <string name="source_link">સ્રોત: data.gov.in</string>
+
+    <string name="choose_state">રાજ્ય પસંદ કરો</string>
+    <string name="search_title">શોધો</string>
+    <!-- Both scripts, so it is clear either kind of keyboard works. -->
+    <string name="search_hint">જણસી, જેમ કે ડુંગળી અથવા Onion</string>
+    <string name="no_results">છેલ્લા 7 દિવસમાં કોઈ બજારમાંથી આ જણસીનો ભાવ આવ્યો નથી.</string>
+    <string name="no_results_in_state">છેલ્લા 7 દિવસમાં %1$s ના કોઈ બજારમાંથી આ જણસીનો ભાવ આવ્યો નથી.</string>
+    <string name="all_india">આખું ભારત</string>
+    <string name="search_chip">%1$s · %2$s</string>
+    <string name="search_showing">%2$s માંથી %1$s દેખાય છે</string>
+    <string name="search_show_more">વધુ બતાવો</string>
+
+    <string name="per_quintal">%1$s/ક્વિન્ટલ</string>
+    <string name="per_kg">%1$s/કિલો</string>
+    <string name="market_line">%1$s, %2$s</string>
+    <string name="place_line">%1$s, %2$s, %3$s</string>
+    <string name="range_line">નીચો %1$s · ઊંચો %2$s પ્રતિ ક્વિન્ટલ</string>
+    <string name="modal_price">મોડલ ભાવ</string>
+    <string name="arrival_date_line">આવકની તારીખ: %1$s</string>
+    <string name="previous_line">અગાઉનો ભાવ %1$s: %2$s/ક્વિન્ટલ</string>
+
+    <string name="arrival_today">આજનો ભાવ</string>
+    <string name="arrival_yesterday">ગઈકાલનો ભાવ</string>
+    <plurals name="arrival_days_old">
+        <item quantity="one">%1$s નો ભાવ · %2$s દિવસ જૂનો</item>
+        <item quantity="other">%1$s નો ભાવ · %2$s દિવસ જૂનો</item>
+    </plurals>
+
+    <string name="change_up">વધ્યો</string>
+    <string name="change_down">ઘટ્યો</string>
+    <string name="change_none">કોઈ ફેરફાર નથી</string>
+    <string name="change_unknown">અગાઉનો ભાવ નથી</string>
+
+    <string name="add_favourite">સ્ટાર લગાવો</string>
+    <string name="remove_favourite">સ્ટાર હટાવો</string>
+
+    <string name="trend_title">છેલ્લા 30 દિવસ</string>
+    <string name="trend_description">મોડલ ભાવની વધઘટ</string>
+    <string name="trend_not_enough">વધઘટ બતાવી શકાય એટલા ભાવ હજુ આવ્યા નથી.</string>
+    <string name="trend_range">નીચો %1$s · ઊંચો %2$s પ્રતિ ક્વિન્ટલ</string>
+
+    <string name="variety">જાત</string>
+    <string name="grade">ગ્રેડ</string>
+    <string name="market">બજાર</string>
+    <string name="district">જિલ્લો</string>
+    <string name="state">રાજ્ય</string>
+
+    <plurals name="market_count">
+        <item quantity="one">%1$s બજાર</item>
+        <item quantity="other">%1$s બજાર</item>
+    </plurals>
+    <plurals name="commodity_count">
+        <item quantity="one">%1$s જણસી</item>
+        <item quantity="other">%1$s જણસી</item>
+    </plurals>
+</resources>

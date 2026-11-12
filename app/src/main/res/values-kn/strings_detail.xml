@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Kannada; needs a native speaker's review before release. -->
+<resources>
+    <!-- Where to sell -->
+    <string name="compare_title">ಎಲ್ಲಿ ಮಾರಬಹುದು</string>
+    <string name="compare_subtitle">ಬೇರೆ ಮಾರುಕಟ್ಟೆಗಳ ಮಾದರಿ ಬೆಲೆ, %1$s ಮಾರುಕಟ್ಟೆಗಿಂತ ಎಷ್ಟು ವ್ಯತ್ಯಾಸ</string>
+    <string name="compare_district">%1$s ಜಿಲ್ಲೆಯಲ್ಲಿ</string>
+    <string name="compare_state">%1$s ರಾಜ್ಯದ ಉಳಿದ ಕಡೆ</string>
+    <string name="compare_none_district">ಕಳೆದ 7 ದಿನಗಳಲ್ಲಿ ಈ ಜಿಲ್ಲೆಯ ಬೇರೆ ಯಾವ ಮಾರುಕಟ್ಟೆಯಿಂದಲೂ ಇದರ ಬೆಲೆ ಬಂದಿಲ್ಲ.</string>
+    <string name="compare_none_state">ಕಳೆದ 7 ದಿನಗಳಲ್ಲಿ ರಾಜ್ಯದ ಬೇರೆ ಯಾವ ಮಾರುಕಟ್ಟೆಯಿಂದಲೂ ಇದರ ಬೆಲೆ ಬಂದಿಲ್ಲ.</string>
+    <string name="compare_any_variety">%1$s ಬೆಲೆಯನ್ನು ಕೆಲವೇ ಮಾರುಕಟ್ಟೆಗಳು ಕಳಿಸಿವೆ, ಹಾಗಾಗಿ ಎಲ್ಲಾ ತಳಿಗಳನ್ನೂ ತೋರಿಸಲಾಗಿದೆ. ತಳಿಯಿಂದ ತಳಿಗೆ ಗುಣಮಟ್ಟ ಮತ್ತು ಬೆಲೆ ಬೇರೆಯಾಗಿರುತ್ತದೆ.</string>
+    <string name="compare_show_all">ಎಲ್ಲಾ ತೋರಿಸಿ (%1$s)</string>
+    <string name="compare_show_fewer">ಕಡಿಮೆ ತೋರಿಸಿ</string>
+
+    <!-- MSP: ಬೆಂಬಲ ಬೆಲೆ is what farmers and Kannada papers call it. -->
+    <string name="msp_line">ಬೆಂಬಲ ಬೆಲೆ %1$s: %2$s/ಕ್ವಿಂಟಾಲ್</string>
+    <string name="msp_below">ಬೆಂಬಲ ಬೆಲೆಗಿಂತ %1$s ಕಡಿಮೆ</string>
+    <string name="msp_lower_rate">%1$s ದರ, ಎರಡು ದರಗಳಲ್ಲಿ ಕಡಿಮೆಯದು. ಯಾವುದು ಅನ್ವಯಿಸುತ್ತದೆ ಎಂದು ಈ ವರದಿಯಲ್ಲಿ ಇಲ್ಲ.</string>
+    <string name="msp_paddy_common">ಸಾಮಾನ್ಯ ಭತ್ತ</string>
+    <string name="msp_paddy_grade_a">ಎ ಗ್ರೇಡ್ ಭತ್ತ</string>
+    <string name="msp_jowar_hybrid">ಹೈಬ್ರಿಡ್ ಜೋಳ</string>
+    <string name="msp_jowar_maldandi">ಮಾಲ್ದಂಡಿ ಜೋಳ</string>
+    <string name="msp_cotton_medium">ಮಧ್ಯಮ ಎಳೆಯ ಹತ್ತಿ</string>
+    <string name="msp_cotton_long">ಉದ್ದ ಎಳೆಯ ಹತ್ತಿ</string>
+
+    <!-- Share -->
+    <string name="share">ಶೇರ್ ಮಾಡಿ</string>
+    <string name="share_chooser">ಬೆಲೆ ಶೇರ್ ಮಾಡಿ</string>
+    <string name="share_price">%1$s/ಕ್ವಿಂಟಾಲ್ (%2$s/ಕೆಜಿ) · %3$s</string>
+    <string name="share_range">ಕನಿಷ್ಠ %1$s · ಗರಿಷ್ಠ %2$s</string>
+    <string name="share_via">Mandi ಆ್ಯಪ್ ಮೂಲಕ</string>
+</resources>

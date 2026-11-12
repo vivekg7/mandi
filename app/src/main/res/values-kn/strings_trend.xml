@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Kannada; needs a native speaker's review before release. -->
+<resources>
+    <string name="trend_selected">%1$s · %2$s</string>
+    <string name="trend_chart_description">ಬೆಲೆಯ ಚಾರ್ಟ್. %2$s ರಂದು %1$s, %4$s ರಂದು %3$s. ಕಡಿಮೆ %5$s, ಹೆಚ್ಚು %6$s (ಕ್ವಿಂಟಾಲ್‌ಗೆ).</string>
+    <plurals name="trend_reported_of">
+        <item quantity="one">%2$s ದಿನದಲ್ಲಿ %1$s ದಿನ ಬೆಲೆ ಬಂದಿದೆ</item>
+        <item quantity="other">%2$s ದಿನಗಳಲ್ಲಿ %1$s ದಿನ ಬೆಲೆ ಬಂದಿದೆ</item>
+    </plurals>
+    <string name="trend_gap_note">ಚುಕ್ಕೆ ಗೆರೆ: ಆ ದಿನಗಳಲ್ಲಿ ಬೆಲೆ ಬಂದಿಲ್ಲ</string>
+</resources>

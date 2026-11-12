@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Gujarati; needs a native speaker's review before release. -->
+<resources>
+    <!-- Where to sell -->
+    <string name="compare_title">ક્યાં વેચવું</string>
+    <string name="compare_subtitle">બીજા બજારોનો મોડલ ભાવ, અને %1$s થી ફરક</string>
+    <string name="compare_district">%1$s જિલ્લામાં</string>
+    <string name="compare_state">%1$s માં બીજી જગ્યાએ</string>
+    <string name="compare_none_district">છેલ્લા 7 દિવસમાં આ જિલ્લાના બીજા કોઈ બજારે આનો ભાવ મોકલ્યો નથી.</string>
+    <string name="compare_none_state">છેલ્લા 7 દિવસમાં રાજ્યના બીજા કોઈ બજારે આનો ભાવ મોકલ્યો નથી.</string>
+    <string name="compare_any_variety">%1$s નો ભાવ ઓછા બજારોએ મોકલ્યો, એટલે બધી જાતો બતાવી છે. જુદી જુદી જાતોનો ભાવ જુદો હોય છે.</string>
+    <string name="compare_show_all">બધા %1$s જુઓ</string>
+    <string name="compare_show_fewer">ઓછા બતાવો</string>
+
+    <!-- MSP: ટેકાના ભાવ is the everyday Gujarati word for it. -->
+    <string name="msp_line">ટેકાનો ભાવ %1$s: %2$s/ક્વિન્ટલ</string>
+    <string name="msp_below">ટેકાના ભાવથી %1$s ઓછો</string>
+    <string name="msp_lower_rate">%1$s નો દર, જે બે દરમાંથી ઓછો છે. કયો દર લાગુ પડે છે તે આ માહિતીમાં લખ્યું નથી.</string>
+    <string name="msp_paddy_common">સામાન્ય ડાંગર</string>
+    <string name="msp_paddy_grade_a">ગ્રેડ એ ડાંગર</string>
+    <string name="msp_jowar_hybrid">હાઇબ્રિડ જુવાર</string>
+    <string name="msp_jowar_maldandi">માલદાંડી જુવાર</string>
+    <string name="msp_cotton_medium">મધ્યમ તારનો કપાસ</string>
+    <string name="msp_cotton_long">લાંબા તારનો કપાસ</string>
+
+    <!-- Share -->
+    <string name="share">શેર કરો</string>
+    <string name="share_chooser">ભાવ શેર કરો</string>
+    <string name="share_price">%1$s/ક્વિન્ટલ (%2$s/કિલો) · %3$s</string>
+    <string name="share_range">નીચો %1$s · ઊંચો %2$s</string>
+    <string name="share_via">Mandi એપથી</string>
+</resources>

@@ -115,7 +115,7 @@ fun MarketList(
 @Composable
 private fun CategoryHeader(category: Category, count: Int) {
     Text(
-        stringResource(R.string.category_header, stringResource(categoryName(category)), count),
+        stringResource(R.string.category_header, stringResource(categoryName(category)), count.toString()),
         modifier = Modifier
             .fillMaxWidth()
             // Opaque, so rows scrolling under a stuck header do not show through it.

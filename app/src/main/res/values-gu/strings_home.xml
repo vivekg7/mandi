@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Gujarati; needs a native speaker's review before release. -->
+<resources>
+    <string name="home_area_title">તમારો વિસ્તાર પસંદ કરો</string>
+    <string name="home_area_body">તમારી નજીકના બજારોના આજના ભાવ જુઓ. આ પછીથી બદલી શકાશે.</string>
+    <string name="home_area_district">%1$s માં જિલ્લો</string>
+    <string name="home_area_whole_state">આખું રાજ્ય</string>
+    <string name="home_area_change_state">રાજ્ય બદલો</string>
+    <string name="home_area_skip">હમણાં નહીં</string>
+    <string name="home_area_cancel">રદ કરો</string>
+    <string name="home_area_ask">તમારી નજીકના આજના ભાવ જુઓ</string>
+    <string name="home_area_change">બદલો</string>
+    <string name="today_in">આજે %1$s માં</string>
+    <string name="today_empty">છેલ્લા 7 દિવસમાં અહીંના કોઈ બજારમાંથી ભાવ આવ્યો નથી.</string>
+    <string name="today_hint">આ બજારોના મોડલ ભાવ. %1$s ના બધા બજાર જોવા કોઈ જણસી પર ટૅપ કરો.</string>
+    <string name="price_range_quintal">%1$s – %2$s/ક્વિન્ટલ</string>
+    <string name="price_range_kg">%1$s – %2$s/કિલો</string>
+
+    <string name="market_filter_hint">અહીં શોધો, જેમ કે Onion અથવા kanda</string>
+    <string name="market_filter_none">આ બજારમાં “%1$s” સાથે મળતું કંઈ નથી.</string>
+    <string name="category_header">%1$s · %2$s</string>
+    <string name="category_vegetables">શાકભાજી</string>
+    <string name="category_fruits">ફળ</string>
+    <string name="category_cereals">અનાજ</string>
+    <string name="category_pulses">કઠોળ</string>
+    <string name="category_oilseeds">તેલીબિયાં</string>
+    <string name="category_spices">મસાલા</string>
+    <string name="category_flowers">ફૂલ</string>
+    <string name="category_other">અન્ય</string>
+</resources>
