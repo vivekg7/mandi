@@ -28,8 +28,8 @@ import com.crylo.mandi.core.Freshness
 import com.crylo.mandi.core.Money
 import com.crylo.mandi.core.PriceChange
 import com.crylo.mandi.core.PriceRow
-import java.time.Instant
 import java.time.LocalDate
+import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -44,8 +44,11 @@ private val stampFormat get() = DateTimeFormatter.ofPattern("d MMM, HH:mm", Loca
 
 fun formatDay(date: LocalDate): String = date.format(dayFormat)
 
+// OffsetDateTime, not Instant.parse: the pipeline writes "+00:00", and Instant.parse accepts
+// an offset only in Java 12's java.time and later. Older Android versions ship an earlier
+// one, where it threw and the raw ISO string was shown.
 fun formatStamp(iso: String): String = runCatching {
-    Instant.parse(iso).atZone(ZoneId.systemDefault()).format(stampFormat)
+    OffsetDateTime.parse(iso).atZoneSameInstant(ZoneId.systemDefault()).format(stampFormat)
 }.getOrDefault(iso)
 
 @OptIn(ExperimentalMaterial3Api::class)
