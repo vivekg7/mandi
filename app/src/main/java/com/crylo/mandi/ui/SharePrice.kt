@@ -22,7 +22,9 @@ import com.crylo.mandi.core.PriceRow
  *
  * The local name is the one the screen shows ([commodityLabel]): the sender's language, or
  * the market's state's when the app is in English. A forward mostly goes to people near the
- * sender, so either is a fair guess at what the reader reads.
+ * sender, so either is a fair guess at what the reader reads. The district and state are in
+ * the sender's language too when it is Indian ("Lasalgaon, नासिक, महाराष्ट्र"), the market in
+ * English, as on screen ([PlaceNames][com.crylo.mandi.core.PlaceNames]).
  */
 fun shareText(context: Context, row: PriceRow): String {
     val key = row.key
@@ -32,7 +34,7 @@ fun shareText(context: Context, row: PriceRow): String {
         ?: key.commodity
     return listOf(
         listOf(name, key.variety, key.grade).filter { it.isNotBlank() }.joinToString(" · "),
-        context.getString(R.string.place_line, key.market, key.district, key.state),
+        placeLine(context, key, language),
         context.getString(R.string.share_price, Money.quintal(row.modal), Money.kg(row.modal), formatDay(row.arrival)),
         context.getString(R.string.share_range, Money.quintal(row.min), Money.quintal(row.max)),
         context.getString(R.string.share_via),

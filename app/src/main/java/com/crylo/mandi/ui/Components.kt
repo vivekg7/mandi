@@ -1,5 +1,6 @@
 package com.crylo.mandi.ui
 
+import android.content.Context
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -32,7 +34,10 @@ import com.crylo.mandi.core.CommodityNames
 import com.crylo.mandi.core.Freshness
 import com.crylo.mandi.core.Money
 import com.crylo.mandi.core.PriceChange
+import com.crylo.mandi.core.PlaceNames
 import com.crylo.mandi.core.PriceRow
+import com.crylo.mandi.core.SeriesKey
+import com.crylo.mandi.core.StateInfo
 import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.ZoneId
@@ -82,11 +87,77 @@ fun MandiTopBar(title: String, onBack: (() -> Unit)?, actions: @Composable () ->
  */
 @Composable
 fun commodityLabel(commodity: String, stateSlug: String): String =
-    commodityLabel(commodity, stateSlug, LocalConfiguration.current.locales[0].language)
+    commodityLabel(commodity, stateSlug, uiLanguage())
 
 /** The same label outside composition, as the widget draws it, for a known interface language. */
 fun commodityLabel(commodity: String, stateSlug: String, language: String?): String =
     CommodityNames.localFor(commodity, stateSlug, language)?.let { "$commodity · $it" } ?: commodity
+
+/** The interface's language, as [commodityLabel] reads it. */
+@Composable
+fun uiLanguage(): String = LocalConfiguration.current.locales[0].language
+
+/**
+ * A state's name in the interface language ([PlaceNames]): "महाराष्ट्र" in Hindi, "Maharashtra"
+ * in English. Takes the state's English name or its slug.
+ */
+@Composable
+fun stateLabel(state: String): String = PlaceNames.state(state, uiLanguage())
+
+/** A district's name in the interface language, or English where that language has none. */
+@Composable
+fun districtLabel(district: String, state: String): String = PlaceNames.district(district, state, uiLanguage())
+
+/** Sorts place names the way a reader of the interface language expects; see [PlaceNames.order]. */
+@Composable
+fun placeOrder(): Comparator<String> {
+    val language = uiLanguage()
+    return remember(language) { PlaceNames.order(language) }
+}
+
+/**
+ * States with their names in the interface language, sorted by those names, so a Hindi list
+ * runs in Devanagari order (आंध्र प्रदेश, उत्तर प्रदेश, … बिहार) rather than the English one.
+ */
+@Composable
+fun statesByName(states: List<StateInfo>): List<Pair<String, StateInfo>> {
+    val order = placeOrder()
+    val language = uiLanguage()
+    return remember(states, language) {
+        states.map { PlaceNames.state(it.name, language) to it }.sortedWith(compareBy(order) { it.first })
+    }
+}
+
+/** A state's districts with their names in the interface language, sorted by those names. */
+@Composable
+fun districtsByName(districts: List<String>, state: String): List<Pair<String, String>> {
+    val order = placeOrder()
+    val language = uiLanguage()
+    return remember(districts, state, language) {
+        districts.map { PlaceNames.district(it, state, language) to it }.sortedWith(compareBy(order) { it.first })
+    }
+}
+
+/**
+ * "Lasalgaon, नासिक, महाराष्ट्र": a row's place, with the district and state in the given
+ * language and the market in English. Outside composition, for the share text and the alert
+ * notification; [placeLine] is the same on screen.
+ */
+fun placeLine(context: Context, key: SeriesKey, language: String?): String = context.getString(
+    R.string.place_line,
+    key.market,
+    PlaceNames.district(key.district, key.state, language),
+    PlaceNames.state(key.state, language),
+)
+
+@Composable
+fun placeLine(key: SeriesKey): String =
+    stringResource(R.string.place_line, key.market, districtLabel(key.district, key.state), stateLabel(key.state))
+
+/** "Lasalgaon, नासिक": a market and its district, for rows that already say which state. */
+@Composable
+fun marketLine(key: SeriesKey): String =
+    stringResource(R.string.market_line, key.market, districtLabel(key.district, key.state))
 
 /**
  * Markets report late and some not every day, so the arrival date is always shown,
@@ -164,7 +235,7 @@ fun PriceRowItem(row: PriceRow, showPlace: Boolean, onClick: () -> Unit) {
                         if (variety.isNotEmpty()) Text(variety, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (showPlace) {
                             Text(
-                                stringResource(R.string.place_line, key.market, key.district, key.state),
+                                placeLine(key),
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )

@@ -9,6 +9,10 @@ package com.crylo.mandi.core
  * ("chattisgarh", "keralam"). A state not listed, or one whose language the app has no names
  * in (Odia, Assamese, Kashmiri, the north-east), gets Hindi, the most widely read second
  * language there. So does any slug the pipeline adds later, until it is listed here.
+ *
+ * It is also the language a state's district names are kept in besides Hindi ([DistrictNames]),
+ * so a state moved here to a new language needs its districts named in that language too
+ * (PlaceNamesTest fails until they are).
  */
 object StateLanguages {
     const val HINDI = "hi"

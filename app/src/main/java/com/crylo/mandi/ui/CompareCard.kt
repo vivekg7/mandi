@@ -61,7 +61,7 @@ fun CompareCard(vm: MandiViewModel, here: PriceRow) {
             }
             OfferList(
                 vm,
-                title = stringResource(R.string.compare_district, key.district),
+                title = stringResource(R.string.compare_district, districtLabel(key.district, key.state)),
                 empty = stringResource(R.string.compare_none_district),
                 offers = comparison.district,
                 showDistrict = false,
@@ -69,7 +69,7 @@ fun CompareCard(vm: MandiViewModel, here: PriceRow) {
             )
             OfferList(
                 vm,
-                title = stringResource(R.string.compare_state, key.state),
+                title = stringResource(R.string.compare_state, stateLabel(key.state)),
                 empty = stringResource(R.string.compare_none_state),
                 offers = comparison.state,
                 showDistrict = true,
@@ -128,7 +128,7 @@ private fun OfferRow(offer: Offer, showDistrict: Boolean, showVariety: Boolean, 
     ) {
         Column(Modifier.weight(1f)) {
             Text(
-                if (showDistrict) stringResource(R.string.market_line, key.market, key.district) else key.market,
+                if (showDistrict) marketLine(key) else key.market,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Medium,
                 maxLines = 2,

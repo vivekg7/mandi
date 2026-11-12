@@ -13,6 +13,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.crylo.mandi.R
 import com.crylo.mandi.core.Money
+import com.crylo.mandi.core.PlaceNames
 import com.crylo.mandi.core.PriceAlert
 import com.crylo.mandi.core.PriceRow
 import com.crylo.mandi.core.Zone
@@ -55,7 +56,8 @@ object AlertNotification {
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
 
     /**
-     * "Onion · प्याज above ₹2,500/qtl" over "₹2,610/qtl at Lasalgaon, Nashik · 11 Nov".
+     * "Onion · प्याज above ₹2,500/qtl" over "₹2,610/qtl at Lasalgaon, Nashik · 11 Nov",
+     * with the district in the app's language when it is Indian, as on screen.
      * One notification per series, replaced by its next crossing rather than stacked.
      */
     fun show(context: Context, row: PriceRow, alert: PriceAlert, crossed: Zone) {
@@ -64,17 +66,18 @@ object AlertNotification {
         val key = row.key
         val up = crossed == Zone.ABOVE
         val level = (if (up) alert.above else alert.below) ?: return
+        // The context is localized by the caller, so its locale is the app's language.
+        val language = context.resources.configuration.locales[0].language
         val title = context.getString(
             if (up) R.string.alert_notification_above else R.string.alert_notification_below,
-            // The context is localized by the caller, so its locale is the app's language.
-            commodityLabel(key.commodity, key.stateSlug, context.resources.configuration.locales[0].language),
+            commodityLabel(key.commodity, key.stateSlug, language),
             Money.quintal(level.toDouble()),
         )
         val text = context.getString(
             R.string.alert_notification_text,
             Money.quintal(row.modal),
             key.market,
-            key.district,
+            PlaceNames.district(key.district, key.state, language),
             formatDay(row.arrival),
         )
         val notification = NotificationCompat.Builder(context, CHANNEL)

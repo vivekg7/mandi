@@ -59,6 +59,11 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
   of these, otherwise the language of the market's state ("Onion · कांदा" in
   Maharashtra, "Onion · வெங்காயம்" in Tamil Nadu), and Hindi where that language
   has no word of its own. Shared prices carry the same name.
+- State and district names in the app's language when it is Indian ("Lasalgaon,
+  नासिक, महाराष्ट्र" in Hindi), on every screen, in shared prices and in alerts,
+  and lists of them sorted in that language's order. Every district has Hindi;
+  the other languages have their own states' districts, and others stay in
+  English. Market names stay in English.
 - Material You colours, dark theme, Android 12+.
 
 What comes next, and why, is in [docs/roadmap.md](docs/roadmap.md).
@@ -268,6 +273,20 @@ release.
   and a crop is left out where a language just writes the English word (Tamil
   ஆப்பிள்). They are not yet reviewed by native speakers; the least certain are
   marked `unsure` in the file.
+- **Place names follow the interface only.** States and districts show in the
+  app's language when it is one of the nine Indian ones, replacing the English
+  name rather than sitting beside it (a place line already holds three names).
+  In English they stay English: a place's English name is one its people
+  recognise, where a crop's local name is the word they actually use. Hindi has
+  every district; each other language has only its own states' districts
+  (`core/StateLanguages.kt`), since 7,000 names, most of them a Tamil spelling of
+  a Bihar district, couldn't be reviewed and would rarely be missed. Lookups go
+  by the data's English spelling, compared without case, punctuation or doubled
+  letters, with official and old names as aliases, so a district the tables
+  don't know shows in English rather than blank. Market names stay English: there
+  are thousands, many with no settled local spelling. The tables
+  (`core/PlaceNames.kt`, `core/DistrictNames*.kt`) await native review, from the
+  `unsure` marks.
 - **Old prices sort after fresh ones.** Prices are carried forward up to 7 days,
   so sorting by price alone would put a stale price on top exactly when the market
   has since moved. Price sorts list today's and yesterday's prices first.

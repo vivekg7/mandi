@@ -19,7 +19,7 @@ work as well as app work.
 | 2   | In-app language picker                       | Language | P1       | S    | Done                                    |
 | 3   | Commodity names in the state's language      | Language | P2       | M    | Done                                    |
 | 4   | Romanised search (`pyaz`, `aloo`)            | Language | P1       | S    | Done                                    |
-| 5   | State and district names in Hindi            | Language | P3       | M    | Planned                                 |
+| 5   | State and district names in Hindi            | Language | P3       | M    | Done; awaits native review              |
 | 6   | "Where should I sell?" comparison            | Feature  | P1       | S    | Done                                    |
 | 7   | Sort search results by price                 | Feature  | P1       | S    | Done                                    |
 | 8   | MSP reference and below-MSP flag             | Feature  | P1       | S    | Done                                    |
@@ -75,6 +75,29 @@ barrier.
 5. **State and district names in Hindi.** Lower priority because the English
    names are mostly recognisable already. This needs a curated table, since the
    upstream data is English only.
+   _Done,_ for every interface language, not just Hindi: all 36 states and
+   territories in all nine Indian languages, and about 800 districts (every
+   current one, plus old names the data may still use) in Hindi, with each
+   state's districts also in its own language (`core/StateLanguages.kt`): Tamil
+   Nadu's in Tamil, Maharashtra's in Marathi. A district with no name in the
+   interface language stays English, so in Tamil a Bihar district reads in
+   English. A full table of nine languages by 800 districts would be 7,000
+   names, mostly a Tamil spelling of a Bihar district no Tamil reader has seen
+   written and no one could review; Hindi alone covers every district because
+   it is the one second language most readers share and the one the
+   government writes every district in. Market names stay English: there are
+   thousands, and many have no settled spelling in any other script. Unlike
+   commodity names, a place name replaces the English one, and only when the
+   interface is in an Indian language; in English the names stay English. The
+   tables are in `core/PlaceNames.kt` (states) and `core/DistrictNames*.kt`
+   (districts, by region), keyed by the data's own spellings ("Hissar",
+   "Medinipur(E)", "Kozhikode(Calicut)") with the official and older names as
+   aliases (Ahmednagar, Gurugram, Bangalore). Lists of states and districts
+   sort by the name shown, in the language's own order. **None of it has been
+   reviewed by native speakers yet**; the least certain entries (44 districts,
+   most in the north-east, and one territory's long name) are marked `unsure`.
+   The search and market filter boxes match commodities only, so no filter
+   needed the local names.
 
 ## Features
 

@@ -77,7 +77,7 @@ private fun LazyListScope.todayItems(vm: MandiViewModel, area: Area, onChange: (
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                stringResource(R.string.today_in, area.district ?: stateName),
+                stringResource(R.string.today_in, area.district?.let { districtLabel(it, stateName) } ?: stateLabel(stateName)),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
@@ -102,7 +102,7 @@ private fun LazyListScope.todayItems(vm: MandiViewModel, area: Area, onChange: (
     }
     item(key = "area/hint") {
         Text(
-            stringResource(R.string.today_hint, stateName),
+            stringResource(R.string.today_hint, stateLabel(stateName)),
             modifier = Modifier.padding(horizontal = 16.dp),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -179,30 +179,31 @@ private fun AreaPicker(
                 Text(stringResource(R.string.home_area_title), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.home_area_body), style = MaterialTheme.typography.bodyMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    vm.index?.states.orEmpty().forEach { state ->
+                    statesByName(vm.index?.states.orEmpty()).forEach { (name, state) ->
                         SuggestionChip(
                             onClick = {
                                 slug = state.slug
                                 vm.prepareState(state.slug)
                             },
-                            label = { Text(state.name) },
+                            label = { Text(name) },
                         )
                     }
                 }
             } else {
                 Text(
-                    stringResource(R.string.home_area_district, vm.stateName(chosen)),
+                    stringResource(R.string.home_area_district, stateLabel(vm.stateName(chosen))),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 val data = vm.states[chosen]
+                val districts = districtsByName(data?.districts.orEmpty(), data?.name ?: chosen)
                 when {
                     data != null -> FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         SuggestionChip(
                             onClick = { onChosen(Area(chosen, null)) },
                             label = { Text(stringResource(R.string.home_area_whole_state), fontWeight = FontWeight.SemiBold) },
                         )
-                        data.districts.forEach { district ->
-                            SuggestionChip(onClick = { onChosen(Area(chosen, district)) }, label = { Text(district) })
+                        districts.forEach { (name, district) ->
+                            SuggestionChip(onClick = { onChosen(Area(chosen, district)) }, label = { Text(name) })
                         }
                     }
                     chosen in vm.loadingStates -> Text(stringResource(R.string.loading))

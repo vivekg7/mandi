@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.LaunchedEffect
 import com.crylo.mandi.R
 import com.crylo.mandi.core.Money
+import com.crylo.mandi.core.PlaceNames
 import com.crylo.mandi.core.Search
 import com.crylo.mandi.core.SearchResult
 import com.crylo.mandi.core.StateMatches
@@ -187,7 +188,7 @@ private fun FavouriteCard(vm: MandiViewModel, key: SeriesKey) {
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    stringResource(R.string.market_line, key.market, key.district),
+                    marketLine(key),
                     style = MaterialTheme.typography.bodyMedium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -319,12 +320,12 @@ private fun ListScaffold(
 
 @Composable
 private fun StatesScreen(vm: MandiViewModel) {
-    val states = vm.index?.states.orEmpty()
+    val states = statesByName(vm.index?.states.orEmpty())
     ListScaffold(vm, stringResource(R.string.choose_state), loading = vm.index == null && vm.refreshing) {
         item { StatusLine(vm) }
-        items(states, key = { it.slug }) { state ->
+        items(states, key = { it.second.slug }) { (name, state) ->
             SimpleRow(
-                state.name,
+                name,
                 pluralStringResource(R.plurals.market_count, state.markets, state.markets.toString()) +
                     (state.latest?.let { " · " + formatDay(it) } ?: ""),
             ) { vm.navigate(Screen.Districts(state.slug)) }
@@ -336,11 +337,12 @@ private fun StatesScreen(vm: MandiViewModel) {
 private fun DistrictsScreen(vm: MandiViewModel, slug: String) {
     val data = vm.states[slug]
     val name = data?.name ?: vm.index?.states?.firstOrNull { it.slug == slug }?.name.orEmpty()
-    ListScaffold(vm, name, loading = slug in vm.loadingStates) {
+    val districts = districtsByName(data?.districts.orEmpty(), name)
+    ListScaffold(vm, stateLabel(name), loading = slug in vm.loadingStates) {
         if (data == null && slug !in vm.loadingStates) item { Message(stringResource(R.string.load_failed), null) {} }
-        items(data?.districts.orEmpty(), key = { it }) { district ->
+        items(districts, key = { it.second }) { (label, district) ->
             val markets = data!!.markets(district).size
-            SimpleRow(district, pluralStringResource(R.plurals.market_count, markets, markets.toString())) {
+            SimpleRow(label, pluralStringResource(R.plurals.market_count, markets, markets.toString())) {
                 vm.navigate(Screen.Markets(slug, district))
             }
         }
@@ -350,7 +352,7 @@ private fun DistrictsScreen(vm: MandiViewModel, slug: String) {
 @Composable
 private fun MarketsScreen(vm: MandiViewModel, slug: String, district: String) {
     val data = vm.states[slug]
-    ListScaffold(vm, district, loading = slug in vm.loadingStates) {
+    ListScaffold(vm, districtLabel(district, data?.name ?: slug), loading = slug in vm.loadingStates) {
         items(data?.markets(district).orEmpty(), key = { it }) { market ->
             val rows = data!!.rowsAt(district, market)
             SimpleRow(
@@ -455,7 +457,7 @@ private fun SearchScreen(vm: MandiViewModel) {
             LazyColumn(Modifier.fillMaxSize(), state = listState) {
                 if (vm.query.trim().length >= Search.MIN_QUERY && results.rows.isEmpty() && !vm.searchLoading) {
                     item {
-                        val text = vm.searchState?.let { stringResource(R.string.no_results_in_state, vm.stateName(it)) }
+                        val text = vm.searchState?.let { stringResource(R.string.no_results_in_state, stateLabel(vm.stateName(it))) }
                             ?: stringResource(R.string.no_results)
                         Message(text, null) {}
                     }
@@ -488,7 +490,12 @@ private fun StateChips(vm: MandiViewModel, results: SearchResult) {
     val counts = results.perState.associateBy { it.slug }
     val pinned = listOfNotNull(vm.homeState(), vm.searchState).distinct()
         .map { counts[it] ?: StateMatches(it, vm.stateName(it), 0) }
-    val chips = pinned + results.perState.filter { it.slug !in pinned.map(StateMatches::slug) }
+    // Most matches first, as Search orders them; a tie by the name shown, not the English one.
+    val order = placeOrder()
+    val language = uiLanguage()
+    val rest = results.perState.filter { it.slug !in pinned.map(StateMatches::slug) }
+        .sortedWith(compareByDescending<StateMatches> { it.count }.thenBy(order) { PlaceNames.state(it.name, language) })
+    val chips = pinned + rest
     LazyRow(
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -504,7 +511,7 @@ private fun StateChips(vm: MandiViewModel, results: SearchResult) {
             FilterChip(
                 selected = vm.searchState == chip.slug,
                 onClick = { vm.pickSearchState(chip.slug) },
-                label = { Text(stringResource(R.string.search_chip, chip.name, chip.count.toString())) },
+                label = { Text(stringResource(R.string.search_chip, stateLabel(chip.name), chip.count.toString())) },
             )
         }
     }
@@ -544,10 +551,7 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
         ) {
             item {
                 Text(commodityLabel(key.commodity, key.stateSlug), style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    stringResource(R.string.place_line, key.market, key.district, key.state),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                Text(placeLine(key), style = MaterialTheme.typography.bodyMedium)
             }
             if (row == null) {
                 item {
@@ -604,8 +608,8 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
                         Fact(stringResource(R.string.variety), key.variety)
                         Fact(stringResource(R.string.grade), key.grade)
                         Fact(stringResource(R.string.market), key.market)
-                        Fact(stringResource(R.string.district), key.district)
-                        Fact(stringResource(R.string.state), key.state)
+                        Fact(stringResource(R.string.district), districtLabel(key.district, key.state))
+                        Fact(stringResource(R.string.state), stateLabel(key.state))
                     }
                 }
             }
