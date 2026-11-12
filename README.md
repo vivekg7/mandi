@@ -20,7 +20,8 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
   with min, max and modal price, grouped (vegetables, fruits, cereals, pulses,
   oilseeds, spices, flowers) and with a filter box.
 - Search a commodity across all markets in India, in English, Hindi or Hindi typed
-  in English letters (`onion`, `प्याज` or `pyaz`), narrowed to one state with a
+  in English letters (`onion`, `प्याज` or `pyaz`), or in any of the regional
+  languages below (`कांदा`, `வெங்காயம்`), narrowed to one state with a
   tap. Results show the highest price first, or the lowest or latest; prices two
   or more days old sort after fresh ones. Search starts in your home state, or the
   state most of your starred prices are in.
@@ -39,7 +40,11 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
 - The arrival date is always shown. Markets report late and not every day, so a
   price two or more days old is highlighted.
 - Works offline: the last downloaded prices stay on the device.
-- Hindi names next to common commodities.
+- Local names next to common commodities, in Hindi, Marathi, Gujarati, Punjabi,
+  Bengali, Tamil, Telugu, Kannada or Malayalam: the app's language if it is one
+  of these, otherwise the language of the market's state ("Onion · कांदा" in
+  Maharashtra, "Onion · வெங்காயம்" in Tamil Nadu), and Hindi where that language
+  has no word of its own. Shared prices carry the same name.
 - Material You colours, dark theme, Android 12+.
 
 What comes next, and why, is in [docs/roadmap.md](docs/roadmap.md).
@@ -196,7 +201,7 @@ release.
 ## Design notes
 
 - **Pure Kotlin core.** JSON parsing, rupee formatting with Indian digit grouping,
-  per-kg conversion, the change calculation and Hindi name lookup live in
+  per-kg conversion, the change calculation and commodity name lookup live in
   `core/`, with no Android imports, and are covered by JVM unit tests.
 - **Positional JSON rows.** State files are arrays of arrays. Repeating field names
   on every row would make up most of the download.
@@ -222,6 +227,17 @@ release.
   inside others, so a query must be a whole spelling or, from three letters, the
   start of one, and a whole spelling never also counts as the start of another
   crop's (`dhan` is paddy, not dhaniya).
+- **Commodity names follow the reader, then the state.** An interface in an Indian
+  language means the user reads it, so its names win wherever the market is. In
+  English the reader could be anyone, and the likeliest is someone from the state
+  they are looking at, so the name is in that state's language
+  (`core/StateLanguages.kt`). Many phones are set to English for people who
+  don't read it, so English doesn't mean "no local name". A missing name falls
+  back to Hindi, the only list that covers every crop. The regional names in
+  `core/RegionalNames.kt` are the words used at the mandi, not dictionary ones,
+  and a crop is left out where a language just writes the English word (Tamil
+  ஆப்பிள்). They are not yet reviewed by native speakers; the least certain are
+  marked `unsure` in the file.
 - **Old prices sort after fresh ones.** Prices are carried forward up to 7 days,
   so sorting by price alone would put a stale price on top exactly when the market
   has since moved. Price sorts list today's and yesterday's prices first.

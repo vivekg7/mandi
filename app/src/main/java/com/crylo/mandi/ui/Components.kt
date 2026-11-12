@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -67,9 +68,19 @@ fun MandiTopBar(title: String, onBack: (() -> Unit)?, actions: @Composable () ->
     )
 }
 
-/** "Wheat · गेहूं" when a Hindi name is known. */
-fun commodityLabel(commodity: String): String =
-    CommodityNames.hindi(commodity)?.let { "$commodity · $it" } ?: commodity
+/**
+ * "Onion · कांदा" for a row from Maharashtra: the English name, then the local one that
+ * [CommodityNames.localFor] picks for this state and the interface language.
+ *
+ * The interface language is read from the configuration rather than from AppLanguage: that
+ * is null when following the phone, while the configuration's locale is the language the
+ * activity is actually shown in, picked or not (AppLanguage.localize sets it on Android 12).
+ */
+@Composable
+fun commodityLabel(commodity: String, stateSlug: String): String {
+    val language = LocalConfiguration.current.locales[0].language
+    return CommodityNames.localFor(commodity, stateSlug, language)?.let { "$commodity · $it" } ?: commodity
+}
 
 /**
  * Markets report late and some not every day, so the arrival date is always shown,
@@ -137,7 +148,7 @@ fun PriceRowItem(row: PriceRow, showPlace: Boolean, onClick: () -> Unit) {
     val key = row.key
     ListItem(
         modifier = Modifier.clickable(onClick = onClick),
-        headlineContent = { Text(commodityLabel(key.commodity), fontWeight = FontWeight.Medium) },
+        headlineContent = { Text(commodityLabel(key.commodity, key.stateSlug), fontWeight = FontWeight.Medium) },
         supportingContent = {
             Column {
                 val variety = listOf(key.variety, key.grade).filter { it.isNotBlank() }.joinToString(" · ")

@@ -109,16 +109,16 @@ private fun LazyListScope.todayItems(vm: MandiViewModel, area: Area, onChange: (
         )
     }
     items(summary, key = { "area/" + it.commodity }) { commodity ->
-        AreaCommodityRow(commodity) { vm.searchCommodity(commodity.commodity) }
+        AreaCommodityRow(commodity, area.stateSlug) { vm.searchCommodity(commodity.commodity) }
     }
 }
 
 @Composable
-private fun AreaCommodityRow(item: AreaCommodity, onClick: () -> Unit) {
+private fun AreaCommodityRow(item: AreaCommodity, stateSlug: String, onClick: () -> Unit) {
     ListItem(
         modifier = Modifier.clickable(onClick = onClick),
         headlineContent = {
-            Text(commodityLabel(item.commodity), fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(commodityLabel(item.commodity, stateSlug), fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
         },
         supportingContent = {
             Column {

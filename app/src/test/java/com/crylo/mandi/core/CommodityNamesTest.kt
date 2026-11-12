@@ -2,6 +2,7 @@ package com.crylo.mandi.core
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -120,5 +121,109 @@ class CommodityNamesTest {
     fun everySpellingListBelongsToAHindiName() {
         // A list filed under a mistyped Devanagari key would never be used.
         assertEquals(emptySet<String>(), CommodityNames.romanisedWithoutHindi())
+    }
+
+    @Test
+    fun localNamesInEachLanguage() {
+        assertEquals("प्याज", CommodityNames.local("Onion", "hi"))
+        assertEquals("कांदा", CommodityNames.local("Onion", "mr"))
+        assertEquals("ડુંગળી", CommodityNames.local("Onion", "gu"))
+        assertEquals("ਪਿਆਜ਼", CommodityNames.local("Onion", "pa"))
+        assertEquals("পেঁয়াজ", CommodityNames.local("Onion", "bn"))
+        assertEquals("வெங்காயம்", CommodityNames.local("Onion", "ta"))
+        assertEquals("ఉల్లిపాయ", CommodityNames.local("Onion", "te"))
+        assertEquals("ಈರುಳ್ಳಿ", CommodityNames.local("Onion", "kn"))
+        assertEquals("സവാള", CommodityNames.local("Onion", "ml"))
+        assertEquals("तूर", CommodityNames.local("Arhar (Tur/Red Gram)(Whole)", "mr"))
+        assertEquals("ਝੋਨਾ", CommodityNames.local("Paddy(Dhan)(Common)", "pa"))
+    }
+
+    @Test
+    fun languageTagsMayCarryARegion() {
+        assertEquals("வெங்காயம்", CommodityNames.local("Onion", "ta-IN"))
+        assertEquals("कांदा", CommodityNames.local("Onion", "mr_IN"))
+        assertEquals("प्याज", CommodityNames.local("Onion", "HI"))
+    }
+
+    @Test
+    fun noNameWhereTheLanguageHasNoWordOfItsOwn() {
+        // Tamil says ஆப்பிள், Marathi टोमॅटो: the English word, so nothing to add.
+        assertNull(CommodityNames.local("Apple", "ta"))
+        assertNull(CommodityNames.local("Tomato", "mr"))
+        assertNull(CommodityNames.local("Onion", "fr"))
+        assertNull(CommodityNames.local("Dragon fruit", "mr"))
+    }
+
+    @Test
+    fun bothAgmarknetSpellingsGetTheRegionalName() {
+        assertEquals("முள்ளங்கி", CommodityNames.local("Raddish", "ta"))
+        assertEquals("முள்ளங்கி", CommodityNames.local("Radish", "ta"))
+        assertEquals("ಸೌತೆಕಾಯಿ", CommodityNames.local("Cucumbar(Kheera)", "kn"))
+        assertEquals("బెల్లం", CommodityNames.local("Gur(Jaggery)", "te"))
+        assertEquals("মটরশুঁটি", CommodityNames.local("Peas Wet", "bn"))
+    }
+
+    @Test
+    fun localNamesMatchInEveryScript() {
+        assertMatches("कांदा", "Onion")
+        assertMatches("ડુંગળી", "Onion")
+        assertMatches("ਕਣਕ", "Wheat")
+        assertMatches("পেঁয়াজ", "Onion")
+        assertMatches("வெங்காயம்", "Onion")
+        assertMatches("ఉల్లి", "Onion")
+        assertMatches("ಈರುಳ್ಳಿ", "Onion")
+        assertMatches("സവാള", "Onion")
+        assertMatches("துவரம்", "Arhar Dal(Tur Dal)")
+        assertMatches("முள்ளங்கி", "Raddish")
+    }
+
+    @Test
+    fun localNamesMatchAsSubstrings() {
+        // Like Devanagari: part of a name is enough, so a half-typed word already finds it.
+        assertMatches("வெங்கா", "Onion")
+        assertMatches("മുളക്", "Green Chilli", "Dry Chillies")
+        assertMatches("ಮೆಣಸಿನಕಾಯಿ", "Green Chilli", "Dry Chillies", "Capsicum")
+        assertNoMatch("வெங்காயம்", "Garlic", "Potato")
+        assertNoMatch("कांदा", "Garlic")
+    }
+
+    @Test
+    fun everyRegionalNameIsForABaseNameTheHindiMapHas() {
+        // A mistyped base name ("ridge gourd" for Agmarknet's "ridgeguard") would never be shown.
+        val hindi = CommodityNames.hindiBaseNames()
+        for ((language, names) in RegionalNames.byLanguage) {
+            assertEquals("unknown base names in $language", emptySet<String>(), names.keys - hindi)
+        }
+    }
+
+    @Test
+    fun regionalMapsListOnlyOneSpellingOfACrop() {
+        // The second spelling is looked up through the first, so an entry under it is dead.
+        for ((language, names) in RegionalNames.byLanguage) {
+            assertEquals("variant spellings in $language", emptySet<String>(), names.keys.intersect(RegionalNames.variantSpellings))
+        }
+    }
+
+    @Test
+    fun everyRegionalNameIsInItsLanguagesScript() {
+        // Catches a name pasted into the wrong language's map.
+        val scripts = mapOf(
+            "mr" to 'ऀ'..'ॿ',
+            "gu" to '઀'..'૿',
+            "pa" to '਀'..'੿',
+            "bn" to 'ঀ'..'৿',
+            "ta" to '஀'..'௿',
+            "te" to 'ఀ'..'౿',
+            "kn" to 'ಀ'..'೿',
+            "ml" to 'ഀ'..'ൿ',
+        )
+        assertEquals(scripts.keys, RegionalNames.byLanguage.keys)
+        for ((language, names) in RegionalNames.byLanguage) {
+            val block = scripts.getValue(language)
+            for ((base, name) in names) {
+                assertTrue("$language $base: \"$name\"", name.isNotBlank() && name.all { it == ' ' || it in block })
+                assertEquals("$language $base: \"$name\" has stray spaces", CommodityNames.normalise(name), name)
+            }
+        }
     }
 }

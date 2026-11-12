@@ -17,7 +17,7 @@ work as well as app work.
 | --- | -------------------------------------------- | -------- | -------- | ---- | ---------- |
 | 1   | Translate the interface, Hindi first         | Language | P1       | M    | Hindi done |
 | 2   | In-app language picker                       | Language | P1       | S    | Done       |
-| 3   | Commodity names in the state's language      | Language | P2       | M    | Planned    |
+| 3   | Commodity names in the state's language      | Language | P2       | M    | Done       |
 | 4   | Romanised search (`pyaz`, `aloo`)            | Language | P1       | S    | Done       |
 | 5   | State and district names in Hindi            | Language | P3       | M    | Planned    |
 | 6   | "Where should I sell?" comparison            | Feature  | P1       | S    | Done       |
@@ -55,6 +55,13 @@ interface is English only (`app/src/main/res/values/strings.xml`, with no
 3. **Commodity names in the state's language.** Show Tamil next to the English
    name in Tamil Nadu and Marathi in Maharashtra, not Hindi everywhere. This
    extends `CommodityNames` from one map to one map per language.
+   _Done:_ Marathi, Gujarati, Punjabi (Gurmukhi), Bengali, Tamil, Telugu,
+   Kannada and Malayalam, in `core/RegionalNames.kt`, searchable in their own
+   scripts. The interface language wins when it is Indian; in English the
+   state's language is shown (`core/StateLanguages.kt`); Hindi fills any gap.
+   **The names still need review by native speakers**, ideally someone who
+   knows the mandis in each state, before a release leans on them. The entries
+   most likely to be wrong are marked `unsure` in the file; start there.
 4. **Romanised search.** `CommodityNames.matches` only does substring matching on
    the English and Devanagari names, so `pyaj`, `pyaz`, `aloo`, `tamatar` or
    `lahsun` find nothing. A table of common spellings fixes this cheaply, and it

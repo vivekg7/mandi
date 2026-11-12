@@ -13,16 +13,21 @@ import com.crylo.mandi.core.PriceRow
  * last line says where it came from.
  *
  * ```
- * Onion (प्याज) · Red · FAQ
+ * Onion (कांदा) · Red · FAQ
  * Lasalgaon, Nashik, Maharashtra
  * ₹1,993/qtl (₹19.93/kg) · 10 Nov
  * Min ₹1,800 · Max ₹2,100
  * via Mandi app
  * ```
+ *
+ * The local name is the one the screen shows ([commodityLabel]): the sender's language, or
+ * the market's state's when the app is in English. A forward mostly goes to people near the
+ * sender, so either is a fair guess at what the reader reads.
  */
 fun shareText(context: Context, row: PriceRow): String {
     val key = row.key
-    val name = CommodityNames.hindi(key.commodity)
+    val language = context.resources.configuration.locales[0].language
+    val name = CommodityNames.localFor(key.commodity, key.stateSlug, language)
         ?.let { context.getString(R.string.share_commodity, key.commodity, it) }
         ?: key.commodity
     return listOf(

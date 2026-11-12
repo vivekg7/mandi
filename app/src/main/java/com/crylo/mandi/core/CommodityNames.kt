@@ -1,26 +1,75 @@
 package com.crylo.mandi.core
 
 /**
- * Hindi names for common commodities, shown next to the English Agmarknet name.
+ * Local names for common commodities, shown next to the English Agmarknet name: Hindi here,
+ * and Marathi, Gujarati, Punjabi, Bengali, Tamil, Telugu, Kannada and Malayalam in
+ * [RegionalNames]. [localFor] picks which one a row shows.
  *
  * Agmarknet names carry qualifiers in brackets ("Bhindi(Ladies Finger)",
  * "Arhar (Tur/Red Gram)(Whole)"), so lookups use the part before the first bracket.
  * Names not listed here simply show in English. Search also knows the common ways
- * these names are written in English letters (`pyaz`, `aloo`); see [matches].
+ * the Hindi names are written in English letters (`pyaz`, `aloo`); see [matches].
  */
 object CommodityNames {
     fun baseName(commodity: String): String = normalise(commodity.substringBefore('('))
 
     fun hindi(commodity: String): String? = HINDI[baseName(commodity)]
 
+    /**
+     * The name in [language], a BCP 47 tag ("mr", "ta-IN"), or null when that language has
+     * none for it. No fallback: [localFor] decides what to show instead.
+     */
+    fun local(commodity: String, language: String): String? {
+        val base = baseName(commodity)
+        return when (val code = primaryLanguage(language)) {
+            StateLanguages.HINDI -> HINDI[base]
+            else -> RegionalNames.byLanguage[code]?.get(RegionalNames.canonical(base))
+        }
+    }
+
+    /**
+     * The local name to show beside the English one for a row from [stateSlug], or null for
+     * none. [uiLanguage] is the interface's BCP 47 tag, null when unknown.
+     *
+     * Someone who set the app (or the phone) to an Indian language reads that language, so it
+     * wins wherever the row is from; a Marathi reader looking at Tamil Nadu's onions wants
+     * कांदा, not வெங்காயம். An Indian language the app has no names in gets Hindi. With an
+     * English interface the reader could be anyone, and the likeliest is someone from the
+     * state they are looking at, so the name is the state's ([StateLanguages]). Many phones
+     * are set to English for people who don't read it well, which is why this isn't simply
+     * "no local name in English". Either way a missing name falls back to Hindi, the one
+     * list that covers every commodity here.
+     */
+    fun localFor(commodity: String, stateSlug: String, uiLanguage: String?): String? {
+        val ui = uiLanguage?.let(::primaryLanguage)
+        val language = when {
+            ui == null -> StateLanguages.of(stateSlug)
+            ui == StateLanguages.HINDI || ui in RegionalNames.byLanguage -> ui
+            ui in StateLanguages.INDIAN -> StateLanguages.HINDI
+            else -> StateLanguages.of(stateSlug)
+        }
+        return local(commodity, language) ?: hindi(commodity)
+    }
+
+    /** "ta-IN" → "ta". Android's Locale.language already is just this; a full tag may not be. */
+    private fun primaryLanguage(tag: String): String = tag.substringBefore('-').substringBefore('_').lowercase()
+
+    /** Every local name of [commodity], Hindi first, for matching a query typed in any script. */
+    private fun localNames(commodity: String): List<String> {
+        val base = baseName(commodity)
+        val regional = RegionalNames.canonical(base)
+        return listOfNotNull(HINDI[base]) + RegionalNames.byLanguage.values.mapNotNull { it[regional] }
+    }
+
     /** Lowercase, trimmed, runs of spaces made one, so "Pyaz " and "patta  gobhi" still match. */
     fun normalise(text: String): String = text.trim().lowercase().replace(Regex("\\s+"), " ")
 
     /**
-     * True when the query matches the English name, the Hindi name or a romanised Hindi
-     * spelling, ignoring case.
+     * True when the query matches the English name, a local name in any of the languages
+     * above, or a romanised Hindi spelling, ignoring case.
      *
-     * English and Devanagari match anywhere in the name, as before. Romanised spellings
+     * English and the local names match anywhere in the name, in whatever script the query
+     * is typed: a Tamil keyboard finds வெங்காயம், a Marathi one कांदा. Romanised spellings
      * are stricter, because many are short words that sit inside other words: the query
      * must be a whole spelling (`aloo`), or the start of one once it is [MIN_PREFIX]
      * letters long (`tam` for tamatar). A query that is itself a whole spelling never
@@ -30,15 +79,17 @@ object CommodityNames {
     fun matches(commodity: String, query: String): Boolean {
         val q = normalise(query)
         if (q.isEmpty()) return false
-        val hindi = hindi(commodity)
-        if (commodity.contains(q, ignoreCase = true) || hindi?.contains(q) == true) return true
-        val spellings = hindi?.let { ROMANISED[it] } ?: return false
+        if (commodity.contains(q, ignoreCase = true) || localNames(commodity).any { it.contains(q) }) return true
+        val spellings = hindi(commodity)?.let { ROMANISED[it] } ?: return false
         if (q in ALL_SPELLINGS) return q in spellings
         return q.length >= MIN_PREFIX && spellings.any { it.startsWith(q) }
     }
 
     /** Romanised spellings filed under a Devanagari name the Hindi map does not use; for tests. */
     internal fun romanisedWithoutHindi(): Set<String> = ROMANISED.keys - HINDI.values.toSet()
+
+    /** The base names the Hindi map lists; for tests. */
+    internal fun hindiBaseNames(): Set<String> = HINDI.keys
 
     /** Shorter prefixes are mostly noise: `ka` would start kela, karela, kaddu and kapas. */
     private const val MIN_PREFIX = 3

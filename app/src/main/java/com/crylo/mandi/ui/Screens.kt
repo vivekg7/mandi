@@ -178,7 +178,7 @@ private fun FavouriteCard(vm: MandiViewModel, key: SeriesKey) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    commodityLabel(key.commodity),
+                    commodityLabel(key.commodity, key.stateSlug),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
@@ -522,7 +522,7 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                Text(commodityLabel(key.commodity), style = MaterialTheme.typography.headlineSmall)
+                Text(commodityLabel(key.commodity, key.stateSlug), style = MaterialTheme.typography.headlineSmall)
                 Text(
                     stringResource(R.string.place_line, key.market, key.district, key.state),
                     style = MaterialTheme.typography.bodyMedium,
