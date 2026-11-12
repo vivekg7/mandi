@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Telugu; needs a native speaker's review before release. -->
+<resources>
+    <string name="alert_title">ధర అలర్ట్</string>
+    <string name="alert_none">ఈ ధర మీరు ఎంచుకున్న స్థాయి కంటే పైకి లేదా కిందికి వెళ్తే నోటిఫికేషన్ వస్తుంది.</string>
+    <string name="alert_set">అలర్ట్ పెట్టండి</string>
+    <string name="alert_change">మార్చండి</string>
+    <string name="alert_above">%1$s/క్వింటాల్ కంటే ఎక్కువ</string>
+    <string name="alert_below">%1$s/క్వింటాల్ కంటే తక్కువ</string>
+    <string name="alert_notifications_off">Mandi యాప్ నోటిఫికేషన్లు ఆఫ్‌లో ఉన్నాయి, కాబట్టి ఈ అలర్ట్ మీకు ఏమీ చెప్పలేకపోతుంది.</string>
+    <string name="alert_turn_on">ఆన్ చేయండి</string>
+
+    <string name="alert_dialog_title">ధర ఇలా మారితే చెప్పండి</string>
+    <string name="alert_dialog_text">తాజా మోడల్ ధర: %2$s నాడు %1$s/క్వింటాల్. వద్దనుకున్న బాక్స్‌ను ఖాళీగా వదిలేయండి. Mandi రోజుకు కొన్నిసార్లు, ఈ ఫోన్‌లోనే చెక్ చేస్తుంది.</string>
+    <string name="alert_goes_above">దీని కంటే పైకి వెళ్తే, క్వింటాల్‌కు</string>
+    <string name="alert_goes_below">దీని కంటే కిందికి వెళ్తే, క్వింటాల్‌కు</string>
+    <string name="alert_error_none">కనీసం ఒక ధర రాయండి.</string>
+    <string name="alert_error_above">%1$s కంటే ఎక్కువ రాయండి.</string>
+    <string name="alert_error_below">%1$s కంటే తక్కువ రాయండి.</string>
+    <string name="alert_save">సేవ్ చేయండి</string>
+    <string name="alert_remove">తీసేయండి</string>
+
+    <string name="alert_channel">ధర అలర్ట్‌లు</string>
+    <string name="alert_channel_description">మీరు అలర్ట్ పెట్టిన ధర మీ స్థాయి కంటే పైకి లేదా కిందికి వెళ్ళినప్పుడు.</string>
+    <string name="alert_notification_above">%1$s: %2$s/క్వింటాల్ కంటే ఎక్కువ</string>
+    <string name="alert_notification_below">%1$s: %2$s/క్వింటాల్ కంటే తక్కువ</string>
+    <string name="alert_notification_text">%2$s, %3$s: %1$s/క్వింటాల్ · %4$s</string>
+</resources>

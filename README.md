@@ -43,7 +43,11 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
 - Share a price as a short text to WhatsApp or any app.
 - A home-screen widget with up to five starred prices: commodity, market, modal
   price per quintal and arrival date, in Material You colours and the app's
-  language. Tap it to open the app.
+  language. Tap a price to open it. While a widget is placed, the phone fetches
+  the starred prices about every three hours.
+- Price alerts: on any price, ask to be told when it goes above or below a rupee
+  level. The phone checks the published files about every three hours and sends
+  one notification per crossing; tapping it opens that price.
 - Prices per quintal and per kg.
 - A 30-day trend chart with a rupee scale. Tap or drag to see one day's price.
   Days the market did not report are shown as gaps, not filled in.
@@ -61,9 +65,13 @@ What comes next, and why, is in [docs/roadmap.md](docs/roadmap.md).
 
 ## Permissions
 
-| Permission | Why                                                                                                                |
-| ---------- | ------------------------------------------------------------------------------------------------------------------ |
-| `INTERNET` | Download the published price files from `raw.githubusercontent.com`. There are no other network calls of any kind. |
+| Permission               | Why                                                                                                                        |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `INTERNET`               | Download the published price files from `raw.githubusercontent.com`. There are no other network calls of any kind.         |
+| `POST_NOTIFICATIONS`     | Price alerts. On Android 13+ the app asks for it only when you save your first alert, and works without it.                |
+| `ACCESS_NETWORK_STATE`   | Added by WorkManager: the alert check waits until there is a network.                                                      |
+| `RECEIVE_BOOT_COMPLETED` | Added by WorkManager: keeps the alert check scheduled after the phone restarts.                                            |
+| `WAKE_LOCK`              | Added by WorkManager: keeps the phone awake for the few seconds a check takes. Foreground-service support is stripped out. |
 
 There is no microphone permission. Voice search hands over to the phone's speech
 recogniser, which records under its own permission and returns only text. The
@@ -279,6 +287,16 @@ release.
   recogniser's guesses that names a commodity, falling back to the first guess,
   cleaned. A nukta (प्याज़) or an English plural (tomatoes) is stripped only when no
   guess matches as heard.
+- **Alerts run on the phone, once per crossing.** WorkManager (`PriceCheckWorker`)
+  downloads the state files for alerted prices into the app's own cache every
+  three hours, and is scheduled only while an alert exists or a widget is
+  placed. A server could push
+  instead, but it would have to know who follows which price. Each alert
+  remembers which side of its levels the last report was on, not the price, so
+  a price that stays high, or a report carried forward for a week, notifies
+  once (`core/Alerts.kt`). A new alert starts from the price on screen, so
+  saving never notifies at once, and each level must be on its own side of
+  that price.
 - **Prices stay in 0–9 in every language.** Mandi boards and most users read
   prices that way, so `Money` builds digits from `Long.toString`, which never
   switches script. Counts go into strings the same way, as `%s` with
@@ -290,10 +308,11 @@ release.
   The system's language list is generated from the `values-xx` folders, and the
   bundle isn't split by language: Play would otherwise install only the phone's
   system languages, and the picker would have nothing to switch to.
-- **The widget never downloads.** It draws only what the app has saved, so a
-  widget on the home screen adds no network use and no schedule of its own (its
-  `updatePeriodMillis` is 0). The app redraws it after each download and when a
-  star changes. With room for about five rows, starred prices that have a price
+- **The widget never downloads.** It draws only what the app has saved, and has
+  no schedule of its own (its `updatePeriodMillis` is 0). The app redraws it
+  after each download and when a star changes, and the alerts' background check
+  (above) also fetches the starred prices' states and redraws it while a widget
+  is placed, so there is one schedule, not two. With room for about five rows, starred prices that have a price
   come before those without one, and the header shows the oldest file's update
   time, so it never claims a fresher price than the stalest row. Rows show the
   arrival date, never "today": nothing redraws the widget at midnight.

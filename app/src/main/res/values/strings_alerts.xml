@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Price alerts: the card and dialog on the detail screen, and the notification. -->
+<resources>
+    <string name="alert_title">Price alert</string>
+    <string name="alert_none">Get a notification when this price goes above or below a level you choose.</string>
+    <string name="alert_set">Set alert</string>
+    <string name="alert_change">Change</string>
+    <!-- The active alert's levels, joined with " · " when both are set. -->
+    <string name="alert_above">Above %1$s/qtl</string>
+    <string name="alert_below">Below %1$s/qtl</string>
+    <string name="alert_notifications_off">Notifications are off for Mandi, so this alert can\'t tell you anything.</string>
+    <string name="alert_turn_on">Turn on</string>
+
+    <string name="alert_dialog_title">Tell me when the price</string>
+    <!-- %1$s is the modal price, %2$s the date it was reported. -->
+    <string name="alert_dialog_text">Latest modal price: %1$s/qtl on %2$s. Leave a box empty to skip it. Mandi checks a few times a day, on this phone.</string>
+    <string name="alert_goes_above">Goes above, per quintal</string>
+    <string name="alert_goes_below">Goes below, per quintal</string>
+    <string name="alert_error_none">Enter at least one price.</string>
+    <string name="alert_error_above">Enter more than %1$s.</string>
+    <string name="alert_error_below">Enter less than %1$s.</string>
+    <string name="alert_save">Save</string>
+    <string name="alert_remove">Remove</string>
+
+    <string name="alert_channel">Price alerts</string>
+    <string name="alert_channel_description">When a price you set an alert on goes above or below your level.</string>
+    <!-- Notification title: commodity, then the level crossed. -->
+    <string name="alert_notification_above">%1$s above %2$s/qtl</string>
+    <string name="alert_notification_below">%1$s below %2$s/qtl</string>
+    <!-- Notification text: price, market, district, arrival date. -->
+    <string name="alert_notification_text">%1$s/qtl at %2$s, %3$s · %4$s</string>
+</resources>

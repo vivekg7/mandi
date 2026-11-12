@@ -13,15 +13,16 @@ import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.LocalContext
 import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalSize
-import androidx.glance.action.Action
 import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
+import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.lazy.LazyColumn
@@ -43,13 +44,16 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import com.crylo.mandi.MainActivity
+import com.crylo.mandi.PriceCheckWorker
 import com.crylo.mandi.R
 import com.crylo.mandi.core.Money
+import com.crylo.mandi.core.SeriesKey
 import com.crylo.mandi.core.WidgetLine
 import com.crylo.mandi.core.WidgetPicker
 import com.crylo.mandi.data.AppLanguage
 import com.crylo.mandi.data.Favourites
 import com.crylo.mandi.data.MandiRepository
+import com.crylo.mandi.ui.DetailLink
 import com.crylo.mandi.ui.commodityLabel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -74,7 +78,8 @@ private val WIDE = DpSize(260.dp, 110.dp)
  * The home-screen widget: a few starred prices, read from the files the app has saved.
  *
  * It never downloads anything. The app redraws it after each successful download and when a
- * star changes; in between it keeps what it last read. Every row carries its arrival date, so an old price is never
+ * star changes, and the background price check does after its own downloads; in between it
+ * keeps what it last read. Every row carries its arrival date, so an old price is never
  * mistaken for today's.
  */
 class MandiWidget : GlanceAppWidget() {
@@ -134,6 +139,14 @@ class MandiWidgetReceiver : GlanceAppWidgetReceiver() {
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         MandiWidget.markChanged()
         super.onUpdate(context, appWidgetManager, appWidgetIds)
+        // A widget was placed: the background check now keeps its starred prices fresh.
+        PriceCheckWorker.sync(context)
+    }
+
+    // The last widget removed. Its id is already gone, so the check stops unless alerts need it.
+    override fun onDisabled(context: Context) {
+        super.onDisabled(context)
+        PriceCheckWorker.sync(context, widgetPlaced = false)
     }
 }
 
@@ -148,7 +161,7 @@ private data class WidgetContent(
     val lines: List<Line>,
     val more: String?,
 ) {
-    data class Line(val id: Long, val commodity: String, val price: String?, val detail: String)
+    data class Line(val key: SeriesKey, val commodity: String, val price: String?, val detail: String)
 
     companion object {
         suspend fun load(context: Context): WidgetContent = withContext(Dispatchers.IO) {
@@ -181,7 +194,7 @@ private data class WidgetContent(
                         is WidgetLine.NotLoaded -> text.getString(R.string.widget_not_loaded)
                     }
                     Line(
-                        id = line.key.encode().hashCode().toLong(),
+                        key = line.key,
                         commodity = commodityLabel(line.key.commodity, line.key.stateSlug, locale.language),
                         price = (line as? WidgetLine.Priced)?.let { text.getString(R.string.per_quintal, Money.quintal(it.row.modal)) },
                         detail = "${line.key.market} · $status",
@@ -229,7 +242,7 @@ private fun Widget(content: WidgetContent) {
             Empty(content.empty)
         } else {
             LazyColumn(GlanceModifier.fillMaxSize()) {
-                items(content.lines, itemId = { it.id }) { line -> PriceLine(line, compact, open) }
+                items(content.lines, itemId = { it.key.encode().hashCode().toLong() }) { line -> PriceLine(line, compact) }
                 content.more?.let { more ->
                     item {
                         Text(
@@ -267,7 +280,9 @@ private fun Empty(message: String) {
 
 /** Wide: name and place on the left, price on the right. Narrow: the price gets its own line. */
 @Composable
-private fun PriceLine(line: WidgetContent.Line, compact: Boolean, open: Action) {
+private fun PriceLine(line: WidgetContent.Line, compact: Boolean) {
+    // Straight to that price, as a notification does; the rest of the widget opens the app.
+    val open = actionStartActivity(DetailLink.intent(LocalContext.current, line.key))
     val name = TextStyle(color = GlanceTheme.colors.onSecondaryContainer, fontSize = 14.sp, fontWeight = FontWeight.Medium)
     val price = TextStyle(color = GlanceTheme.colors.onSecondaryContainer, fontSize = 15.sp, fontWeight = FontWeight.Bold)
     val detail = TextStyle(color = GlanceTheme.colors.onSecondaryContainer, fontSize = 12.sp)

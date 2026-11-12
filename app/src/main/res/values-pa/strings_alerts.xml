@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Punjabi (Gurmukhi); needs a native speaker's review before release. -->
+<resources>
+    <string name="alert_title">ਭਾਅ ਅਲਰਟ</string>
+    <string name="alert_none">ਜਦੋਂ ਇਹ ਭਾਅ ਤੁਹਾਡੇ ਚੁਣੇ ਭਾਅ ਤੋਂ ਉੱਪਰ ਜਾਂ ਹੇਠਾਂ ਜਾਵੇ, ਤਾਂ ਸੂਚਨਾ ਪਾਓ।</string>
+    <string name="alert_set">ਅਲਰਟ ਲਾਓ</string>
+    <string name="alert_change">ਬਦਲੋ</string>
+    <string name="alert_above">%1$s/ਕੁਇੰਟਲ ਤੋਂ ਉੱਪਰ</string>
+    <string name="alert_below">%1$s/ਕੁਇੰਟਲ ਤੋਂ ਹੇਠਾਂ</string>
+    <string name="alert_notifications_off">Mandi ਦੀਆਂ ਸੂਚਨਾਵਾਂ ਬੰਦ ਹਨ, ਇਸ ਲਈ ਇਹ ਅਲਰਟ ਤੁਹਾਨੂੰ ਕੁਝ ਨਹੀਂ ਦੱਸ ਸਕੇਗਾ।</string>
+    <string name="alert_turn_on">ਚਾਲੂ ਕਰੋ</string>
+
+    <string name="alert_dialog_title">ਮੈਨੂੰ ਦੱਸੋ ਜਦੋਂ ਭਾਅ</string>
+    <string name="alert_dialog_text">ਤਾਜ਼ਾ ਮਾਡਲ ਭਾਅ: %2$s ਨੂੰ %1$s/ਕੁਇੰਟਲ। ਜਿਸ ਪਾਸੇ ਦਾ ਅਲਰਟ ਨਹੀਂ ਚਾਹੀਦਾ, ਉਹ ਖਾਨਾ ਖਾਲੀ ਛੱਡ ਦਿਓ। Mandi ਦਿਨ ਵਿੱਚ ਕੁਝ ਵਾਰ, ਇਸੇ ਫ਼ੋਨ ਉੱਤੇ ਜਾਂਚ ਕਰਦਾ ਹੈ।</string>
+    <string name="alert_goes_above">ਇਸ ਤੋਂ ਉੱਪਰ ਜਾਵੇ, ਪ੍ਰਤੀ ਕੁਇੰਟਲ</string>
+    <string name="alert_goes_below">ਇਸ ਤੋਂ ਹੇਠਾਂ ਜਾਵੇ, ਪ੍ਰਤੀ ਕੁਇੰਟਲ</string>
+    <string name="alert_error_none">ਘੱਟੋ-ਘੱਟ ਇੱਕ ਭਾਅ ਲਿਖੋ।</string>
+    <string name="alert_error_above">%1$s ਤੋਂ ਵੱਧ ਲਿਖੋ।</string>
+    <string name="alert_error_below">%1$s ਤੋਂ ਘੱਟ ਲਿਖੋ।</string>
+    <string name="alert_save">ਸੇਵ ਕਰੋ</string>
+    <string name="alert_remove">ਹਟਾਓ</string>
+
+    <string name="alert_channel">ਭਾਅ ਅਲਰਟ</string>
+    <string name="alert_channel_description">ਜਦੋਂ ਕਿਸੇ ਭਾਅ ਉੱਤੇ ਲਾਇਆ ਅਲਰਟ ਤੁਹਾਡੇ ਚੁਣੇ ਭਾਅ ਤੋਂ ਉੱਪਰ ਜਾਂ ਹੇਠਾਂ ਜਾਵੇ।</string>
+    <string name="alert_notification_above">%1$s: %2$s/ਕੁਇੰਟਲ ਤੋਂ ਉੱਪਰ</string>
+    <string name="alert_notification_below">%1$s: %2$s/ਕੁਇੰਟਲ ਤੋਂ ਹੇਠਾਂ</string>
+    <string name="alert_notification_text">%2$s, %3$s ਵਿੱਚ %1$s/ਕੁਇੰਟਲ · %4$s</string>
+</resources>

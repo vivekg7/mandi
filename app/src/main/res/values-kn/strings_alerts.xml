@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Kannada; needs a native speaker's review before release. -->
+<resources>
+    <string name="alert_title">ಬೆಲೆ ಅಲರ್ಟ್</string>
+    <string name="alert_none">ಈ ಬೆಲೆ ನೀವು ಆರಿಸಿದ ಮಟ್ಟಕ್ಕಿಂತ ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ಹೋದರೆ ನೋಟಿಫಿಕೇಶನ್ ಬರುತ್ತದೆ.</string>
+    <string name="alert_set">ಅಲರ್ಟ್ ಹಾಕಿ</string>
+    <string name="alert_change">ಬದಲಿಸಿ</string>
+    <string name="alert_above">%1$s/ಕ್ವಿಂಟಾಲ್‌ಗಿಂತ ಹೆಚ್ಚು</string>
+    <string name="alert_below">%1$s/ಕ್ವಿಂಟಾಲ್‌ಗಿಂತ ಕಡಿಮೆ</string>
+    <string name="alert_notifications_off">Mandi ಆ್ಯಪ್‌ನ ನೋಟಿಫಿಕೇಶನ್ ಆಫ್ ಆಗಿದೆ, ಹಾಗಾಗಿ ಈ ಅಲರ್ಟ್ ನಿಮಗೆ ಏನೂ ಹೇಳಲು ಆಗುವುದಿಲ್ಲ.</string>
+    <string name="alert_turn_on">ಆನ್ ಮಾಡಿ</string>
+
+    <string name="alert_dialog_title">ಬೆಲೆ ಹೀಗಾದರೆ ತಿಳಿಸಿ</string>
+    <string name="alert_dialog_text">ಇತ್ತೀಚಿನ ಮಾದರಿ ಬೆಲೆ: %2$s ರಂದು %1$s/ಕ್ವಿಂಟಾಲ್. ಬೇಡವಾದ ಬಾಕ್ಸ್ ಖಾಲಿ ಬಿಡಿ. Mandi ದಿನಕ್ಕೆ ಕೆಲವು ಬಾರಿ, ಇದೇ ಫೋನ್‌ನಲ್ಲಿ ನೋಡುತ್ತದೆ.</string>
+    <string name="alert_goes_above">ಇದಕ್ಕಿಂತ ಮೇಲೆ ಹೋದರೆ, ಕ್ವಿಂಟಾಲ್‌ಗೆ</string>
+    <string name="alert_goes_below">ಇದಕ್ಕಿಂತ ಕೆಳಗೆ ಹೋದರೆ, ಕ್ವಿಂಟಾಲ್‌ಗೆ</string>
+    <string name="alert_error_none">ಕನಿಷ್ಠ ಒಂದು ಬೆಲೆ ಬರೆಯಿರಿ.</string>
+    <string name="alert_error_above">%1$s ಗಿಂತ ಹೆಚ್ಚು ಬರೆಯಿರಿ.</string>
+    <string name="alert_error_below">%1$s ಗಿಂತ ಕಡಿಮೆ ಬರೆಯಿರಿ.</string>
+    <string name="alert_save">ಉಳಿಸಿ</string>
+    <string name="alert_remove">ತೆಗೆಯಿರಿ</string>
+
+    <string name="alert_channel">ಬೆಲೆ ಅಲರ್ಟ್‌ಗಳು</string>
+    <string name="alert_channel_description">ನೀವು ಅಲರ್ಟ್ ಹಾಕಿದ ಬೆಲೆ ನಿಮ್ಮ ಮಟ್ಟಕ್ಕಿಂತ ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ಹೋದಾಗ.</string>
+    <string name="alert_notification_above">%1$s: %2$s/ಕ್ವಿಂಟಾಲ್‌ಗಿಂತ ಹೆಚ್ಚು</string>
+    <string name="alert_notification_below">%1$s: %2$s/ಕ್ವಿಂಟಾಲ್‌ಗಿಂತ ಕಡಿಮೆ</string>
+    <string name="alert_notification_text">%2$s, %3$s: %1$s/ಕ್ವಿಂಟಾಲ್ · %4$s</string>
+</resources>

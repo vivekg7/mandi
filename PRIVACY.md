@@ -25,14 +25,22 @@ and keeps nothing else. If you never tap the mic, nothing is sent.
 
 ## On your device
 
-Your favourites, the state and district you chose as your area, and the last
-downloaded prices are stored only in the app's private storage. They are deleted
-when you uninstall the app or clear its data. The area is picked from a list, not
-read from your location, and the app has no location permission.
+Your favourites, the state and district you chose as your area, your price
+alerts and the last downloaded prices are stored only in the app's private
+storage. They are deleted when you uninstall the app or clear its data. The area
+is picked from a list, not read from your location, and the app has no location
+permission.
+
+Price alerts are checked on your phone. A few times a day it downloads the same
+published price files described above and compares them with your alert levels
+itself. Your alerts, and which prices you follow, are never sent anywhere, and
+the notifications are posted by the phone, not by a server.
 
 If you add the home-screen widget, it shows your starred prices from that saved
-copy. It makes no network requests of its own. Anyone who can see your home
-screen can see those prices.
+copy. While it is on your home screen, the same background check that alerts use
+downloads the published files for your starred prices' states about every three
+hours: the same plain file downloads the app makes, carrying nothing about you.
+Anyone who can see your home screen can see those prices.
 
 ## Contact
 

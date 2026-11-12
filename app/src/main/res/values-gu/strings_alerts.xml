@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Gujarati; needs a native speaker's review before release. -->
+<resources>
+    <string name="alert_title">ભાવ અલર્ટ</string>
+    <string name="alert_none">આ ભાવ તમે નક્કી કરેલા ભાવથી ઉપર કે નીચે જાય ત્યારે સૂચના મેળવો.</string>
+    <string name="alert_set">અલર્ટ લગાવો</string>
+    <string name="alert_change">બદલો</string>
+    <string name="alert_above">%1$s/ક્વિન્ટલ થી ઉપર</string>
+    <string name="alert_below">%1$s/ક્વિન્ટલ થી નીચે</string>
+    <string name="alert_notifications_off">Mandi ની સૂચનાઓ બંધ છે, એટલે આ અલર્ટ તમને કંઈ જણાવી શકશે નહીં.</string>
+    <string name="alert_turn_on">ચાલુ કરો</string>
+
+    <string name="alert_dialog_title">મને જણાવો જ્યારે ભાવ</string>
+    <string name="alert_dialog_text">તાજો મોડલ ભાવ: %2$s એ %1$s/ક્વિન્ટલ. જે બાજુનો અલર્ટ ન જોઈએ, તે ખાનું ખાલી રાખો. Mandi દિવસમાં થોડી વાર, આ જ ફોન પર તપાસે છે.</string>
+    <string name="alert_goes_above">આનાથી ઉપર જાય, પ્રતિ ક્વિન્ટલ</string>
+    <string name="alert_goes_below">આનાથી નીચે જાય, પ્રતિ ક્વિન્ટલ</string>
+    <string name="alert_error_none">ઓછામાં ઓછો એક ભાવ લખો.</string>
+    <string name="alert_error_above">%1$s થી વધુ લખો.</string>
+    <string name="alert_error_below">%1$s થી ઓછો લખો.</string>
+    <string name="alert_save">સેવ કરો</string>
+    <string name="alert_remove">હટાવો</string>
+
+    <string name="alert_channel">ભાવ અલર્ટ</string>
+    <string name="alert_channel_description">જ્યારે તમે અલર્ટ લગાવેલો ભાવ તમારા નક્કી કરેલા ભાવથી ઉપર કે નીચે જાય.</string>
+    <string name="alert_notification_above">%1$s: %2$s/ક્વિન્ટલ થી ઉપર</string>
+    <string name="alert_notification_below">%1$s: %2$s/ક્વિન્ટલ થી નીચે</string>
+    <string name="alert_notification_text">%2$s, %3$s માં %1$s/ક્વિન્ટલ · %4$s</string>
+</resources>

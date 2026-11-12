@@ -99,6 +99,9 @@ dependencies {
     // The home-screen widget. Its default GlanceTheme already uses the wallpaper colours on
     // Android 12+, so glance-material3 (only needed to map a fixed Compose scheme) is left out.
     implementation(libs.androidx.glance.appwidget)
+    // Price alerts and the widget's refresh: a periodic check that survives reboots and waits for a network,
+    // without the app keeping a service of its own.
+    implementation(libs.androidx.work.runtime.ktx)
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
 }

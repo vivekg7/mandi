@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Bengali; needs a native speaker's review before release. -->
+<resources>
+    <string name="alert_title">দামের অ্যালার্ট</string>
+    <string name="alert_none">এই দাম আপনার ঠিক করা দামের উপরে বা নিচে গেলে নোটিফিকেশন পান।</string>
+    <string name="alert_set">অ্যালার্ট দিন</string>
+    <string name="alert_change">বদলান</string>
+    <string name="alert_above">%1$s/কুইন্টালের উপরে</string>
+    <string name="alert_below">%1$s/কুইন্টালের নিচে</string>
+    <string name="alert_notifications_off">Mandi-র নোটিফিকেশন বন্ধ আছে, তাই এই অ্যালার্ট আপনাকে কিছু জানাতে পারবে না।</string>
+    <string name="alert_turn_on">চালু করুন</string>
+
+    <string name="alert_dialog_title">আমাকে জানান যখন দাম</string>
+    <string name="alert_dialog_text">সর্বশেষ মডেল দাম: %2$s-এ %1$s/কুইন্টাল। যে দিকের অ্যালার্ট চান না, সেই ঘর ফাঁকা রাখুন। Mandi দিনে কয়েকবার, এই ফোনেই দেখে নেয়।</string>
+    <string name="alert_goes_above">এর উপরে গেলে, প্রতি কুইন্টাল</string>
+    <string name="alert_goes_below">এর নিচে গেলে, প্রতি কুইন্টাল</string>
+    <string name="alert_error_none">অন্তত একটা দাম লিখুন।</string>
+    <string name="alert_error_above">%1$s-এর বেশি লিখুন।</string>
+    <string name="alert_error_below">%1$s-এর কম লিখুন।</string>
+    <string name="alert_save">সেভ করুন</string>
+    <string name="alert_remove">সরান</string>
+
+    <string name="alert_channel">দামের অ্যালার্ট</string>
+    <string name="alert_channel_description">যখন অ্যালার্ট দেওয়া কোনো দাম আপনার ঠিক করা দামের উপরে বা নিচে যায়।</string>
+    <string name="alert_notification_above">%1$s: %2$s/কুইন্টালের উপরে</string>
+    <string name="alert_notification_below">%1$s: %2$s/কুইন্টালের নিচে</string>
+    <string name="alert_notification_text">%2$s, %3$s-এ %1$s/কুইন্টাল · %4$s</string>
+</resources>

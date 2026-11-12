@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Downloads published price files from raw.githubusercontent.com. Nothing else. -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -11,6 +12,17 @@
             <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
         </intent>
     </queries>
+    <!-- Price alerts. Android 13+ asks the user, and the app asks only when the first alert
+         is saved. Nothing else posts a notification. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- WorkManager also brings WAKE_LOCK, ACCESS_NETWORK_STATE and RECEIVE_BOOT_COMPLETED,
+         which the price check needs: to finish a run, to wait for a network, and to stay
+         scheduled after a restart. Its foreground-service support is for long-running work
+         with an ongoing notification, which the check never does, so that goes. -->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE"
+        tools:node="remove" />
 
     <!-- android:localeConfig is added at build time from the values-xx folders
          (generateLocaleConfig in app/build.gradle.kts); setting it here too fails the build. -->
@@ -44,5 +56,8 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/mandi_widget_info" />
         </receiver>
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            tools:node="remove" />
     </application>
 </manifest>

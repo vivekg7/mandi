@@ -76,9 +76,14 @@ class MandiRepository(
             val text = download("$baseUrl/$path")
             val value = parse(text) // Validate before replacing a good cached copy.
             file.parentFile?.mkdirs()
-            val tmp = File(file.path + ".tmp")
+            // A fresh name each time: the background price check can write the same file
+            // while the app does, and a shared temp file would let one write cut into the other.
+            val tmp = File.createTempFile(file.name, ".tmp", file.parentFile)
             tmp.writeText(text)
-            if (!tmp.renameTo(file)) throw IOException("could not write $file")
+            if (!tmp.renameTo(file)) {
+                tmp.delete()
+                throw IOException("could not write $file")
+            }
             Loaded(value, offline = false)
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Malayalam; needs a native speaker's review before release. -->
+<resources>
+    <string name="alert_title">വില അലേർട്ട്</string>
+    <string name="alert_none">നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന നിലയ്ക്ക് മുകളിലോ താഴെയോ ഈ വില പോയാൽ നോട്ടിഫിക്കേഷൻ വരും.</string>
+    <string name="alert_set">അലേർട്ട് വെക്കുക</string>
+    <string name="alert_change">മാറ്റുക</string>
+    <string name="alert_above">%1$s/ക്വിന്റലിന് മുകളിൽ</string>
+    <string name="alert_below">%1$s/ക്വിന്റലിന് താഴെ</string>
+    <string name="alert_notifications_off">Mandi ആപ്പിന്റെ നോട്ടിഫിക്കേഷൻ ഓഫാണ്, അതിനാൽ ഈ അലേർട്ടിന് നിങ്ങളെ ഒന്നും അറിയിക്കാനാവില്ല.</string>
+    <string name="alert_turn_on">ഓൺ ചെയ്യുക</string>
+
+    <string name="alert_dialog_title">വില ഇങ്ങനെയായാൽ അറിയിക്കുക</string>
+    <string name="alert_dialog_text">പുതിയ മോഡൽ വില %1$s/ക്വിന്റൽ (%2$s). വേണ്ടാത്ത ബോക്സ് ഒഴിച്ചിടുക. Mandi ദിവസം കുറച്ച് തവണ, ഈ ഫോണിൽത്തന്നെ നോക്കും.</string>
+    <string name="alert_goes_above">ഇതിന് മുകളിൽ പോയാൽ, ക്വിന്റലിന്</string>
+    <string name="alert_goes_below">ഇതിന് താഴെ പോയാൽ, ക്വിന്റലിന്</string>
+    <string name="alert_error_none">കുറഞ്ഞത് ഒരു വിലയെങ്കിലും എഴുതുക.</string>
+    <string name="alert_error_above">%1$s-നേക്കാൾ കൂടുതൽ എഴുതുക.</string>
+    <string name="alert_error_below">%1$s-നേക്കാൾ കുറവ് എഴുതുക.</string>
+    <string name="alert_save">സേവ് ചെയ്യുക</string>
+    <string name="alert_remove">നീക്കുക</string>
+
+    <string name="alert_channel">വില അലേർട്ടുകൾ</string>
+    <string name="alert_channel_description">നിങ്ങൾ അലേർട്ട് വെച്ച വില നിങ്ങളുടെ നിലയ്ക്ക് മുകളിലോ താഴെയോ പോകുമ്പോൾ.</string>
+    <string name="alert_notification_above">%1$s: %2$s/ക്വിന്റലിന് മുകളിൽ</string>
+    <string name="alert_notification_below">%1$s: %2$s/ക്വിന്റലിന് താഴെ</string>
+    <string name="alert_notification_text">%2$s, %3$s: %1$s/ക്വിന്റൽ · %4$s</string>
+</resources>

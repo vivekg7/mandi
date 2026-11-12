@@ -23,7 +23,7 @@ work as well as app work.
 | 6   | "Where should I sell?" comparison            | Feature  | P1       | S    | Done                                    |
 | 7   | Sort search results by price                 | Feature  | P1       | S    | Done                                    |
 | 8   | MSP reference and below-MSP flag             | Feature  | P1       | S    | Done                                    |
-| 9   | Local price alerts                           | Feature  | P2       | M    | Planned                                 |
+| 9   | Local price alerts                           | Feature  | P2       | M    | Done                                    |
 | 10  | Share a price to WhatsApp                    | Feature  | P1       | S    | Done                                    |
 | 11  | Home-screen widget                           | Feature  | P2       | M    | Done                                    |
 | 12  | A year of history                            | Feature  | P3       | L    | Planned                                 |
@@ -90,12 +90,16 @@ barrier.
    pulses, oilseeds, cotton), show the current MSP and flag a mandi price below
    it. It's a small yearly table bundled in the app, citing the government press
    release it came from, and it gives the farmer a fair-price baseline.
-9. **Local price alerts.** WorkManager checks the published files after each
-   pipeline run (10:30, 13:30, 16:30 and 19:30 IST) and notifies when a starred
-   price crosses a level the user set, or moves more than some percentage. The
-   check runs on the phone, so there's no server and nothing about the user
+9. **Local price alerts.** WorkManager checks the published files every three
+   hours, which catches each pipeline run (10:30, 13:30, 16:30 and 19:30 IST)
+   within a few hours, and notifies when a price crosses a level the user set.
+   The check runs on the phone, so there's no server and nothing about the user
    leaves the device. It needs the notification permission, which is asked for
-   only when the user sets up an alert.
+   only when the user saves their first alert. Built for any price on its detail
+   screen, starred or not, with an above and a below level. An alert on a
+   percentage move was left out: "more than 5%" against what (yesterday, the day
+   the alert was set?) needs explaining in a small dialog, and a rupee level
+   says the same thing plainly.
 10. **Share a price.** In rural India, prices travel by WhatsApp forward. A share
     button sends a short text through the system share sheet: commodity, market,
     price, date, "via Mandi". No permission is needed, and it spreads the app.

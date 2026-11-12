@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alert_title">भाव अलर्ट</string>
+    <string name="alert_none">जब यह भाव आपके चुने स्तर से ऊपर या नीचे जाए, तो सूचना पाएं।</string>
+    <string name="alert_set">अलर्ट लगाएं</string>
+    <string name="alert_change">बदलें</string>
+    <string name="alert_above">%1$s/क्विंटल से ऊपर</string>
+    <string name="alert_below">%1$s/क्विंटल से नीचे</string>
+    <string name="alert_notifications_off">Mandi की सूचनाएं बंद हैं, इसलिए यह अलर्ट आपको कुछ नहीं बता पाएगा।</string>
+    <string name="alert_turn_on">चालू करें</string>
+
+    <string name="alert_dialog_title">मुझे बताएं जब भाव</string>
+    <string name="alert_dialog_text">ताज़ा मॉडल भाव: %2$s को %1$s/क्विंटल। जिस तरफ़ का अलर्ट नहीं चाहिए, उसे खाली छोड़ दें। Mandi दिन में कुछ बार, इसी फ़ोन पर जांच करता है।</string>
+    <string name="alert_goes_above">इससे ऊपर जाए, प्रति क्विंटल</string>
+    <string name="alert_goes_below">इससे नीचे जाए, प्रति क्विंटल</string>
+    <string name="alert_error_none">कम से कम एक भाव लिखें।</string>
+    <string name="alert_error_above">%1$s से ज़्यादा लिखें।</string>
+    <string name="alert_error_below">%1$s से कम लिखें।</string>
+    <string name="alert_save">सेव करें</string>
+    <string name="alert_remove">हटाएं</string>
+
+    <string name="alert_channel">भाव अलर्ट</string>
+    <string name="alert_channel_description">जब किसी भाव पर लगाया अलर्ट आपके स्तर से ऊपर या नीचे जाए।</string>
+    <string name="alert_notification_above">%1$s: %2$s/क्विंटल से ऊपर</string>
+    <string name="alert_notification_below">%1$s: %2$s/क्विंटल से नीचे</string>
+    <string name="alert_notification_text">%2$s, %3$s में %1$s/क्विंटल · %4$s</string>
+</resources>

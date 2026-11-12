@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Tamil; needs a native speaker's review before release. -->
+<resources>
+    <string name="alert_title">விலை அலர்ட்</string>
+    <string name="alert_none">நீங்கள் தேர்ந்தெடுக்கும் அளவுக்கு மேலே அல்லது கீழே இந்த விலை போனால் நோட்டிஃபிகேஷன் வரும்.</string>
+    <string name="alert_set">அலர்ட் வை</string>
+    <string name="alert_change">மாற்று</string>
+    <string name="alert_above">%1$s/குவிண்டாலுக்கு மேல்</string>
+    <string name="alert_below">%1$s/குவிண்டாலுக்குக் கீழ்</string>
+    <string name="alert_notifications_off">Mandi ஆப்பின் நோட்டிஃபிகேஷன் ஆஃப் ஆக உள்ளது, அதனால் இந்த அலர்ட் உங்களுக்கு எதையும் சொல்ல முடியாது.</string>
+    <string name="alert_turn_on">ஆன் செய்</string>
+
+    <string name="alert_dialog_title">விலை இப்படி மாறினால் சொல்</string>
+    <string name="alert_dialog_text">சமீபத்திய மாடல் விலை: %2$s அன்று %1$s/குவிண்டால். வேண்டாத பெட்டியைக் காலியாக விடுங்கள். Mandi இந்த போனிலேயே நாளுக்குச் சில முறை சரிபார்க்கும்.</string>
+    <string name="alert_goes_above">இதற்கு மேல் போனால், குவிண்டாலுக்கு</string>
+    <string name="alert_goes_below">இதற்குக் கீழ் போனால், குவிண்டாலுக்கு</string>
+    <string name="alert_error_none">குறைந்தது ஒரு விலையை எழுதுங்கள்.</string>
+    <string name="alert_error_above">%1$s-க்கு மேல் ஒரு விலையை எழுதுங்கள்.</string>
+    <string name="alert_error_below">%1$s-க்குக் கீழ் ஒரு விலையை எழுதுங்கள்.</string>
+    <string name="alert_save">சேமி</string>
+    <string name="alert_remove">நீக்கு</string>
+
+    <string name="alert_channel">விலை அலர்ட்கள்</string>
+    <string name="alert_channel_description">நீங்கள் அலர்ட் வைத்த விலை உங்கள் அளவுக்கு மேலே அல்லது கீழே போகும்போது.</string>
+    <string name="alert_notification_above">%1$s: %2$s/குவிண்டாலுக்கு மேல்</string>
+    <string name="alert_notification_below">%1$s: %2$s/குவிண்டாலுக்குக் கீழ்</string>
+    <string name="alert_notification_text">%2$s, %3$s: %1$s/குவிண்டால் · %4$s</string>
+</resources>

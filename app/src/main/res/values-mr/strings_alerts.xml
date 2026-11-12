@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Marathi; needs a native speaker's review before release. -->
+<resources>
+    <string name="alert_title">भाव अलर्ट</string>
+    <string name="alert_none">हा भाव तुम्ही ठरवलेल्या भावाच्या वर किंवा खाली गेला की सूचना मिळवा.</string>
+    <string name="alert_set">अलर्ट लावा</string>
+    <string name="alert_change">बदला</string>
+    <string name="alert_above">%1$s/क्विंटल च्या वर</string>
+    <string name="alert_below">%1$s/क्विंटल च्या खाली</string>
+    <string name="alert_notifications_off">Mandi च्या सूचना बंद आहेत, त्यामुळे हा अलर्ट तुम्हाला काही कळवू शकणार नाही.</string>
+    <string name="alert_turn_on">चालू करा</string>
+
+    <string name="alert_dialog_title">मला कळवा जेव्हा भाव</string>
+    <string name="alert_dialog_text">ताजा सर्वसाधारण भाव: %2$s ला %1$s/क्विंटल. ज्या बाजूचा अलर्ट नको, ती जागा रिकामी ठेवा. Mandi दिवसातून काही वेळा, याच फोनवर तपासते.</string>
+    <string name="alert_goes_above">याच्या वर गेला, प्रति क्विंटल</string>
+    <string name="alert_goes_below">याच्या खाली गेला, प्रति क्विंटल</string>
+    <string name="alert_error_none">किमान एक भाव लिहा.</string>
+    <string name="alert_error_above">%1$s पेक्षा जास्त लिहा.</string>
+    <string name="alert_error_below">%1$s पेक्षा कमी लिहा.</string>
+    <string name="alert_save">सेव्ह करा</string>
+    <string name="alert_remove">काढा</string>
+
+    <string name="alert_channel">भाव अलर्ट</string>
+    <string name="alert_channel_description">तुम्ही अलर्ट लावलेला भाव तुम्ही ठरवलेल्या भावाच्या वर किंवा खाली गेला की.</string>
+    <string name="alert_notification_above">%1$s: %2$s/क्विंटल च्या वर</string>
+    <string name="alert_notification_below">%1$s: %2$s/क्विंटल च्या खाली</string>
+    <string name="alert_notification_text">%2$s, %3$s येथे %1$s/क्विंटल · %4$s</string>
+</resources>

@@ -578,6 +578,7 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
             // seller brings to this screen.
             item { CompareCard(vm, row) }
             item { TrendCard(vm, key) }
+            item { PriceAlertCard(row) }
             item {
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
