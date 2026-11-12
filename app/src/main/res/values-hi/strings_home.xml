@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home area (state and district) and a market's commodity groups. -->
+<resources>
+    <string name="home_area_title">अपना इलाका चुनें</string>
+    <string name="home_area_body">अपने पास की मंडियों के आज के भाव देखें। इसे बाद में बदल सकते हैं।</string>
+    <string name="home_area_district">%1$s में ज़िला</string>
+    <string name="home_area_whole_state">पूरा राज्य</string>
+    <string name="home_area_change_state">राज्य बदलें</string>
+    <string name="home_area_skip">अभी नहीं</string>
+    <string name="home_area_cancel">रद्द करें</string>
+    <string name="home_area_ask">अपने पास के आज के भाव देखें</string>
+    <string name="home_area_change">बदलें</string>
+    <string name="today_in">आज %1$s में</string>
+    <string name="today_empty">पिछले 7 दिनों में यहाँ की किसी मंडी से भाव नहीं आया।</string>
+    <string name="today_hint">इन मंडियों के मॉडल भाव। किसी फ़सल को छूकर %1$s की सभी मंडियाँ देखें।</string>
+    <string name="price_range_quintal">%1$s – %2$s/क्विंटल</string>
+    <string name="price_range_kg">%1$s – %2$s/किलो</string>
+
+    <string name="market_filter_hint">यहाँ खोजें, जैसे प्याज या Onion</string>
+    <string name="market_filter_none">इस मंडी में “%1$s” से मिलता कुछ नहीं है।</string>
+    <string name="category_header">%1$s · %2$d</string>
+    <string name="category_vegetables">सब्ज़ियाँ</string>
+    <string name="category_fruits">फल</string>
+    <string name="category_cereals">अनाज</string>
+    <string name="category_pulses">दालें</string>
+    <string name="category_oilseeds">तिलहन</string>
+    <string name="category_spices">मसाले</string>
+    <string name="category_flowers">फूल</string>
+    <string name="category_other">अन्य</string>
+</resources>

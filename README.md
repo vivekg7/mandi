@@ -12,13 +12,18 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
 
 - In English or Hindi. Pick the language from the translate button on the home
   screen (or, on Android 13+, in the system's per-app language settings).
+- Choose your state and district once (from a list, not GPS) to see "Today in
+  Pune" (your district) on the home screen: the most widely reported commodities
+  there, with the modal price range across its markets. Tap one to compare every
+  market in your state.
 - Browse state → district → market and see every commodity that market reported,
-  with min, max and modal price.
+  with min, max and modal price, grouped (vegetables, fruits, cereals, pulses,
+  oilseeds, spices, flowers) and with a filter box.
 - Search a commodity across all markets in India, in English, Hindi or Hindi typed
   in English letters (`onion`, `प्याज` or `pyaz`), narrowed to one state with a
   tap. Results show the highest price first, or the lowest or latest; prices two
-  or more days old sort after fresh ones. Search starts in the state most of your
-  starred prices are in.
+  or more days old sort after fresh ones. Search starts in your home state, or the
+  state most of your starred prices are in.
 - Favourites (a commodity, variety and grade at a market) on the home screen with
   today's modal price and the change against the previous reported day.
 - "Where to sell": the same commodity, variety and grade at other markets in the
@@ -225,6 +230,12 @@ release.
 - **The trend chart never invents a price.** Days with no report are bridged with
   a dashed line, and tapping one selects the nearest reported day. The price axis
   spans at least 5% of the price, so a ₹10 move doesn't look like a crash.
+- **Home area by hand, not GPS.** Location would add a permission to an app that
+  asks for almost nothing. "Today in" ranks commodities by how many markets
+  reported them (the data has no arrival quantities), counting only reports within
+  2 days of the area's newest, so week-old carried-forward prices don't widen the
+  range. Categories are a curated table in `core/Categories.kt`; unknown names go
+  to Other rather than being guessed.
 - **Prices stay in 0–9 in every language.** Mandi boards and most users read
   prices that way, so `Money` builds digits from `Long.toString`, which never
   switches script.

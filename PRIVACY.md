@@ -16,8 +16,10 @@ fetched by a scheduled job on the developer's own server, not by your phone.
 
 ## On your device
 
-Your favourites and the last downloaded prices are stored only in the app's
-private storage. They are deleted when you uninstall the app or clear its data.
+Your favourites, the state and district you chose as your area, and the last
+downloaded prices are stored only in the app's private storage. They are deleted
+when you uninstall the app or clear its data. The area is picked from a list, not
+read from your location, and the app has no location permission.
 
 ## Contact
 

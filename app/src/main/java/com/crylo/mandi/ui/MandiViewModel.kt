@@ -9,6 +9,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.crylo.mandi.core.Area
+import com.crylo.mandi.core.AreaCommodity
+import com.crylo.mandi.core.AreaSummary
 import com.crylo.mandi.core.MandiIndex
 import com.crylo.mandi.core.PriceRow
 import com.crylo.mandi.core.Search
@@ -18,6 +21,7 @@ import com.crylo.mandi.core.SeriesKey
 import com.crylo.mandi.core.StateData
 import com.crylo.mandi.core.StateHistory
 import com.crylo.mandi.data.Favourites
+import com.crylo.mandi.data.HomeArea
 import com.crylo.mandi.data.MandiRepository
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -38,6 +42,7 @@ sealed interface Screen {
 class MandiViewModel(app: Application) : AndroidViewModel(app) {
     private val repository = MandiRepository(File(app.filesDir, "data"))
     private val favouriteStore = Favourites(app)
+    private val homeAreaStore = HomeArea(app)
 
     val backStack = mutableStateListOf<Screen>(Screen.Home)
 
@@ -58,6 +63,14 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
     val histories = mutableStateMapOf<String, StateHistory>()
     val loadingStates = mutableStateListOf<String>()
     val favourites = mutableStateListOf<SeriesKey>().apply { addAll(favouriteStore.load()) }
+
+    /** The state and district the user chose; `null` until they do. */
+    var homeArea by mutableStateOf(homeAreaStore.load())
+        private set
+
+    /** True once the user skipped choosing a home area, so the home screen stops asking. */
+    var homeAreaSkipped by mutableStateOf(homeAreaStore.skipped())
+        private set
 
     var query by mutableStateOf("")
         private set
@@ -119,8 +132,10 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
                 index = loaded.value
                 offline = loaded.offline
                 failed = false
-                // States already opened plus every state that holds a favourite.
-                val slugs = (states.keys + histories.keys + favourites.map { it.stateSlug }).toSet()
+                // States already opened, every state that holds a favourite, and the home
+                // state, whose markets the home screen summarises.
+                val slugs = (states.keys + histories.keys + favourites.map { it.stateSlug } + listOfNotNull(homeArea?.stateSlug))
+                    .toSet()
                 slugs.map { slug ->
                     async {
                         loadState(slug)
@@ -186,6 +201,36 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
         favouriteStore.save(favourites)
     }
 
+    /** Loads a state's file ahead of showing its districts, as the area picker does. */
+    fun prepareState(slug: String) = ensureState(slug)
+
+    fun chooseHomeArea(area: Area) {
+        homeArea = area
+        homeAreaSkipped = false
+        homeAreaStore.save(area)
+        ensureState(area.stateSlug)
+    }
+
+    fun skipHomeArea() {
+        homeAreaSkipped = true
+        homeAreaStore.skip()
+    }
+
+    /** The most widely reported commodities in the home area, or nothing until it is set and loaded. */
+    fun homeAreaSummary(): List<AreaCommodity> {
+        val area = homeArea ?: return emptyList()
+        return AreaSummary.top(states[area.stateSlug]?.rows.orEmpty(), area.district)
+    }
+
+    /** Search for one commodity in the home state, as a tap on the home area summary does. */
+    fun searchCommodity(commodity: String) {
+        updateQuery(commodity)
+        navigate(Screen.Search)
+        // Narrowed even when the user once picked "All India": they tapped a local price,
+        // so local rows are what they expect to see first. It is still one chip away.
+        searchState = homeState()
+    }
+
     fun rowFor(key: SeriesKey): PriceRow? = states[key.stateSlug]?.find(key)
 
     fun historyFor(key: SeriesKey): List<Double?> = histories[key.stateSlug]?.valuesFor(key).orEmpty()
@@ -240,11 +285,12 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * The state most of the favourites are in, taken as where the user is. Most people
-     * follow their own area's markets, and without a filter they would scroll past
-     * hundreds of Tamil Nadu rows to reach them.
+     * Where the user is: the home state they chose, or else the state most of the
+     * favourites are in. Most people follow their own area's markets, and without a
+     * filter they would scroll past hundreds of Tamil Nadu rows to reach them.
      */
-    fun homeState(): String? = favourites.groupingBy { it.stateSlug }.eachCount().maxByOrNull { it.value }?.key
+    fun homeState(): String? = homeArea?.stateSlug
+        ?: favourites.groupingBy { it.stateSlug }.eachCount().maxByOrNull { it.value }?.key
 
     /** Display name for a state slug, for a chosen state that has no matches. */
     fun stateName(slug: String): String =

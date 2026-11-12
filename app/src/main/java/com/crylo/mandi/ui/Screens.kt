@@ -116,6 +116,9 @@ private fun StatusLine(vm: MandiViewModel) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HomeScreen(vm: MandiViewModel) {
+    // Set by the area section's "Change" link; the picker also shows until an area is set or skipped.
+    var changingArea by rememberSaveable { mutableStateOf(false) }
+    val pickingArea = changingArea || (vm.homeArea == null && !vm.homeAreaSkipped)
     Scaffold(
         topBar = {
             MandiTopBar(stringResource(R.string.app_name), onBack = null) {
@@ -148,16 +151,16 @@ private fun HomeScreen(vm: MandiViewModel) {
                 vm.index == null -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
                 else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 96.dp)) {
                     item { StatusLine(vm) }
-                    if (vm.favourites.isEmpty()) {
-                        item {
-                            Message(stringResource(R.string.no_favourites), stringResource(R.string.browse_markets)) {
-                                vm.navigate(Screen.States)
-                            }
-                        }
+                    // No button here: the "Browse markets" button is always on screen, and a
+                    // second, identical one under it only made the screen look broken. While
+                    // the area picker is open it is the one thing to do, so the hint waits.
+                    if (vm.favourites.isEmpty() && !pickingArea) {
+                        item { Message(stringResource(R.string.no_favourites), null) {} }
                     }
                     items(vm.favourites.toList(), key = { it.encode() }) { key ->
                         FavouriteCard(vm, key)
                     }
+                    homeAreaItems(vm, pickingArea) { changingArea = it }
                     item { SourceNote(Modifier.padding(16.dp)) }
                 }
             }
@@ -343,25 +346,34 @@ private fun MarketsScreen(vm: MandiViewModel, slug: String, district: String) {
 @Composable
 private fun MarketScreen(vm: MandiViewModel, screen: Screen.Market) {
     val data = vm.states[screen.slug]
-    ListScaffold(vm, screen.market, loading = screen.slug in vm.loadingStates) {
-        val rows = data?.rowsAt(screen.district, screen.market).orEmpty()
-        items(rows, key = { it.key.encode() }) { row ->
-            PriceRowItem(row, showPlace = false) { vm.navigate(Screen.Detail(row.key)) }
-            HorizontalDivider()
+    // Not ListScaffold: the filter box has to stay above the list rather than scroll with it.
+    Scaffold(topBar = {
+        MandiTopBar(screen.market, onBack = { vm.back() }) {
+            IconButton(onClick = { vm.navigate(Screen.Search) }) {
+                Icon(painterResource(R.drawable.ic_search), stringResource(R.string.search))
+            }
         }
-        item { SourceNote(Modifier.padding(16.dp)) }
+    }) { padding ->
+        MarketList(
+            rows = data?.rowsAt(screen.district, screen.market).orEmpty(),
+            loading = screen.slug in vm.loadingStates,
+            onOpen = { vm.navigate(Screen.Detail(it.key)) },
+            modifier = Modifier.fillMaxSize().padding(padding),
+        ) { SourceNote(Modifier.padding(16.dp)) }
     }
 }
 
 @Composable
 private fun SearchScreen(vm: MandiViewModel) {
     val focus = remember { FocusRequester() }
-    // Open the keyboard on the way in, not again on coming back from a result.
+    // Open the keyboard on the way in, not again on coming back from a result. Not when
+    // the search arrives already filled in (a tap on a home-screen commodity): the
+    // results are what was asked for, and the keyboard would cover half of them.
     var focused by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         if (!focused) {
             focused = true
-            focus.requestFocus()
+            if (vm.query.isBlank()) focus.requestFocus()
         }
     }
     Scaffold(topBar = { MandiTopBar(stringResource(R.string.search_title), onBack = { vm.back() }) }) { padding ->

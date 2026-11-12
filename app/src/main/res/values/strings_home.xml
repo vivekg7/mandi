@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home area (state and district) and a market's commodity groups. -->
+<resources>
+    <string name="home_area_title">Choose your area</string>
+    <string name="home_area_body">See today\'s prices at the markets near you. You can change this later.</string>
+    <string name="home_area_district">District in %1$s</string>
+    <string name="home_area_whole_state">Whole state</string>
+    <string name="home_area_change_state">Change state</string>
+    <string name="home_area_skip">Skip</string>
+    <string name="home_area_cancel">Cancel</string>
+    <string name="home_area_ask">Show today\'s prices near you</string>
+    <string name="home_area_change">Change</string>
+    <string name="today_in">Today in %1$s</string>
+    <string name="today_empty">No market here reported in the last 7 days.</string>
+    <string name="today_hint">Modal prices at these markets. Tap a commodity to see every market in %1$s.</string>
+    <string name="price_range_quintal">%1$s – %2$s/qtl</string>
+    <string name="price_range_kg">%1$s – %2$s/kg</string>
+
+    <string name="market_filter_hint">Filter, e.g. Onion or प्याज</string>
+    <string name="market_filter_none">Nothing at this market matches “%1$s”.</string>
+    <string name="category_header">%1$s · %2$d</string>
+    <string name="category_vegetables">Vegetables</string>
+    <string name="category_fruits">Fruits</string>
+    <string name="category_cereals">Cereals</string>
+    <string name="category_pulses">Pulses</string>
+    <string name="category_oilseeds">Oilseeds</string>
+    <string name="category_spices">Spices</string>
+    <string name="category_flowers">Flowers</string>
+    <string name="category_other">Other</string>
+</resources>
