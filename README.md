@@ -29,7 +29,8 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
   note when the mandi price is below it.
 - Share a price as a short text to WhatsApp or any app.
 - Prices per quintal and per kg.
-- A 30-day trend sparkline from the published history.
+- A 30-day trend chart with a rupee scale. Tap or drag to see one day's price.
+  Days the market did not report are shown as gaps, not filled in.
 - The arrival date is always shown. Markets report late and not every day, so a
   price two or more days old is highlighted.
 - Works offline: the last downloaded prices stay on the device.
@@ -221,6 +222,9 @@ release.
   by hand from the Cabinet's PIB press releases, each season cited in
   `core/Msp.kt`. A crop that couldn't be verified is left out, and outside a
   listed season nothing is shown: a wrong MSP is worse than none.
+- **The trend chart never invents a price.** Days with no report are bridged with
+  a dashed line, and tapping one selects the nearest reported day. The price axis
+  spans at least 5% of the price, so a ₹10 move doesn't look like a crash.
 - **Prices stay in 0–9 in every language.** Mandi boards and most users read
   prices that way, so `Money` builds digits from `Long.toString`, which never
   switches script.

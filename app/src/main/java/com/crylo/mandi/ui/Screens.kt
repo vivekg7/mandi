@@ -581,56 +581,6 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
 }
 
 @Composable
-private fun TrendCard(vm: MandiViewModel, key: SeriesKey) {
-    val values = vm.historyFor(key)
-    val days = vm.historyDays(key)
-    val reported = values.withIndex().filter { it.value != null }
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp)) {
-            Text(stringResource(R.string.trend_title), style = MaterialTheme.typography.labelLarge)
-            Spacer(Modifier.height(8.dp))
-            if (reported.size < 2) {
-                Text(
-                    stringResource(R.string.trend_not_enough),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                return@Column
-            }
-            val low = reported.minOf { it.value!! }
-            val high = reported.maxOf { it.value!! }
-            Text(
-                stringResource(R.string.trend_range, Money.quintal(low), Money.quintal(high)),
-                style = MaterialTheme.typography.bodySmall,
-            )
-            Spacer(Modifier.height(8.dp))
-            Sparkline(
-                values,
-                modifier = Modifier.fillMaxWidth().height(140.dp),
-                description = stringResource(R.string.trend_description),
-                strokeWidthDp = 2.5f,
-            )
-            Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
-                Text(
-                    days.getOrNull(reported.first().index)?.let(::formatDay).orEmpty(),
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    days.getOrNull(reported.last().index)?.let(::formatDay).orEmpty(),
-                    style = MaterialTheme.typography.labelSmall,
-                )
-            }
-            Text(
-                pluralStringResource(R.plurals.reported_days, reported.size, reported.size),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-@Composable
 private fun Fact(label: String, value: String) {
     if (value.isBlank()) return
     Row {

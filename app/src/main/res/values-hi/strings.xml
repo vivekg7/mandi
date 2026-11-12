@@ -64,10 +64,6 @@
     <string name="trend_description">मॉडल भाव का उतार-चढ़ाव</string>
     <string name="trend_not_enough">अभी इतने भाव नहीं आए कि उतार-चढ़ाव दिखाया जा सके।</string>
     <string name="trend_range">सबसे कम %1$s · सबसे ज़्यादा %2$s प्रति क्विंटल</string>
-    <plurals name="reported_days">
-        <item quantity="one">%1$d दिन भाव आया</item>
-        <item quantity="other">%1$d दिन भाव आया</item>
-    </plurals>
 
     <string name="variety">किस्म</string>
     <string name="grade">ग्रेड</string>

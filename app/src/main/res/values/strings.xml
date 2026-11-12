@@ -57,10 +57,6 @@
     <string name="trend_description">Modal price trend</string>
     <string name="trend_not_enough">Not enough reports yet to draw a trend.</string>
     <string name="trend_range">Low %1$s · High %2$s per quintal</string>
-    <plurals name="reported_days">
-        <item quantity="one">Reported on %1$d day</item>
-        <item quantity="other">Reported on %1$d days</item>
-    </plurals>
 
     <string name="variety">Variety</string>
     <string name="grade">Grade</string>

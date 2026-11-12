@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trend_selected">%1$s · %2$s</string>
+    <string name="trend_chart_description">भाव का चार्ट। %2$s को %1$s, %4$s को %3$s। सबसे कम %5$s, सबसे ज़्यादा %6$s प्रति क्विंटल।</string>
+    <plurals name="trend_reported_of">
+        <item quantity="one">%2$d में से %1$d दिन भाव आया</item>
+        <item quantity="other">%2$d में से %1$d दिन भाव आया</item>
+    </plurals>
+    <string name="trend_gap_note">टूटी लाइन: उन दिनों मंडी से भाव नहीं आया</string>
+</resources>
