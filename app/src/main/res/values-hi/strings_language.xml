@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">भाषा</string>
+    <!-- "The phone's language": plainer than सिस्टम डिफ़ॉल्ट for someone who isn't used to settings words. -->
+    <string name="language_system">फ़ोन की भाषा</string>
+</resources>

@@ -34,6 +34,11 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+// Day before month is how dates are written in every Indian language, so the patterns
+// aren't translated; the month names come from the locale. Locale.getDefault() follows the
+// app's language (see AppLanguage.localize), and these are getters rather than cached
+// formatters, so a switch applies as soon as the activity is recreated. java.time keeps
+// the digits 0–9 in every locale unless asked otherwise (withDecimalStyle).
 private val dayFormat get() = DateTimeFormatter.ofPattern("d MMM", Locale.getDefault())
 private val stampFormat get() = DateTimeFormatter.ofPattern("d MMM, HH:mm", Locale.getDefault())
 

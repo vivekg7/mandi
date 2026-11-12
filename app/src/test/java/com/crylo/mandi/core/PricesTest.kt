@@ -6,6 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
+import java.util.Locale
 
 class PricesTest {
     @Test
@@ -23,6 +24,26 @@ class PricesTest {
         assertEquals("₹1,23,456", Money.quintal(123456.0))
         assertEquals("₹12,34,567", Money.quintal(1234567.0))
         assertEquals("-1,000", Money.group(-1000))
+    }
+
+    /**
+     * Prices stay in 0–9 in every app language. Hindi's own default is 0–9 too, but Marathi's
+     * is Devanagari, so a switch to NumberFormat or String.format would change prices there.
+     */
+    @Test
+    fun digitsStayWesternInIndianLocales() {
+        val saved = Locale.getDefault()
+        try {
+            for (tag in listOf("hi", "hi-IN", "mr", "bn")) {
+                Locale.setDefault(Locale.forLanguageTag(tag))
+                assertEquals(tag, "₹1,23,456", Money.quintal(123456.0))
+                assertEquals(tag, "₹24.50", Money.kg(2450.0))
+                assertEquals(tag, "−₹1,200", Money.signedQuintal(-1200.0))
+                assertEquals(tag, "+2.1%", Money.signedPercent(2.08))
+            }
+        } finally {
+            Locale.setDefault(saved)
+        }
     }
 
     @Test

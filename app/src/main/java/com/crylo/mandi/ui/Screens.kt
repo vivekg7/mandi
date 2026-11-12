@@ -118,6 +118,7 @@ private fun HomeScreen(vm: MandiViewModel) {
     Scaffold(
         topBar = {
             MandiTopBar(stringResource(R.string.app_name), onBack = null) {
+                LanguageButton()
                 IconButton(onClick = { vm.navigate(Screen.Search) }) {
                     Icon(painterResource(R.drawable.ic_search), stringResource(R.string.search))
                 }

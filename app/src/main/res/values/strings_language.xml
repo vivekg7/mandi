@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The language picker. The languages themselves are named in core/Languages.kt, each in
+         its own script, so they are not translated. -->
+    <string name="language_title">Language</string>
+    <string name="language_system">System default</string>
+</resources>

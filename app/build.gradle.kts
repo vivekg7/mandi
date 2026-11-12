@@ -59,6 +59,18 @@ android {
 
     buildFeatures { compose = true }
 
+    // Builds the locale config (android:localeConfig) from the values-xx folders, so the
+    // system's per-app language setting on Android 13+ lists exactly the translations that
+    // ship, and a new language needs no XML list kept by hand. The untranslated folder's
+    // language is in src/main/res/resources.properties.
+    androidResources { generateLocaleConfig = true }
+
+    // Play would otherwise split the bundle by language and install only the phone's system
+    // languages, so on a phone set to English the Hindi strings wouldn't be on the device and
+    // the in-app picker would change nothing. It costs about 100 KB per install, nearly all of
+    // it AndroidX's own translations; fetching languages on demand would need Play Core.
+    bundle { language { enableSplit = false } }
+
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false

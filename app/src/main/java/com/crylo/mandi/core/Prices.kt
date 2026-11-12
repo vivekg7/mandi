@@ -21,6 +21,12 @@ data class PriceChange(val absolute: Double, val percent: Double) {
 /**
  * Rupee formatting with Indian digit grouping (1,23,456), which is how farmers and
  * traders read prices. Mandi prices are quoted per quintal (100 kg).
+ *
+ * Digits are always 0–9, whatever the app's language. Mandi boards, receipts and most
+ * users read prices that way, and Devanagari digits (२,४५०) would be slower to read for
+ * many. Numbers are built from Long.toString, which never localizes, rather than from
+ * NumberFormat or String.format, which follow the locale: Hindi defaults to 0–9 there
+ * too, but Marathi and Bengali, next on the roadmap, default to their own digits.
  */
 object Money {
     const val KG_PER_QUINTAL = 100

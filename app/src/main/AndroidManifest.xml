@@ -4,6 +4,8 @@
     <!-- Downloads published price files from raw.githubusercontent.com. Nothing else. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- android:localeConfig is added at build time from the values-xx folders
+         (generateLocaleConfig in app/build.gradle.kts); setting it here too fails the build. -->
     <application
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"

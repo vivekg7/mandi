@@ -10,6 +10,8 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
 
 ## Features
 
+- In English or Hindi. Pick the language from the translate button on the home
+  screen (or, on Android 13+, in the system's per-app language settings).
 - Browse state → district → market and see every commodity that market reported,
   with min, max and modal price.
 - Search a commodity across all markets in India, in English or Hindi
@@ -197,6 +199,18 @@ release.
   district.
 - **Refusing unknown formats.** Every file carries a format version. An older app
   shows its cached data rather than misread a newer layout.
+- **Prices stay in 0–9 in every language.** Mandi boards and most users read
+  prices that way, so `Money` builds digits from `Long.toString`, which never
+  switches script.
+- **Language picker without AppCompat.** Android 13+ has per-app languages built
+  in (`LocaleManager`). On Android 12 the choice is stored on the device and
+  applied when the activity starts, which is about all AppCompat would do there.
+  The system's language list is generated from the `values-xx` folders, and the
+  bundle isn't split by language: Play would otherwise install only the phone's
+  system languages, and the picker would have nothing to switch to.
+- **Strings are split by area** (`values/strings_<area>.xml`), each with its Hindi
+  copy in `values-hi/`. Lint's `MissingTranslation` is an error, so a new string
+  without a Hindi version fails `lintRelease`.
 
 ## Licence
 
