@@ -5,4 +5,6 @@
     <string name="search_sort_lowest">ಕಡಿಮೆ ಬೆಲೆ</string>
     <string name="search_sort_latest">ಹೊಸ ಬೆಲೆ</string>
     <string name="search_sort_description">ಕ್ರಮ ಬದಲಿಸಿ, ಈಗ %1$s</string>
+    <string name="search_voice">ಮಾತನಾಡಿ ಹುಡುಕಿ</string>
+    <string name="search_voice_prompt">ಬೆಳೆಯ ಹೆಸರು ಹೇಳಿ, ಉದಾ: ಈರುಳ್ಳಿ</string>
 </resources>

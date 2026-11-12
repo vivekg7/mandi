@@ -6,4 +6,8 @@
     <string name="search_sort_latest">Latest report</string>
     <!-- Spoken by screen readers for the sort chip; %1$s is one of the three above. -->
     <string name="search_sort_description">Sort results, now %1$s</string>
+    <!-- Mic button in the search box, spoken by screen readers. -->
+    <string name="search_voice">Search by voice</string>
+    <!-- Shown by the system speech recogniser while it listens. -->
+    <string name="search_voice_prompt">Say a crop, like onion or pyaz</string>
 </resources>

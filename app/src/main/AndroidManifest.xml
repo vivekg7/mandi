@@ -4,6 +4,14 @@
     <!-- Downloads published price files from raw.githubusercontent.com. Nothing else. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Lets voice search see whether the phone has a speech recogniser, so the mic is hidden
+         where there is none. The recogniser records under its own permission, not this app's. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
+
     <!-- android:localeConfig is added at build time from the values-xx folders
          (generateLocaleConfig in app/build.gradle.kts); setting it here too fails the build. -->
     <application

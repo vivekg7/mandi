@@ -5,4 +5,6 @@
     <string name="search_sort_lowest">সবচেয়ে কম দাম</string>
     <string name="search_sort_latest">সবচেয়ে নতুন দাম</string>
     <string name="search_sort_description">দামের ক্রম বদলান, এখন %1$s</string>
+    <string name="search_voice">বলে খুঁজুন</string>
+    <string name="search_voice_prompt">ফসলের নাম বলুন, যেমন পেঁয়াজ বা আলু</string>
 </resources>

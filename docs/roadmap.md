@@ -31,7 +31,7 @@ work as well as app work.
 | 14  | Filter and group a market's commodities      | UI/UX    | P1       | S    | Done                                    |
 | 15  | Readable trend chart                         | UI/UX    | P1       | S    | Done                                    |
 | 16  | Large-text pass                              | UI/UX    | P2       | S    | Planned                                 |
-| 17  | Voice search                                 | UI/UX    | P2       | S    | Planned                                 |
+| 17  | Voice search                                 | UI/UX    | P2       | S    | Done                                    |
 | 18  | Per-commodity files so search downloads less | Data     | P3       | L    | Planned                                 |
 | 19  | Publish on F-Droid                           | Reach    | P2       | S    | Planned                                 |
 

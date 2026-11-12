@@ -5,4 +5,6 @@
     <string name="search_sort_lowest">સૌથી નીચો ભાવ</string>
     <string name="search_sort_latest">સૌથી તાજો ભાવ</string>
     <string name="search_sort_description">ભાવનો ક્રમ બદલો, હમણાં %1$s</string>
+    <string name="search_voice">બોલીને શોધો</string>
+    <string name="search_voice_prompt">જણસીનું નામ બોલો, જેમ કે ડુંગળી કે બટાટા</string>
 </resources>

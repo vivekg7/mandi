@@ -4,4 +4,6 @@
     <string name="search_sort_lowest">सबसे कम भाव</string>
     <string name="search_sort_latest">सबसे ताज़ा भाव</string>
     <string name="search_sort_description">भाव का क्रम बदलें, अभी %1$s</string>
+    <string name="search_voice">बोलकर खोजें</string>
+    <string name="search_voice_prompt">फ़सल का नाम बोलें, जैसे प्याज़ या आलू</string>
 </resources>

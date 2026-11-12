@@ -14,6 +14,15 @@ sees the usual request metadata, such as your IP address, under
 The app never contacts data.gov.in or any other server. The government data is
 fetched by a scheduled job on the developer's own server, not by your phone.
 
+## Voice search
+
+The mic button in search opens your phone's own speech recogniser (on most
+phones, Google's). The app does not record anything and has no microphone
+permission: the recogniser listens under its own permission and, depending on
+the phone, may send the audio to its maker's servers under that maker's privacy
+policy. The app only receives the words it heard, puts them in the search box,
+and keeps nothing else. If you never tap the mic, nothing is sent.
+
 ## On your device
 
 Your favourites, the state and district you chose as your area, and the last

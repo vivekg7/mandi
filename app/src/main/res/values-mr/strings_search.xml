@@ -5,4 +5,6 @@
     <string name="search_sort_lowest">सर्वात कमी भाव</string>
     <string name="search_sort_latest">सर्वात ताजा भाव</string>
     <string name="search_sort_description">भावाचा क्रम बदला, आत्ता %1$s</string>
+    <string name="search_voice">बोलून शोधा</string>
+    <string name="search_voice_prompt">शेतमालाचे नाव बोला, उदा. कांदा किंवा बटाटा</string>
 </resources>

@@ -5,4 +5,6 @@
     <string name="search_sort_lowest">ਸਭ ਤੋਂ ਘੱਟ ਭਾਅ</string>
     <string name="search_sort_latest">ਸਭ ਤੋਂ ਤਾਜ਼ਾ ਭਾਅ</string>
     <string name="search_sort_description">ਭਾਅ ਦੀ ਤਰਤੀਬ ਬਦਲੋ, ਹੁਣ %1$s</string>
+    <string name="search_voice">ਬੋਲ ਕੇ ਲੱਭੋ</string>
+    <string name="search_voice_prompt">ਫ਼ਸਲ ਦਾ ਨਾਂ ਬੋਲੋ, ਜਿਵੇਂ ਪਿਆਜ਼ ਜਾਂ ਆਲੂ</string>
 </resources>

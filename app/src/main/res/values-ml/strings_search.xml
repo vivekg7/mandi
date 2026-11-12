@@ -5,4 +5,6 @@
     <string name="search_sort_lowest">കുറഞ്ഞ വില</string>
     <string name="search_sort_latest">പുതിയ വില</string>
     <string name="search_sort_description">ക്രമം മാറ്റുക, ഇപ്പോൾ %1$s</string>
+    <string name="search_voice">പറഞ്ഞ് തിരയുക</string>
+    <string name="search_voice_prompt">വിളയുടെ പേര് പറയുക, ഉദാ: സവാള</string>
 </resources>

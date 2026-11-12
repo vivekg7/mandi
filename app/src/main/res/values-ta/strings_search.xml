@@ -5,4 +5,6 @@
     <string name="search_sort_lowest">குறைந்த விலை</string>
     <string name="search_sort_latest">புதிய விலை</string>
     <string name="search_sort_description">வரிசையை மாற்று, இப்போது %1$s</string>
+    <string name="search_voice">பேசித் தேடு</string>
+    <string name="search_voice_prompt">பயிரின் பெயரைச் சொல்லுங்கள், எ.கா. வெங்காயம்</string>
 </resources>

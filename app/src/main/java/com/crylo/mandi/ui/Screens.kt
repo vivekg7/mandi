@@ -389,6 +389,8 @@ private fun SearchScreen(vm: MandiViewModel) {
                         IconButton(onClick = { vm.updateQuery("") }) {
                             Icon(painterResource(R.drawable.ic_close), stringResource(R.string.clear))
                         }
+                    } else {
+                        VoiceSearchButton(vm)
                     }
                 },
                 singleLine = true,
