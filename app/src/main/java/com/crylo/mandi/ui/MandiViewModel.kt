@@ -23,6 +23,7 @@ import com.crylo.mandi.core.StateHistory
 import com.crylo.mandi.data.Favourites
 import com.crylo.mandi.data.HomeArea
 import com.crylo.mandi.data.MandiRepository
+import com.crylo.mandi.ui.widget.MandiWidget
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
@@ -142,6 +143,7 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
                         if (slug in histories || favourites.any { it.stateSlug == slug }) loadHistory(slug)
                     }
                 }.awaitAll()
+                MandiWidget.requestRefresh(getApplication())
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
                 offline = true
@@ -199,6 +201,7 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
             ensureHistory(key.stateSlug)
         }
         favouriteStore.save(favourites)
+        MandiWidget.requestRefresh(getApplication())
     }
 
     /** Loads a state's file ahead of showing its districts, as the area picker does. */

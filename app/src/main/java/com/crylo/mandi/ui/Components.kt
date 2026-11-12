@@ -77,10 +77,12 @@ fun MandiTopBar(title: String, onBack: (() -> Unit)?, actions: @Composable () ->
  * activity is actually shown in, picked or not (AppLanguage.localize sets it on Android 12).
  */
 @Composable
-fun commodityLabel(commodity: String, stateSlug: String): String {
-    val language = LocalConfiguration.current.locales[0].language
-    return CommodityNames.localFor(commodity, stateSlug, language)?.let { "$commodity · $it" } ?: commodity
-}
+fun commodityLabel(commodity: String, stateSlug: String): String =
+    commodityLabel(commodity, stateSlug, LocalConfiguration.current.locales[0].language)
+
+/** The same label outside composition, as the widget draws it, for a known interface language. */
+fun commodityLabel(commodity: String, stateSlug: String, language: String?): String =
+    CommodityNames.localFor(commodity, stateSlug, language)?.let { "$commodity · $it" } ?: commodity
 
 /**
  * Markets report late and some not every day, so the arrival date is always shown,

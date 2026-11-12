@@ -30,5 +30,19 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- The home-screen widget. Exported because the launcher and the system send it its
+             broadcasts. LOCALE_CHANGED redraws it when the phone's language changes. -->
+        <receiver
+            android:name=".ui.widget.MandiWidgetReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/mandi_widget_info" />
+        </receiver>
     </application>
 </manifest>

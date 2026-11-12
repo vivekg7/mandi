@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget, and its preview in the launcher's widget list. -->
+<resources>
+    <string name="widget_description">Your starred prices, without opening the app</string>
+    <string name="widget_updated">Updated %1$s</string>
+    <string name="widget_empty">Star a price in Mandi to see it here.</string>
+    <string name="widget_not_loaded">Open Mandi to load</string>
+    <plurals name="widget_more">
+        <item quantity="one">%1$s more in the app</item>
+        <item quantity="other">%1$s more in the app</item>
+    </plurals>
+
+    <!-- Sample rows for the preview. Commodity names show in both scripts in every language, as in the app. -->
+    <string name="widget_preview_onion" translatable="false">Onion · प्याज</string>
+    <string name="widget_preview_wheat" translatable="false">Wheat · गेहूं</string>
+    <string name="widget_preview_onion_price">₹2,100/qtl</string>
+    <string name="widget_preview_wheat_price">₹2,480/qtl</string>
+    <string name="widget_preview_onion_detail">Lasalgaon · 10 Nov</string>
+    <string name="widget_preview_wheat_detail">Indore · 10 Nov</string>
+</resources>

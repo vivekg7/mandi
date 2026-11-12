@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Bengali; needs a native speaker's review before release. -->
+<resources>
+    <string name="widget_description">স্টার দেওয়া দাম, অ্যাপ না খুলেই</string>
+    <string name="widget_updated">আপডেট: %1$s</string>
+    <string name="widget_empty">Mandi-তে কোনো দামে স্টার (★) দিন, সেটা এখানে দেখাবে।</string>
+    <string name="widget_not_loaded">লোড করতে Mandi খুলুন</string>
+    <plurals name="widget_more">
+        <item quantity="one">অ্যাপে আরও %1$sটি</item>
+        <item quantity="other">অ্যাপে আরও %1$sটি</item>
+    </plurals>
+
+    <!-- Market names stay in English, as they come from the data. -->
+    <string name="widget_preview_onion_price">₹2,100/কুইন্টাল</string>
+    <string name="widget_preview_wheat_price">₹2,480/কুইন্টাল</string>
+    <string name="widget_preview_onion_detail">Lasalgaon · 10 নভে</string>
+    <string name="widget_preview_wheat_detail">Indore · 10 নভে</string>
+</resources>

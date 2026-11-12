@@ -3,6 +3,7 @@ package com.crylo.mandi.data
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -43,6 +44,20 @@ class MandiRepositoryTest {
         val loaded = MandiRepository(folder.root, "base") { body }.index()
         assertTrue(loaded.offline)
         assertEquals("g1", loaded.value.generated)
+    }
+
+    @Test
+    fun cachedStateNeverDownloads() = runBlocking {
+        var downloads = 0
+        val files = mapOf("base/states/goa.json" to goa)
+        val repository = MandiRepository(folder.root, "base") { url -> downloads++; files.getValue(url) }
+        assertNull(repository.cachedState("goa"))
+        assertEquals(0, downloads)
+
+        repository.state("goa", "g1")
+        val reader = MandiRepository(folder.root, "base") { throw AssertionError("downloaded $it") }
+        assertEquals("Goa", reader.cachedState("goa")?.name)
+        assertEquals(1, downloads)
     }
 
     @Test(expected = IOException::class)

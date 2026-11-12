@@ -30,6 +30,10 @@ downloaded prices are stored only in the app's private storage. They are deleted
 when you uninstall the app or clear its data. The area is picked from a list, not
 read from your location, and the app has no location permission.
 
+If you add the home-screen widget, it shows your starred prices from that saved
+copy. It makes no network requests of its own. Anyone who can see your home
+screen can see those prices.
+
 ## Contact
 
 vivek@ivy.homes

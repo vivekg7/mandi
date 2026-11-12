@@ -41,6 +41,9 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
   pulses, oilseeds, cotton), for the marketing season of the arrival date, with a
   note when the mandi price is below it.
 - Share a price as a short text to WhatsApp or any app.
+- A home-screen widget with up to five starred prices: commodity, market, modal
+  price per quintal and arrival date, in Material You colours and the app's
+  language. Tap it to open the app.
 - Prices per quintal and per kg.
 - A 30-day trend chart with a rupee scale. Tap or drag to see one day's price.
   Days the market did not report are shown as gaps, not filled in.
@@ -287,6 +290,13 @@ release.
   The system's language list is generated from the `values-xx` folders, and the
   bundle isn't split by language: Play would otherwise install only the phone's
   system languages, and the picker would have nothing to switch to.
+- **The widget never downloads.** It draws only what the app has saved, so a
+  widget on the home screen adds no network use and no schedule of its own (its
+  `updatePeriodMillis` is 0). The app redraws it after each download and when a
+  star changes. With room for about five rows, starred prices that have a price
+  come before those without one, and the header shows the oldest file's update
+  time, so it never claims a fresher price than the stalest row. Rows show the
+  arrival date, never "today": nothing redraws the widget at midnight.
 - **Strings are split by area** (`values/strings_<area>.xml`), each with a copy
   per language in `values-<lang>/`. Lint's `MissingTranslation` is an error, so a
   new string without every translation fails `lintRelease`.

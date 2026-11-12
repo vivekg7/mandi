@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Kannada; needs a native speaker's review before release. -->
+<resources>
+    <string name="widget_description">ಸ್ಟಾರ್ ಹಾಕಿದ ಬೆಲೆಗಳು, ಆ್ಯಪ್ ತೆರೆಯದೆಯೇ</string>
+    <string name="widget_updated">ಅಪ್‌ಡೇಟ್: %1$s</string>
+    <string name="widget_empty">Mandi ಆ್ಯಪ್‌ನಲ್ಲಿ ಯಾವುದಾದರೂ ಬೆಲೆಗೆ ಸ್ಟಾರ್ (★) ಹಾಕಿ, ಅದು ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.</string>
+    <string name="widget_not_loaded">ಲೋಡ್ ಮಾಡಲು Mandi ಆ್ಯಪ್ ತೆರೆಯಿರಿ</string>
+    <plurals name="widget_more">
+        <item quantity="one">ಆ್ಯಪ್‌ನಲ್ಲಿ ಇನ್ನೂ %1$s</item>
+        <item quantity="other">ಆ್ಯಪ್‌ನಲ್ಲಿ ಇನ್ನೂ %1$s</item>
+    </plurals>
+
+    <!-- Market names stay in English, as they come from the data. -->
+    <string name="widget_preview_onion_price">₹2,100/ಕ್ವಿಂಟಾಲ್</string>
+    <string name="widget_preview_wheat_price">₹2,480/ಕ್ವಿಂಟಾಲ್</string>
+    <string name="widget_preview_onion_detail">Lasalgaon · 10 ನವೆಂ</string>
+    <string name="widget_preview_wheat_detail">Indore · 10 ನವೆಂ</string>
+</resources>

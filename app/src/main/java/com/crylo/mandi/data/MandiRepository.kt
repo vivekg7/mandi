@@ -43,6 +43,12 @@ class MandiRepository(
     suspend fun state(slug: String, generated: String?): Loaded<StateData> =
         cachedOrLoad(states, "states/$slug.json", slug, generated, { it.generated }, MandiJson::parseState)
 
+    /**
+     * A state's saved prices, without touching the network: for the home-screen widget, which
+     * shows what the app last downloaded and leaves downloading to the app and its worker.
+     */
+    suspend fun cachedState(slug: String): StateData? = readCache("states/$slug.json", MandiJson::parseState)
+
     suspend fun history(slug: String, generated: String?): Loaded<StateHistory> =
         cachedOrLoad(histories, "history/$slug.json", slug, generated, { it.generated }, MandiJson::parseHistory)
 

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Gujarati; needs a native speaker's review before release. -->
+<resources>
+    <string name="widget_description">સ્ટાર લગાવેલા ભાવ, એપ ખોલ્યા વગર</string>
+    <string name="widget_updated">અપડેટ: %1$s</string>
+    <string name="widget_empty">Mandi માં કોઈ ભાવ પર સ્ટાર (★) લગાવો, તે અહીં દેખાશે.</string>
+    <string name="widget_not_loaded">લોડ કરવા Mandi ખોલો</string>
+    <plurals name="widget_more">
+        <item quantity="one">એપમાં વધુ %1$s</item>
+        <item quantity="other">એપમાં વધુ %1$s</item>
+    </plurals>
+
+    <!-- Market names stay in English, as they come from the data. -->
+    <string name="widget_preview_onion_price">₹2,100/ક્વિન્ટલ</string>
+    <string name="widget_preview_wheat_price">₹2,480/ક્વિન્ટલ</string>
+    <string name="widget_preview_onion_detail">Lasalgaon · 10 નવે</string>
+    <string name="widget_preview_wheat_detail">Indore · 10 નવે</string>
+</resources>

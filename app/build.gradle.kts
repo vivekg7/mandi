@@ -96,6 +96,9 @@ dependencies {
     // Only the JsonElement tree API is used (no compiler plugin, no reflection), so
     // parsing stays in plain Kotlin that the JVM unit tests exercise directly.
     implementation(libs.kotlinx.serialization.json)
+    // The home-screen widget. Its default GlanceTheme already uses the wallpaper colours on
+    // Android 12+, so glance-material3 (only needed to map a fixed Compose scheme) is left out.
+    implementation(libs.androidx.glance.appwidget)
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
 }

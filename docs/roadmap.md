@@ -25,7 +25,7 @@ work as well as app work.
 | 8   | MSP reference and below-MSP flag             | Feature  | P1       | S    | Done                                    |
 | 9   | Local price alerts                           | Feature  | P2       | M    | Planned                                 |
 | 10  | Share a price to WhatsApp                    | Feature  | P1       | S    | Done                                    |
-| 11  | Home-screen widget                           | Feature  | P2       | M    | Planned                                 |
+| 11  | Home-screen widget                           | Feature  | P2       | M    | Done                                    |
 | 12  | A year of history                            | Feature  | P3       | L    | Planned                                 |
 | 13  | Useful first launch (home district)          | UI/UX    | P1       | M    | Done                                    |
 | 14  | Filter and group a market's commodities      | UI/UX    | P1       | S    | Done                                    |
@@ -100,7 +100,8 @@ barrier.
     button sends a short text through the system share sheet: commodity, market,
     price, date, "via Mandi". No permission is needed, and it spreads the app.
 11. **Home-screen widget** (Glance) for starred prices, so people can see them
-    without opening the app.
+    without opening the app. Done: it reads only the saved files and leaves
+    downloading to the app and to the background check in item 9.
 12. **A year of history.** Thirty days can't show seasonal patterns. Weekly
     averages kept for a year would barely grow the files and would allow "same
     time last year". This needs a new history file in the pipeline and a

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
 import androidx.core.content.edit
@@ -72,6 +73,22 @@ object AppLanguage {
         // the app's language there too; on 33+ it is the value the platform already set.
         LocaleList.setDefault(context.resources.configuration.locales)
         return context
+    }
+
+    /**
+     * [context] in the picked language, for text shown outside an activity, such as the
+     * home-screen widget. [localize] doesn't do here. On 31–32 it counts on the activity being
+     * recreated after a change. On 33+ it returns the Application unchanged, and that picks up
+     * a change only once the platform has pushed the new configuration to the process, which
+     * is too late for a widget refreshed the moment the picker is tapped. So the locale is set
+     * from the choice itself on every API level, or the phone's languages when there's no
+     * choice. The process's default locale is left alone; that belongs to the activity.
+     */
+    fun localizeApp(context: Context): Context {
+        val tag = current(context)
+        val locales = if (tag != null) LocaleList.forLanguageTags(tag) else Resources.getSystem().configuration.locales
+        val config = Configuration(context.resources.configuration).apply { setLocales(locales) }
+        return context.createConfigurationContext(config)
     }
 
     /**

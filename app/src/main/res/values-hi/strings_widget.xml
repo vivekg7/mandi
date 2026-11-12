@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">स्टार लगाए भाव, ऐप खोले बिना</string>
+    <string name="widget_updated">अपडेट: %1$s</string>
+    <string name="widget_empty">Mandi में किसी भाव पर स्टार (★) लगाएँ, वह यहाँ दिखेगा।</string>
+    <string name="widget_not_loaded">लोड करने के लिए Mandi खोलें</string>
+    <plurals name="widget_more">
+        <item quantity="one">ऐप में %1$s और</item>
+        <item quantity="other">ऐप में %1$s और</item>
+    </plurals>
+
+    <!-- Market names stay in English, as they come from the data. -->
+    <string name="widget_preview_onion_price">₹2,100/क्विंटल</string>
+    <string name="widget_preview_wheat_price">₹2,480/क्विंटल</string>
+    <string name="widget_preview_onion_detail">Lasalgaon · 10 नव॰</string>
+    <string name="widget_preview_wheat_detail">Indore · 10 नव॰</string>
+</resources>

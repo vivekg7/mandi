@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Telugu; needs a native speaker's review before release. -->
+<resources>
+    <string name="widget_description">స్టార్ పెట్టిన ధరలు, యాప్ తెరవకుండానే</string>
+    <string name="widget_updated">అప్‌డేట్: %1$s</string>
+    <string name="widget_empty">Mandi యాప్‌లో ఏదైనా ధరకు స్టార్ (★) పెట్టండి, అది ఇక్కడ కనిపిస్తుంది.</string>
+    <string name="widget_not_loaded">లోడ్ చేయడానికి Mandi యాప్ తెరవండి</string>
+    <plurals name="widget_more">
+        <item quantity="one">యాప్‌లో ఇంకా %1$s</item>
+        <item quantity="other">యాప్‌లో ఇంకా %1$s</item>
+    </plurals>
+
+    <!-- Market names stay in English, as they come from the data. -->
+    <string name="widget_preview_onion_price">₹2,100/క్వింటాల్</string>
+    <string name="widget_preview_wheat_price">₹2,480/క్వింటాల్</string>
+    <string name="widget_preview_onion_detail">Lasalgaon · 10 నవం</string>
+    <string name="widget_preview_wheat_detail">Indore · 10 నవం</string>
+</resources>

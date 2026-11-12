@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Tamil; needs a native speaker's review before release. -->
+<resources>
+    <string name="widget_description">ஸ்டார் போட்ட விலைகள், ஆப்பைத் திறக்காமலே</string>
+    <string name="widget_updated">அப்டேட்: %1$s</string>
+    <string name="widget_empty">Mandi ஆப்பில் ஒரு விலைக்கு ஸ்டார் (★) போடுங்கள், அது இங்கே தெரியும்.</string>
+    <string name="widget_not_loaded">லோட் செய்ய Mandi ஆப்பைத் திறங்கள்</string>
+    <plurals name="widget_more">
+        <item quantity="one">ஆப்பில் இன்னும் %1$s</item>
+        <item quantity="other">ஆப்பில் இன்னும் %1$s</item>
+    </plurals>
+
+    <!-- Market names stay in English, as they come from the data. -->
+    <string name="widget_preview_onion_price">₹2,100/குவிண்டால்</string>
+    <string name="widget_preview_wheat_price">₹2,480/குவிண்டால்</string>
+    <string name="widget_preview_onion_detail">Lasalgaon · 10 நவ.</string>
+    <string name="widget_preview_wheat_detail">Indore · 10 நவ.</string>
+</resources>

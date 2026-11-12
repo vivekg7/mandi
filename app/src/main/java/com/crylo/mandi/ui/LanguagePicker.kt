@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.crylo.mandi.R
 import com.crylo.mandi.core.Languages
 import com.crylo.mandi.data.AppLanguage
+import com.crylo.mandi.ui.widget.MandiWidget
 
 /**
  * Top-bar button for the interface language. It is an icon rather than a word because the
@@ -61,6 +62,8 @@ private fun LanguageDialog(onDismiss: () -> Unit) {
                             .selectable(selected = tag == current, role = Role.RadioButton) {
                                 onDismiss()
                                 AppLanguage.set(activity, tag)
+                                // Recreating the activity doesn't reach the home-screen widget.
+                                MandiWidget.requestRefresh(activity)
                             }
                             .padding(vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
