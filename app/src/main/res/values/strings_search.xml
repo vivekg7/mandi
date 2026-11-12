@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sort order of search results; the chip shows the current one. -->
+    <string name="search_sort_highest">Highest price</string>
+    <string name="search_sort_lowest">Lowest price</string>
+    <string name="search_sort_latest">Latest report</string>
+    <!-- Spoken by screen readers for the sort chip; %1$s is one of the three above. -->
+    <string name="search_sort_description">Sort results, now %1$s</string>
+</resources>

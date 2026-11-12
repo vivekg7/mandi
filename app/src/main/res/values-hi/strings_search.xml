@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_sort_highest">सबसे ऊँचा भाव</string>
+    <string name="search_sort_lowest">सबसे कम भाव</string>
+    <string name="search_sort_latest">सबसे ताज़ा भाव</string>
+    <string name="search_sort_description">भाव का क्रम बदलें, अभी %1$s</string>
+</resources>

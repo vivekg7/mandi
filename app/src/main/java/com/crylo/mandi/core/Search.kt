@@ -1,5 +1,7 @@
 package com.crylo.mandi.core
 
+import java.time.LocalDate
+
 /** How many matches one state has for the current query. */
 data class StateMatches(val slug: String, val name: String, val count: Int)
 
@@ -18,33 +20,89 @@ data class SearchResult(
     }
 }
 
+/** How search results are ordered within each commodity. */
+enum class SearchSort {
+    /** Best price first: what a farmer selling a crop wants, so it is the default. */
+    HIGHEST,
+
+    /** Cheapest first, for a trader buying. */
+    LOWEST,
+
+    /** Most recent report first, then by place: for seeing which markets have reported today. */
+    LATEST,
+}
+
 /**
  * Commodity search over every loaded state.
  *
  * The state filter is applied before the limit, and the result always says how many
- * rows matched. Cutting first would silently drop whole states: rows are ordered by
- * state name within a commodity, and Tamil Nadu alone reports more than half of the
- * rows for common vegetables, so states late in the alphabet fell past the limit.
+ * rows matched. Cutting first would silently drop whole states: Tamil Nadu alone
+ * reports more than half of the rows for common vegetables, so a limit over the
+ * all-India list left whole states out without saying so.
+ *
+ * Rows are grouped by commodity, alphabetically, whatever the [SearchSort]: a query
+ * like "gourd" matches bitter, bottle and sponge gourd, and comparing the price of one
+ * with another means nothing. Within a commodity:
+ * - [SearchSort.HIGHEST] and [SearchSort.LOWEST] put prices reported today or
+ *   yesterday first, by modal price, and older ones after them, also by price (see
+ *   [STALE_DAYS] for why). Equal prices go most recent first.
+ * - [SearchSort.LATEST] goes by arrival date, newest first.
+ * Remaining ties go by state, market, variety and grade, so the order is the same
+ * every time and the limit always cuts the same rows.
  */
 object Search {
     const val MIN_QUERY = 2
 
-    private val ORDER = compareBy<PriceRow>({ it.key.commodity })
-        .thenByDescending { it.arrival }
-        .thenBy { it.key.state }
-        .thenBy { it.key.market }
+    /**
+     * From this many days old a price sorts after every fresher one, however high or
+     * low it is. This is the age at which the app already shows the date in red.
+     *
+     * Prices are carried forward for up to 7 days, so a market that stopped reporting
+     * keeps its last price. Sorted by price alone, those old prices rise to the top
+     * whenever the market has since fallen (or, for the lowest first, risen), which is
+     * exactly when they are most wrong, and the first row is the one a seller acts on.
+     * A fixed cut-off is easier to read than weighting price against age: the list is
+     * plainly "fresh prices by price, then old prices by price", and an old price is
+     * still in the list, with its date, for anyone who scrolls to it. Yesterday counts
+     * as fresh because many markets report the day's prices late.
+     */
+    const val STALE_DAYS = 2L
 
-    fun run(rows: Sequence<PriceRow>, query: String, stateSlug: String?, limit: Int): SearchResult {
+    private val TIES = compareBy<PriceRow>({ it.key.state }, { it.key.market }, { it.key.variety }, { it.key.grade })
+
+    private fun order(sort: SearchSort, today: LocalDate): Comparator<PriceRow> {
+        val byCommodity = compareBy<PriceRow> { it.key.commodity }
+        val stale = { row: PriceRow -> Freshness.daysOld(row.arrival, today) >= STALE_DAYS }
+        val within = when (sort) {
+            SearchSort.HIGHEST -> byCommodity.thenBy(stale).thenByDescending { it.modal }
+            SearchSort.LOWEST -> byCommodity.thenBy(stale).thenBy { it.modal }
+            SearchSort.LATEST -> byCommodity
+        }
+        return within.thenByDescending { it.arrival }.then(TIES)
+    }
+
+    fun run(
+        rows: Sequence<PriceRow>,
+        query: String,
+        stateSlug: String?,
+        limit: Int,
+        sort: SearchSort,
+        today: LocalDate,
+    ): SearchResult {
         val q = query.trim()
         if (q.length < MIN_QUERY) return SearchResult.EMPTY
-        val matches = rows.filter { CommodityNames.matches(it.key.commodity, q) }.toList()
+        // A few hundred commodity names across tens of thousands of rows: match each once.
+        val matched = HashMap<String, Boolean>()
+        val matches = rows
+            .filter { matched.getOrPut(it.key.commodity) { CommodityNames.matches(it.key.commodity, q) } }
+            .toList()
         val bySlug = matches.groupBy { it.key.stateSlug }
         val perState = bySlug
             .map { (slug, list) -> StateMatches(slug, list.first().key.state, list.size) }
             .sortedWith(compareByDescending<StateMatches> { it.count }.thenBy { it.name })
         val scoped = if (stateSlug == null) matches else bySlug[stateSlug].orEmpty()
         return SearchResult(
-            rows = scoped.sortedWith(ORDER).take(limit),
+            rows = scoped.sortedWith(order(sort, today)).take(limit),
             total = scoped.size,
             allIndia = matches.size,
             perState = perState,

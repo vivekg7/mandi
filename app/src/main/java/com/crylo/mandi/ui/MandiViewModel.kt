@@ -13,6 +13,7 @@ import com.crylo.mandi.core.MandiIndex
 import com.crylo.mandi.core.PriceRow
 import com.crylo.mandi.core.Search
 import com.crylo.mandi.core.SearchResult
+import com.crylo.mandi.core.SearchSort
 import com.crylo.mandi.core.SeriesKey
 import com.crylo.mandi.core.StateData
 import com.crylo.mandi.core.StateHistory
@@ -22,6 +23,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
 import java.io.File
+import java.time.LocalDate
 
 sealed interface Screen {
     data object Home : Screen
@@ -68,6 +70,10 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Once the user picks a chip, stop choosing a state for them. */
     private var searchStatePicked = false
+
+    /** Kept here rather than in the screen so it survives opening a result and coming back. */
+    var searchSort by mutableStateOf(SearchSort.HIGHEST)
+        private set
 
     var searchLimit by mutableIntStateOf(SEARCH_PAGE)
         private set
@@ -208,11 +214,24 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun searchResults(): SearchResult =
-        Search.run(states.values.asSequence().flatMap { it.rows.asSequence() }, query, searchState, searchLimit)
+        Search.run(
+            states.values.asSequence().flatMap { it.rows.asSequence() },
+            query,
+            searchState,
+            searchLimit,
+            searchSort,
+            LocalDate.now(),
+        )
 
     fun pickSearchState(slug: String?) {
         searchStatePicked = true
         searchState = slug
+        searchLimit = SEARCH_PAGE
+    }
+
+    /** A new order is a new list, so it starts again from the first page. */
+    fun pickSearchSort(sort: SearchSort) {
+        searchSort = sort
         searchLimit = SEARCH_PAGE
     }
 

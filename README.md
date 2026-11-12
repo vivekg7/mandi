@@ -14,9 +14,11 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
   screen (or, on Android 13+, in the system's per-app language settings).
 - Browse state → district → market and see every commodity that market reported,
   with min, max and modal price.
-- Search a commodity across all markets in India, in English or Hindi
-  (`onion` or `प्याज`), narrowed to one state with a tap. Search starts in the
-  state most of your starred prices are in.
+- Search a commodity across all markets in India, in English, Hindi or Hindi typed
+  in English letters (`onion`, `प्याज` or `pyaz`), narrowed to one state with a
+  tap. Results show the highest price first, or the lowest or latest; prices two
+  or more days old sort after fresh ones. Search starts in the state most of your
+  starred prices are in.
 - Favourites (a commodity, variety and grade at a market) on the home screen with
   today's modal price and the change against the previous reported day.
 - Prices per quintal and per kg.
@@ -199,6 +201,15 @@ release.
   district.
 - **Refusing unknown formats.** Every file carries a format version. An older app
   shows its cached data rather than misread a newer layout.
+- **Romanised spellings are matched whole or from the start.** Most people type
+  Hindi on an English keyboard with no fixed spelling (pyaz, pyaj, piyaz), so
+  `core/CommodityNames.kt` keeps a list per crop. Many are short words that sit
+  inside others, so a query must be a whole spelling or, from three letters, the
+  start of one, and a whole spelling never also counts as the start of another
+  crop's (`dhan` is paddy, not dhaniya).
+- **Old prices sort after fresh ones.** Prices are carried forward up to 7 days,
+  so sorting by price alone would put a stale price on top exactly when the market
+  has since moved. Price sorts list today's and yesterday's prices first.
 - **Prices stay in 0–9 in every language.** Mandi boards and most users read
   prices that way, so `Money` builds digits from `Long.toString`, which never
   switches script.

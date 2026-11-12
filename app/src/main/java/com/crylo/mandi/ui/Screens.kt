@@ -387,14 +387,20 @@ private fun SearchScreen(vm: MandiViewModel) {
             val atTop by remember {
                 derivedStateOf { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 }
             }
-            val results = remember(vm.query, vm.states.size, vm.index, vm.searchState, vm.searchLimit) {
+            val results = remember(vm.query, vm.states.size, vm.index, vm.searchState, vm.searchSort, vm.searchLimit) {
                 vm.searchResults()
             }
-            if (vm.query.trim().length >= Search.MIN_QUERY) StateChips(vm, results)
-            // States load one by one after the first keystrokes, and results are sorted by
-            // state, so new rows usually land above the first visible one. A keyed list
-            // holds that row in place, which opened the results mid-list with no hint that
-            // anything sat above. Stay pinned to the top unless the user has scrolled away.
+            if (vm.query.trim().length >= Search.MIN_QUERY) {
+                // The sort sits on the chips' line, so it costs the results no height.
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SortChip(vm.searchSort, vm::pickSearchSort, Modifier.padding(start = 16.dp))
+                    StateChips(vm, results)
+                }
+            }
+            // States load one by one after the first keystrokes, and their rows sort in among
+            // the ones already shown, so new rows usually land above the first visible one. A
+            // keyed list holds that row in place, which opened the results mid-list with no
+            // hint that anything sat above. Stay pinned to the top unless the user has scrolled away.
             val pinnedFor = remember { PinnedResults() }
             SideEffect {
                 // After composition, before this frame's layout applies the new rows.
@@ -403,8 +409,8 @@ private fun SearchScreen(vm: MandiViewModel) {
                     if (atTop) listState.requestScrollToItem(0)
                 }
             }
-            // A new query or state starts at the top; coming back from a result keeps the place.
-            val scope = "${vm.query.trim()}/${vm.searchState}"
+            // A new query, state or order starts at the top; coming back from a result keeps the place.
+            val scope = "${vm.query.trim()}/${vm.searchState}/${vm.searchSort}"
             var scrolledFor by rememberSaveable { mutableStateOf(scope) }
             LaunchedEffect(scope) {
                 if (scope != scrolledFor) {
