@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Kannada; needs a native speaker's review before release. -->
+<resources>
+    <string name="year_show_days">30 ದಿನ</string>
+    <string name="year_show_year">1 ವರ್ಷ</string>
+    <string name="year_title">ಕಳೆದ ವರ್ಷ, ವಾರದ ಸರಾಸರಿ</string>
+    <string name="year_selected">%1$s ರಿಂದ ಆರಂಭವಾಗುವ ವಾರ · %2$s</string>
+    <string name="year_chart_description">ವಾರದ ಬೆಲೆ ಚಾರ್ಟ್. %2$s ರಿಂದ ಆರಂಭವಾಗುವ ವಾರದಲ್ಲಿ %1$s, %4$s ರಿಂದ ಆರಂಭವಾಗುವ ವಾರದಲ್ಲಿ %3$s. ಕಡಿಮೆ %5$s, ಹೆಚ್ಚು %6$s (ಕ್ವಿಂಟಾಲ್‌ಗೆ).</string>
+    <plurals name="year_reported_of">
+        <item quantity="one">%2$s ವಾರದಲ್ಲಿ %1$s ವಾರ ಬೆಲೆ ಬಂದಿದೆ</item>
+        <item quantity="other">%2$s ವಾರಗಳಲ್ಲಿ %1$s ವಾರ ಬೆಲೆ ಬಂದಿದೆ</item>
+    </plurals>
+    <string name="year_note">ಪ್ರತಿ ಚುಕ್ಕೆಯೂ ಒಂದು ವಾರದ (ಸೋಮವಾರದಿಂದ ಭಾನುವಾರ) ಮಾದರಿ ಬೆಲೆಯ ಸರಾಸರಿ.</string>
+    <string name="year_gap_note">ಚುಕ್ಕೆ ಗೆರೆ: ಆ ವಾರಗಳಲ್ಲಿ ಬೆಲೆ ಬಂದಿಲ್ಲ</string>
+    <string name="last_year_title">ಕಳೆದ ವರ್ಷ ಇದೇ ಸಮಯ</string>
+    <string name="last_year_week">%1$s ರಿಂದ ಆರಂಭವಾಗುವ ವಾರದ ಸರಾಸರಿ</string>
+</resources>

@@ -2,6 +2,7 @@
 
 import datetime as dt
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -263,6 +264,175 @@ class CommodityFilesTest(unittest.TestCase):
         self.assertEqual(set(state), {"v", "state", "generated", "rows"})
         self.assertEqual(state["v"], 1)
         self.assertEqual({len(r) for r in state["rows"]}, {11})
+
+
+def at(day: str) -> dt.datetime:
+    """A run on ``day`` (yyyy-mm-dd), 11:30 IST."""
+    return dt.datetime.fromisoformat(day + "T06:00:00+00:00")
+
+
+def on(day: str, modal: int, **overrides) -> dict:
+    """A record arriving on ``day`` (yyyy-mm-dd)."""
+    y, m, d = day.split("-")
+    return record(arrival_date=f"{d}/{m}/{y}", modal_price=str(modal), **overrides)
+
+
+class WeeklyTest(unittest.TestCase):
+    WEEKLY = "weekly/uttar-pradesh/agra.json"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.out = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def load(self, relative):
+        return json.loads((self.out / relative).read_text(encoding="utf-8"))
+
+    def weeks(self, relative=WEEKLY, market="Achnera"):
+        """{monday: value} of one series in a weekly file."""
+        document = self.load(relative)
+        values = next(s[5] for s in document["series"] if s[1] == market)
+        return {
+            w: v
+            for w, v in zip(document["weeks"], values, strict=True)
+            if v is not None
+        }
+
+    def test_week_start_is_monday(self):
+        self.assertEqual(fm.week_start("2026-11-09"), "2026-11-09")  # Monday
+        self.assertEqual(fm.week_start("2026-11-15"), "2026-11-09")  # Sunday
+        self.assertEqual(fm.week_start("2026-11-16"), "2026-11-16")
+
+    def test_first_run_shape_and_v1_files_unchanged(self):
+        fm.run(
+            self.out, [on("2026-11-09", 2400), on("2026-11-10", 2450)], at("2026-11-10")
+        )
+        document = self.load(self.WEEKLY)
+        self.assertEqual(document["v"], 1)
+        self.assertEqual(document["state"], "Uttar Pradesh")
+        self.assertEqual(document["weeks"], ["2026-11-09"])
+        # One value per reported day: (2400 + 2450) / 2, rounded half up.
+        self.assertEqual(
+            document["series"], [["Agra", "Achnera", "Wheat", "Dara", "FAQ", [2425]]]
+        )
+        # The released app's files keep their exact layout.
+        self.assertEqual(
+            set(self.load("index.json")), {"v", "generated", "source", "states"}
+        )
+        self.assertEqual(self.load("index.json")["v"], 1)
+
+    def test_week_is_recomputed_while_inside_the_daily_window(self):
+        fm.run(self.out, [on("2026-10-12", 2000)], at("2026-10-12"))
+        fm.run(self.out, [on("2026-10-13", 2200)], at("2026-10-13"))
+        fm.run(self.out, [on("2026-10-14", 2300)], at("2026-10-14"))
+        # (2000 + 2200 + 2300) / 3 = 2166.67, rounded half up.
+        self.assertEqual(self.weeks(), {"2026-10-12": 2167})
+
+    def test_week_freezes_once_its_first_day_leaves_the_daily_window(self):
+        fm.run(
+            self.out, [on("2026-10-12", 2000), on("2026-10-13", 2200)], at("2026-10-13")
+        )
+        self.assertEqual(self.weeks(), {"2026-10-12": 2100})
+        # 11 Nov: the daily window starts on 13 Oct, so 12 Oct is gone and the
+        # week is frozen. A late report for 14 Oct reaches daily history but not
+        # the week, which would otherwise be recomputed from two days of five.
+        fm.run(
+            self.out,
+            [on("2026-11-11", 2450), on("2026-10-14", 9000)],
+            at("2026-11-11"),
+        )
+        history = self.load("history/uttar-pradesh.json")
+        self.assertIn("2026-10-14", history["days"])
+        self.assertNotIn("2026-10-12", history["days"])
+        self.assertEqual(self.weeks(), {"2026-10-12": 2100, "2026-11-09": 2450})
+        # Weeks in between are listed as gaps, so positions stay one per week.
+        document = self.load(self.WEEKLY)
+        self.assertEqual(len(document["weeks"]), 5)
+        self.assertEqual(document["series"][0][5], [2100, None, None, None, 2450])
+
+    def test_partial_first_week_is_computed_from_what_is_left_then_frozen(self):
+        # Daily history from before weekly files existed: 12 and 13 Oct.
+        fm.run(
+            self.out, [on("2026-10-12", 2000), on("2026-10-13", 2200)], at("2026-10-13")
+        )
+        shutil.rmtree(self.out / "weekly")
+        # The first run with weekly files sees only 13 Oct of that week.
+        fm.run(self.out, [on("2026-11-11", 2450)], at("2026-11-11"))
+        self.assertEqual(self.weeks()["2026-10-12"], 2200)
+        # A day later 13 Oct is pruned too, and the week keeps its value.
+        fm.run(self.out, [on("2026-11-12", 2500)], at("2026-11-12"))
+        history = self.load("history/uttar-pradesh.json")
+        self.assertNotIn("2026-10-13", history["days"])
+        self.assertEqual(self.weeks()["2026-10-12"], 2200)
+
+    def test_weeks_older_than_the_window_are_pruned(self):
+        self.write_weekly(
+            "weekly/uttar-pradesh/agra.json",
+            ["2025-08-04", "2025-11-10"],
+            [["Agra", "Achnera", "Wheat", "Dara", "FAQ", [1500, 1800]]],
+        )
+        # A file with only old weeks has nothing left to keep.
+        self.write_weekly(
+            "weekly/uttar-pradesh/mathura.json",
+            ["2025-08-04"],
+            [["Mathura", "Kosi", "Wheat", "Dara", "FAQ", [1500]]],
+        )
+        fm.run(self.out, [on("2026-11-10", 2450)], at("2026-11-10"))
+        # 2025-11-10 is 52 weeks before the week of 10 Nov 2026: last year's week.
+        self.assertEqual(self.weeks(), {"2025-11-10": 1800, "2026-11-09": 2450})
+        self.assertFalse((self.out / "weekly/uttar-pradesh/mathura.json").exists())
+        self.assertEqual(self.load(self.WEEKLY)["weeks"][0], "2025-11-10")
+
+    def test_a_state_that_drops_out_keeps_its_year(self):
+        goa = {"state": "Goa", "district": "North Goa", "market": "Mapusa"}
+        fm.run(
+            self.out,
+            [on("2026-10-13", 2000, **goa), on("2026-10-13", 2400)],
+            at("2026-10-13"),
+        )
+        # Goa stops reporting: after 7 days it leaves the index, and its state and
+        # history files are deleted, but not its weekly file.
+        fm.run(self.out, [on("2026-10-27", 2400)], at("2026-10-27"))
+        self.assertNotIn("goa", [s["slug"] for s in self.load("index.json")["states"]])
+        self.assertFalse((self.out / "history/goa.json").exists())
+        goa_weekly = "weekly/goa/north-goa.json"
+        self.assertEqual(self.weeks(goa_weekly, "Mapusa"), {"2026-10-12": 2000})
+        # Back a month later, its old week is still there.
+        fm.run(
+            self.out,
+            [on("2026-11-24", 2100, **goa), on("2026-11-24", 2400)],
+            at("2026-11-24"),
+        )
+        self.assertEqual(
+            self.weeks(goa_weekly, "Mapusa"), {"2026-10-12": 2000, "2026-11-23": 2100}
+        )
+
+    def test_weekly_files_are_split_by_district(self):
+        fm.run(
+            self.out,
+            [on("2026-11-10", 2450), on("2026-11-10", 2000, district="", market="X")],
+            at("2026-11-10"),
+        )
+        self.assertTrue((self.out / self.WEEKLY).exists())
+        self.assertTrue((self.out / "weekly/uttar-pradesh/_.json").exists())
+
+    def write_weekly(self, relative, weeks, series):
+        path = self.out / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps(
+                {
+                    "v": 1,
+                    "state": "Uttar Pradesh",
+                    "generated": "g",
+                    "weeks": weeks,
+                    "series": series,
+                }
+            ),
+            encoding="utf-8",
+        )
 
 
 if __name__ == "__main__":

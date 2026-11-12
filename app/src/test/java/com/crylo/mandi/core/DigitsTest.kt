@@ -1,6 +1,7 @@
 package com.crylo.mandi.core
 
 import com.crylo.mandi.ui.formatDay
+import com.crylo.mandi.ui.formatDayYear
 import com.crylo.mandi.ui.formatStamp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -52,6 +53,8 @@ class DigitsTest {
                 Locale.setDefault(Locale.forLanguageTag(tag))
                 val day = formatDay(LocalDate.of(2026, 11, 12))
                 assertTrue("$tag: $day", day.startsWith("12 "))
+                val withYear = formatDayYear(LocalDate.of(2026, 11, 12))
+                assertTrue("$tag: $withYear", withYear.startsWith("12 ") && withYear.endsWith("2026"))
                 val stamp = formatStamp("2026-11-12T09:05:00Z")
                 assertTrue("$tag: $stamp", stamp.filter(Char::isDigit).all { it in '0'..'9' })
             }

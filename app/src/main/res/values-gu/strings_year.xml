@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Gujarati; needs a native speaker's review before release. -->
+<resources>
+    <string name="year_show_days">30 દિવસ</string>
+    <string name="year_show_year">1 વર્ષ</string>
+    <string name="year_title">ગયું વર્ષ, અઠવાડિયાની સરેરાશ</string>
+    <string name="year_selected">%1$s થી શરૂ અઠવાડિયું · %2$s</string>
+    <string name="year_chart_description">અઠવાડિક ભાવનો ચાર્ટ. %2$s થી શરૂ અઠવાડિયામાં %1$s, %4$s થી શરૂ અઠવાડિયામાં %3$s. નીચો %5$s, ઊંચો %6$s પ્રતિ ક્વિન્ટલ.</string>
+    <plurals name="year_reported_of">
+        <item quantity="one">%2$s માંથી %1$s અઠવાડિયાં ભાવ આવ્યો</item>
+        <item quantity="other">%2$s માંથી %1$s અઠવાડિયાં ભાવ આવ્યો</item>
+    </plurals>
+    <string name="year_note">દરેક બિંદુ એક અઠવાડિયાના (સોમવારથી રવિવાર) મોડલ ભાવની સરેરાશ છે.</string>
+    <string name="year_gap_note">તૂટક લાઇન: એ અઠવાડિયાંમાં ભાવ આવ્યો નથી</string>
+    <string name="last_year_title">ગયા વર્ષે આ જ સમયે</string>
+    <string name="last_year_week">%1$s થી શરૂ અઠવાડિયાની સરેરાશ</string>
+</resources>

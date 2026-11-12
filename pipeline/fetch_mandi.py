@@ -23,6 +23,10 @@ files the previous run published: a series that did not report today keeps its
 last price for up to LATEST_MAX_AGE_DAYS (the app shows its arrival date), and
 history accumulates day by day.
 
+Daily history is pruned to HISTORY_DAYS, so for a year's view the run also keeps
+weekly averages in ``weekly/<state slug>/<district slug>.json``, which persist on
+their own: see "weekly averages" below.
+
 Standard library only, so the host needs no ``pip install`` step.
 """
 
@@ -159,12 +163,21 @@ def series_key(row: dict) -> tuple:
 # ------------------------------------------------------------------------- fetch
 
 
-def fetch_page(api_key: str, offset: int, limit: int, attempts: int = 5) -> dict:
-    query = urllib.parse.urlencode(
-        {"api-key": api_key, "format": "json", "offset": offset, "limit": limit}
-    )
+def fetch_page(
+    api_key: str,
+    offset: int,
+    limit: int,
+    attempts: int = 5,
+    url: str = API_URL,
+    filters: dict[str, str] | None = None,
+) -> dict:
+    """One page of a data.gov.in resource. ``url`` and ``filters`` are for
+    ``backfill_weekly.py``, which reads a different resource one day at a time."""
+    params = {"api-key": api_key, "format": "json", "offset": offset, "limit": limit}
+    params.update(filters or {})
+    query = urllib.parse.urlencode(params)
     request = urllib.request.Request(
-        f"{API_URL}?{query}", headers={"User-Agent": USER_AGENT}
+        f"{url}?{query}", headers={"User-Agent": USER_AGENT}
     )
     delay = 5.0
     for attempt in range(1, attempts + 1):
@@ -413,12 +426,177 @@ def write_outputs(out: Path, files: dict[str, dict]) -> None:
         )
 
 
+# --------------------------------------------------------------- weekly averages
+#
+# The daily history covers HISTORY_DAYS, which cannot show a season. So weekly
+# averages of the modal price are kept for WEEKLY_WEEKS: enough for the same week
+# last year (52 weeks back, give or take one) with a few weeks to spare.
+#
+# A week runs Monday to Sunday by arrival date (the IST calendar day upstream
+# reports) and is named by its Monday. Its value is the mean of the modal prices
+# reported that week, one per reported day, in whole rupees.
+#
+# The daily history is the only source, and it forgets. So a week is recomputed
+# from it only while all seven of its days are still inside the daily window,
+# which folds in markets that report a few days late; after that its stored value
+# is frozen. A week already partly pruned the first time it is seen (the oldest
+# week when weekly averages began) is computed from the days that are left, and
+# then frozen the same way.
+#
+# Weekly values are read back by globbing weekly/, not through index.json: a state
+# with no reports for LATEST_MAX_AGE_DAYS drops out of the index, and its state and
+# history files go with it, but its year has to survive until it reports again.
+#
+# They are separate files with their own format version, so the v1 files that
+# released apps read keep their exact layout. And one file per district, not per
+# state: Tamil Nadu has about 7,000 series, and a year of them is about 1 MB
+# gzipped, to draw one line on one detail screen. See docs/data-format.md.
+
+WEEKLY_WEEKS = 60
+WEEKLY_FORMAT_VERSION = 1
+
+
+def week_start(day: str) -> str:
+    """The Monday of the week ``day`` falls in."""
+    date = dt.date.fromisoformat(day)
+    return (date - dt.timedelta(days=date.weekday())).isoformat()
+
+
+def weekly_path(state: str, district: str) -> str:
+    # A district name with no letters or digits would leave an empty file name.
+    return f"weekly/{slugify(state)}/{slugify(district) or '_'}.json"
+
+
+def week_average(values: list[int | float]) -> int:
+    # Half up rather than round()'s half to even, so a value never depends on
+    # which side of an even number it fell.
+    return int(sum(values) / len(values) + 0.5)
+
+
+def newest_arrival(states: dict[str, dict]) -> str | None:
+    """The newest arrival date of all, which every window here counts back from."""
+    dates = [r["date"] for d in states.values() for r in d["latest"].values()]
+    return max(dates) if dates else None
+
+
+def load_previous_weekly(out: Path) -> dict[str, dict[tuple, dict[str, int]]]:
+    """{state name: {series key: {monday: average}}} from every weekly file."""
+    weekly: dict[str, dict[tuple, dict[str, int]]] = {}
+    for path in sorted((out / "weekly").glob("*/*.json")):
+        document = read_json(path) or {}
+        state = document.get("state")
+        if document.get("v") != WEEKLY_FORMAT_VERSION or not state:
+            print(f"ignoring {path}: unreadable or unknown version", file=sys.stderr)
+            continue
+        weeks = document.get("weeks", [])
+        series = weekly.setdefault(state, {})
+        for s in document.get("series", []):
+            values = s[SERIES_FIELDS]
+            points = {
+                w: v for w, v in zip(weeks, values, strict=False) if v is not None
+            }
+            if points:
+                series.setdefault(tuple(s[:SERIES_FIELDS]), {}).update(points)
+    return weekly
+
+
+def roll_up_weekly(
+    previous: dict[str, dict[tuple, dict[str, int]]], states: dict[str, dict]
+) -> dict[str, dict[tuple, dict[str, int]]]:
+    """Fold the merged daily history into the previous weekly values and prune."""
+    weekly = {
+        name: {key: dict(points) for key, points in series.items()}
+        for name, series in previous.items()
+    }
+    newest = newest_arrival(states)
+    if newest is None:
+        return weekly
+    # The same window merge() keeps: every day from here on is still in history.
+    daily_start = (
+        dt.date.fromisoformat(newest) - dt.timedelta(days=HISTORY_DAYS - 1)
+    ).isoformat()
+    for name, data in states.items():
+        series = weekly.setdefault(name, {})
+        for key, points in data["history"].items():
+            by_week: dict[str, list] = {}
+            for day, modal in points.items():
+                by_week.setdefault(week_start(day), []).append(modal)
+            stored = series.setdefault(key, {})
+            for monday, values in by_week.items():
+                if monday >= daily_start or monday not in stored:
+                    stored[monday] = week_average(values)
+    # A state that dropped out has no daily history above, so its stored weeks,
+    # including recent ones, are carried as they are.
+
+    oldest = (
+        dt.date.fromisoformat(week_start(newest)) - dt.timedelta(weeks=WEEKLY_WEEKS - 1)
+    ).isoformat()
+    result = {}
+    for name, series in weekly.items():
+        kept = {}
+        for key, points in series.items():
+            recent = {w: v for w, v in points.items() if w >= oldest}
+            if recent:
+                kept[key] = recent
+        if kept:
+            result[name] = kept
+    return result
+
+
+def build_weekly(
+    weekly: dict[str, dict[tuple, dict[str, int]]], generated: str
+) -> dict[str, dict]:
+    """Return {relative path: JSON document} for the weekly files."""
+    buckets: dict[str, tuple[str, dict]] = {}
+    for name in sorted(weekly):
+        for key, points in weekly[name].items():
+            buckets.setdefault(weekly_path(name, key[0]), (name, {}))[1][key] = points
+    files = {}
+    for path, (name, series) in sorted(buckets.items()):
+        first = dt.date.fromisoformat(min(min(p) for p in series.values()))
+        last = dt.date.fromisoformat(max(max(p) for p in series.values()))
+        # Every Monday from the first to the last, so the app can space the line
+        # by position and a week nobody reported shows as a gap.
+        weeks = [
+            (first + dt.timedelta(weeks=i)).isoformat()
+            for i in range((last - first).days // 7 + 1)
+        ]
+        files[path] = {
+            "v": WEEKLY_FORMAT_VERSION,
+            "state": name,
+            "generated": generated,
+            "weeks": weeks,
+            "series": [
+                [*key, [series[key].get(w) for w in weeks]] for key in sorted(series)
+            ],
+        }
+    return files
+
+
+def remove_stale_weekly(out: Path, files: dict[str, dict]) -> None:
+    """Delete weekly files with nothing left inside the window, and empty folders.
+
+    Only those: a file whose state left the index is still in ``files`` while it
+    holds a week worth keeping."""
+    folder = out / "weekly"
+    for old in folder.glob("*/*.json"):
+        if old.relative_to(out).as_posix() not in files:
+            old.unlink()
+    for state_folder in folder.glob("*"):
+        if state_folder.is_dir() and not any(state_folder.iterdir()):
+            state_folder.rmdir()
+
+
 def run(out: Path, records: list[dict], now: dt.datetime) -> dict[str, dict]:
     rows = [r for r in (normalise_record(rec) for rec in records) if r]
     print(f"{len(rows)} usable rows of {len(records)} records", file=sys.stderr)
+    previous_weekly = load_previous_weekly(out)
     states = merge(load_previous(out), rows, now.astimezone(IST).date())
-    files = build_outputs(states, now.astimezone(dt.UTC).isoformat(timespec="seconds"))
+    generated = now.astimezone(dt.UTC).isoformat(timespec="seconds")
+    files = build_outputs(states, generated)
+    files.update(build_weekly(roll_up_weekly(previous_weekly, states), generated))
     write_outputs(out, files)
+    remove_stale_weekly(out, files)
     return files
 
 

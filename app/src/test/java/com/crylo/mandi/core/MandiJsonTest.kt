@@ -53,6 +53,25 @@ class MandiJsonTest {
         assertEquals(emptyList<Double?>(), history.valuesFor(key.copy(market = "Panaji")))
     }
 
+    @Test
+    fun parsesWeekly() {
+        val weekly = MandiJson.parseWeekly(
+            """{"v":1,"state":"Goa","generated":"g","weeks":["2026-10-26","2026-11-02","2026-11-09"],
+               "series":[["North Goa","Mapusa","Onion","Red","FAQ",[2000,null,2125]],["broken"]]}""",
+        )
+        val key = SeriesKey("Goa", "North Goa", "Mapusa", "Onion", "Red", "FAQ")
+        assertEquals(listOf(2000.0, null, 2125.0), weekly.valuesFor(key))
+        assertEquals(LocalDate.of(2026, 10, 26), weekly.weeks.first())
+        assertEquals(1, weekly.series.size)
+        assertEquals("g", weekly.generated)
+    }
+
+    /** The weekly files are versioned on their own, so a weekly v2 is refused too. */
+    @Test(expected = MandiJson.FormatException::class)
+    fun rejectsUnknownWeeklyVersion() {
+        MandiJson.parseWeekly("""{"v":2,"state":"Goa","generated":"g","weeks":[],"series":[]}""")
+    }
+
     @Test(expected = MandiJson.FormatException::class)
     fun rejectsUnknownVersion() {
         MandiJson.parseIndex("""{"v":2,"generated":"g","states":[]}""")

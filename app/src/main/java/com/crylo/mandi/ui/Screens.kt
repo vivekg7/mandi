@@ -600,7 +600,7 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
             // Right under the price: "where do I get more for this" is the question a
             // seller brings to this screen.
             item { CompareCard(vm, row) }
-            item { TrendCard(vm, key) }
+            item { TrendCard(vm, row) }
             item { PriceAlertCard(row) }
             item {
                 Card(Modifier.fillMaxWidth()) {

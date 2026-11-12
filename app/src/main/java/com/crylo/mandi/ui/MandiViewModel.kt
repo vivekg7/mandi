@@ -22,6 +22,8 @@ import com.crylo.mandi.core.SearchSort
 import com.crylo.mandi.core.SeriesKey
 import com.crylo.mandi.core.StateData
 import com.crylo.mandi.core.StateHistory
+import com.crylo.mandi.core.Weekly
+import com.crylo.mandi.core.WeeklyHistory
 import com.crylo.mandi.data.Favourites
 import com.crylo.mandi.data.HomeArea
 import com.crylo.mandi.data.MandiRepository
@@ -68,6 +70,16 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
 
     val states = mutableStateMapOf<String, StateData>()
     val histories = mutableStateMapOf<String, StateHistory>()
+
+    /** Weekly prices by file path ([Weekly.path]): loaded only for the detail screen. */
+    val weeklies = mutableStateMapOf<String, WeeklyHistory>()
+
+    /**
+     * Weekly files that failed to load, with the `generated` stamp they failed under, so a
+     * missing file costs one request per pipeline run rather than one per detail screen.
+     */
+    private val weeklyFailed = mutableMapOf<String, String?>()
+
     val loadingStates = mutableStateListOf<String>()
     val favourites = mutableStateListOf<SeriesKey>().apply { addAll(favouriteStore.load()) }
 
@@ -139,6 +151,7 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
             is Screen.Detail -> {
                 ensureState(screen.key.stateSlug)
                 ensureHistory(screen.key.stateSlug)
+                ensureWeekly(screen.key)
             }
             Screen.Search -> {
                 if (!searchStatePicked) searchState = homeState()
@@ -177,6 +190,9 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
                         if (slug in histories || favourites.any { it.stateSlug == slug }) loadHistory(slug)
                     }
                 }.awaitAll()
+                // Weekly files only for the price on screen: they are fetched lazily, and a
+                // refresh shouldn't download one for every price opened since the app started.
+                (backStack.lastOrNull() as? Screen.Detail)?.let { ensureWeekly(it.key) }
                 MandiWidget.requestRefresh(getApplication())
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
@@ -211,6 +227,30 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             // A missing trend line is not worth an error on screen.
+        }
+    }
+
+    private suspend fun loadWeekly(key: SeriesKey) {
+        val path = Weekly.path(key)
+        val generated = generatedFor(key.stateSlug)
+        try {
+            weeklies[path] = repository.weekly(key, generated).value
+            weeklyFailed.remove(path)
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            // Not an error worth showing: the file is new, so it is missing from data published
+            // before it was added, and its format may be newer than this app. Without it the
+            // detail screen shows the 30-day chart alone.
+            weeklyFailed[path] = generated
+        }
+    }
+
+    private fun ensureWeekly(key: SeriesKey) {
+        val path = Weekly.path(key)
+        val generated = generatedFor(key.stateSlug)
+        if (path in weeklyFailed && weeklyFailed[path] == generated) return
+        if (weeklies[path]?.generated != generated || path !in weeklies) {
+            viewModelScope.launch { loadWeekly(key) }
         }
     }
 
@@ -285,6 +325,9 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
     fun historyFor(key: SeriesKey): List<Double?> = histories[key.stateSlug]?.valuesFor(key).orEmpty()
 
     fun historyDays(key: SeriesKey) = histories[key.stateSlug]?.days.orEmpty()
+
+    /** The weekly prices of [key]'s district, or `null` until (or unless) they load. */
+    fun weeklyFor(key: SeriesKey): WeeklyHistory? = weeklies[Weekly.path(key)]
 
     fun updateQuery(text: String) {
         if (text.trim() != query.trim()) searchLimit = SEARCH_PAGE

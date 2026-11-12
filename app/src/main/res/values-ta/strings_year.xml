@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Tamil; needs a native speaker's review before release. -->
+<resources>
+    <string name="year_show_days">30 நாள்</string>
+    <string name="year_show_year">1 ஆண்டு</string>
+    <string name="year_title">கடந்த ஆண்டு, வார சராசரி</string>
+    <string name="year_selected">%1$s தொடங்கும் வாரம் · %2$s</string>
+    <string name="year_chart_description">வாராந்திர விலை வரைபடம். %2$s தொடங்கும் வாரத்தில் %1$s, %4$s தொடங்கும் வாரத்தில் %3$s. குறைந்தது %5$s, அதிகம் %6$s (குவிண்டாலுக்கு).</string>
+    <plurals name="year_reported_of">
+        <item quantity="one">%2$s வாரத்தில் %1$s வாரம் விலை வந்தது</item>
+        <item quantity="other">%2$s வாரத்தில் %1$s வாரம் விலை வந்தது</item>
+    </plurals>
+    <string name="year_note">ஒவ்வொரு புள்ளியும் ஒரு வாரத்தின் (திங்கள் முதல் ஞாயிறு வரை) மாடல் விலையின் சராசரி.</string>
+    <string name="year_gap_note">புள்ளிக்கோடு: அந்த வாரங்களில் விலை வரவில்லை</string>
+    <string name="last_year_title">கடந்த ஆண்டு இதே நேரம்</string>
+    <string name="last_year_week">%1$s தொடங்கும் வாரத்தின் சராசரி</string>
+</resources>

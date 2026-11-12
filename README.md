@@ -51,6 +51,10 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
 - Prices per quintal and per kg.
 - A 30-day trend chart with a rupee scale. Tap or drag to see one day's price.
   Days the market did not report are shown as gaps, not filled in.
+- A year of weekly average prices: once a price has two months of them, a
+  switch on the trend chart shows the last year, and "Same time last year"
+  gives the average for that week a year ago. Downloaded only on the detail
+  screen, for that market's district.
 - The arrival date is always shown. Markets report late and not every day, so a
   price two or more days old is highlighted.
 - Works offline: the last downloaded prices stay on the device.
@@ -101,9 +105,9 @@ talks to data.gov.in:
 - `pipeline/fetch_mandi.py` (Python standard library only) pages through the whole
   dataset and normalises names, dates and prices. It merges the result with the
   previous run's files and writes compact JSON: an index, one file per state, a
-  rolling 30-day history per state, and the same rows regrouped into one file
-  per commodity for search. The format is in
-  [docs/data-format.md](docs/data-format.md).
+  rolling 30-day history per state, about a year of weekly averages per
+  district, and the same rows regrouped into one file per commodity for search.
+  The format is in [docs/data-format.md](docs/data-format.md).
 - The output is force-pushed as a single commit to the `data` branch. History
   lives inside the files, so keeping a commit per run would only make the
   repository grow forever.
@@ -128,7 +132,8 @@ mistaken for today's.
 
 **Why history starts empty:** data.gov.in serves only the current day, so the
 pipeline builds history itself, run by run. Trend lines fill in over the first
-month after the pipeline starts running.
+month after the pipeline starts running, and the weekly averages over the first
+year, unless they are backfilled (below).
 
 ### Setting up the data pipeline (one-time, by hand)
 
@@ -171,7 +176,46 @@ python3 -m unittest discover -s pipeline        # normaliser and merge tests
 ```
 
 The sample key on data.gov.in's API page also works, but it returns only 10
-records and is often rate-limited. Format Python with
+records and is often rate-limited.
+
+### Backfilling a year of weekly prices
+
+The weekly averages behind the one-year chart start empty. data.gov.in's
+_Variety-wise Daily Market Prices Data of Commodity_ (resource
+`35985678-0d79-46b4-9ed6-6f13308a1d24`) holds the same Agmarknet reports going
+back years, and other projects query it one day at a time with
+`filters[Arrival_Date]=dd/mm/yyyy`. `pipeline/backfill_weekly.py` does that and
+folds the days into `weekly/`.
+
+**It has not been run against the live API yet.** It is tested against
+fixtures shaped like the responses those projects document; the API itself
+needs the key and an Indian IP, so the first real run is on the pipeline host.
+Check its counts before pushing. It only fills weeks that are empty, and only
+for series the published files already have, so a market or state spelled
+differently in the historical resource is counted as unmatched rather than
+added (map a state with `--rename-state Kerala=Keralam`). Rerunning it is
+harmless.
+
+Run it between the 19:30 and 10:30 IST runs, so cron doesn't publish in the
+middle, against a fresh copy of the `data` branch:
+
+```sh
+export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/mandi_deploy -o IdentitiesOnly=yes"
+set -a && . ~/.config/mandi/env && set +a
+git clone -q --depth 1 -b data git@github.com:vivekg7/mandi.git /tmp/mandi-data
+# A trial first: four weeks of one small state, then check the counts it prints.
+python3 pipeline/backfill_weekly.py --out /tmp/mandi-data --state Goa --from 2026-01-05 --to 2026-02-01
+python3 pipeline/backfill_weekly.py --out /tmp/mandi-data   # all India, the whole window
+cd /tmp/mandi-data && git add -A weekly && git commit -q --amend --no-edit && git push -f origin data
+```
+
+By default it covers the 60 weeks the pipeline keeps, up to the day before the
+30-day daily history starts, widened to whole weeks: about 400 days, each paged
+1,000 records at a time with a one-second pause (`--pause`), so all India takes
+hours. Split it into a few nights with `--from` and `--to` if it would run past
+10:30. It writes after every week, so an interrupted run keeps what it
+fetched; restart it with `--from`. The next cron run carries the backfilled
+weeks forward like any others. Format Python with
 `ruff format pipeline && ruff check --fix pipeline`.
 
 ## Building the app
@@ -256,6 +300,14 @@ release.
   district.
 - **Refusing unknown formats.** Every file carries a format version. An older app
   shows its cached data rather than misread a newer layout.
+- **New data goes in new files.** The weekly averages were added after v1.0
+  shipped, so they are a new path with their own version rather than a v2 of
+  the history file, which installed apps would have refused. The app treats a
+  missing weekly file as "no year view" and stays quiet. They are split by
+  district because the detail screen draws one line, and a year of Tamil
+  Nadu's 7,000 series is about 1 MB gzipped. A week is recomputed while all its
+  days are still in the 30-day daily history and frozen after that, since the
+  daily history is the only source and it forgets.
 - **Romanised spellings are matched whole or from the start.** Most people type
   Hindi on an English keyboard with no fixed spelling (pyaz, pyaj, piyaz), so
   `core/CommodityNames.kt` keeps a list per crop. Many are short words that sit

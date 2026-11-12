@@ -51,8 +51,12 @@ import java.util.Locale
 // the digits 0–9 in every locale unless asked otherwise (withDecimalStyle).
 private val dayFormat get() = DateTimeFormatter.ofPattern("d MMM", Locale.getDefault())
 private val stampFormat get() = DateTimeFormatter.ofPattern("d MMM, HH:mm", Locale.getDefault())
+private val yearDayFormat get() = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.getDefault())
 
 fun formatDay(date: LocalDate): String = date.format(dayFormat)
+
+/** With the year, for the weekly chart, which spans one: "3 Nov 2025". */
+fun formatDayYear(date: LocalDate): String = date.format(yearDayFormat)
 
 // OffsetDateTime, not Instant.parse: the pipeline writes "+00:00", and Instant.parse accepts
 // an offset only in Java 12's java.time and later. Older Android versions ship an earlier

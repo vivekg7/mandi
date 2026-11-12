@@ -26,7 +26,7 @@ work as well as app work.
 | 9   | Local price alerts                           | Feature  | P2       | M    | Done                                    |
 | 10  | Share a price to WhatsApp                    | Feature  | P1       | S    | Done                                    |
 | 11  | Home-screen widget                           | Feature  | P2       | M    | Done                                    |
-| 12  | A year of history                            | Feature  | P3       | L    | Planned                                 |
+| 12  | A year of history                            | Feature  | P3       | L    | Done; fills from now unless backfilled  |
 | 13  | Useful first launch (home district)          | UI/UX    | P1       | M    | Done                                    |
 | 14  | Filter and group a market's commodities      | UI/UX    | P1       | S    | Done                                    |
 | 15  | Readable trend chart                         | UI/UX    | P1       | S    | Done                                    |
@@ -131,8 +131,24 @@ barrier.
     downloading to the app and to the background check in item 9.
 12. **A year of history.** Thirty days can't show seasonal patterns. Weekly
     averages kept for a year would barely grow the files and would allow "same
-    time last year". This needs a new history file in the pipeline and a
-    data-format version bump (see [data-format.md](data-format.md)).
+    time last year". _Done:_ the pipeline keeps 60 weeks of weekly average modal
+    prices in new files, `weekly/<state>/<district>.json`, beside the v1 files
+    rather than in a v2 of them: v1.0 is installed and refuses a version it
+    doesn't know, so a bump would have cost it the trend chart. Per district,
+    because a year of Tamil Nadu in one file is about 1 MB gzipped; the largest
+    district is under 100 kB. The detail screen fetches only its own district's
+    file, and offers a 30 days / 1 year switch once a series has 8 reported
+    weeks, plus "Same time last year" (52 weeks back, else 51 or 53) with the
+    week it is from. Details in [data-format.md](data-format.md).
+    `pipeline/backfill_weekly.py` can fill the past year from data.gov.in's
+    historical resource, but **has not been run against the live API** (it
+    needs the key and an Indian IP); until it is, the switch appears after two
+    months and the comparison after a year. Left out: how much higher or lower
+    the price is than last year (a weekly average against one day's price
+    needs care to word honestly), weekly min and max (the modal alone keeps the
+    file small), and any use outside the detail screen (search, widget,
+    alerts). The new strings are machine translations in every language,
+    Hindi included.
 
 ## UI/UX
 

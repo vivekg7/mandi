@@ -6,7 +6,8 @@ reads them from
 `pipeline/fetch_mandi.py`; the consumer is
 `app/src/main/java/com/crylo/mandi/core/MandiJson.kt`. Change both together and
 bump `v` if a row layout changes: the app refuses a version it does not know
-rather than misreading prices.
+rather than misreading prices. `index.json`, `states/` and `history/` share one
+version, 1; the commodity and weekly files have their own (see below).
 
 All prices are rupees per quintal (100 kg), as reported upstream. Dates are ISO
 (`yyyy-mm-dd`) arrival dates, i.e. the day the market reported. `generated` is
@@ -224,3 +225,81 @@ existed, when:
 
 The detail screen still loads the result's state file, for the comparison card.
 Until it arrives it shows the row from the commodity file.
+
+## `weekly/<state slug>/<district slug>.json`
+
+Weekly average modal prices for about a year, for the detail screen's one-year
+chart and its "Same time last year" price. One file per district that has
+reported in that time; the district slug is made like the state's, or `_` if
+the name has no letters or digits.
+
+```json
+{
+  "v": 1,
+  "state": "Goa",
+  "generated": "…",
+  "weeks": ["2025-09-22", "2025-09-29", "…", "2026-11-09"],
+  "series": [["North Goa", "Mapusa", "Onion", "Red", "FAQ", [2000, null, 2125]]]
+}
+```
+
+A week runs Monday to Sunday by arrival date and is named by its Monday.
+`weeks` lists every Monday from the file's first week to its last, so a
+position is a week and `null` is a week the series had no report. A value is
+the mean of the modal prices reported that week, one per reported day, rounded
+half up to whole rupees.
+
+`v` here is the weekly format's own version, independent of the other files'.
+
+**Why a separate file, not a v2 of `history/`:** v1.0 is installed on phones
+and refuses a version it doesn't know, so changing `history/` or `index.json`
+would have cost every installed app its trend chart until it updated. A new
+path is invisible to them. The same goes the other way: the app treats a
+missing or unreadable weekly file as "no year view" and says nothing, so it
+works against data published before these files existed.
+
+**Why per district, not per state:** the screen draws one series, and Tamil
+Nadu has about 7,000. Measured on the 12 Nov 2026 state files (10,263 series)
+with 60 weeks of simulated prices for each, every week reported:
+
+| File                              | Raw    | Gzipped |
+| --------------------------------- | ------ | ------- |
+| Median district (about 7 series)  | 3 kB   | 1 kB    |
+| 90th percentile (about 80 series) | 31 kB  | 12 kB   |
+| Largest, Salem (600 series)       | 231 kB | 89 kB   |
+| Tamil Nadu as one file, for scale | 2.7 MB | 1.0 MB  |
+| All of `weekly/` (337 files)      | 4.2 MB | 1.6 MB  |
+
+Simulated prices vary more than real ones, so they gzip worse; on the other
+hand a year holds more series than one week's snapshot (markets come and go),
+so expect the raw total to be somewhat higher.
+
+**When the app downloads it:** only on the detail screen, for that price's
+district: when the screen opens, and again if a refresh brings a newer run
+while it is open. It is cached on the device like history, by `generated`, so
+it is fetched at most once per pipeline run (four a day), and a file that is
+missing is asked for once per run, not once per screen. The home screen,
+search, the widget and the background alert check never fetch it.
+
+**How it is kept.** The daily history only covers 30 days, so the weekly values
+persist on their own:
+
+- A week is recomputed from daily history while all seven of its days are
+  still inside the 30-day window, so reports that arrive a few days late are
+  folded in. After that it is frozen at its stored value.
+- A week already partly out of the window when it is first seen (the oldest
+  week when weekly files began) is computed from the days that are left, then
+  frozen. That one week may average fewer days than it had.
+- 60 weeks are kept, counted back from the week of the newest arrival date:
+  the week 52 weeks ago, the app's fallbacks of 51 and 53, and a few spare.
+- The pipeline reads the previous weekly files by listing `weekly/`, not
+  through `index.json`. A state with no report for 7 days leaves the index, and
+  its state and history files are deleted, but its weekly files stay, frozen,
+  until nothing in them is inside the 60 weeks.
+
+**It starts empty.** Like history, it fills as the pipeline runs: the one-year
+switch appears once a series has 8 reported weeks, and "Same time last year"
+after a year, unless the weeks are backfilled from data.gov.in's historical
+resource with `pipeline/backfill_weekly.py` (README, "Backfilling a year of
+weekly prices"). Backfill fills only weeks that are empty, and only for series
+the published files already have.

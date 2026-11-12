@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation into everyday Malayalam; needs a native speaker's review before release. -->
+<resources>
+    <string name="year_show_days">30 ദിവസം</string>
+    <string name="year_show_year">1 വർഷം</string>
+    <string name="year_title">കഴിഞ്ഞ വർഷം, ആഴ്ചയിലെ ശരാശരി</string>
+    <string name="year_selected">%1$s മുതലുള്ള ആഴ്ച · %2$s</string>
+    <string name="year_chart_description">ആഴ്ചതോറുമുള്ള വിലയുടെ ചാർട്ട്. %2$s മുതലുള്ള ആഴ്ചയിൽ %1$s, %4$s മുതലുള്ള ആഴ്ചയിൽ %3$s. കുറഞ്ഞത് %5$s, കൂടിയത് %6$s (ക്വിന്റലിന്).</string>
+    <plurals name="year_reported_of">
+        <item quantity="one">%2$s ആഴ്ചയിൽ %1$s ആഴ്ച വില വന്നു</item>
+        <item quantity="other">%2$s ആഴ്ചയിൽ %1$s ആഴ്ച വില വന്നു</item>
+    </plurals>
+    <string name="year_note">ഓരോ പോയിന്റും ഒരു ആഴ്ചയിലെ (തിങ്കൾ മുതൽ ഞായർ വരെ) മോഡൽ വിലയുടെ ശരാശരിയാണ്.</string>
+    <string name="year_gap_note">കുത്തുവര: ആ ആഴ്ചകളിൽ വില വന്നില്ല</string>
+    <string name="last_year_title">കഴിഞ്ഞ വർഷം ഇതേ സമയം</string>
+    <string name="last_year_week">%1$s മുതലുള്ള ആഴ്ചയിലെ ശരാശരി</string>
+</resources>

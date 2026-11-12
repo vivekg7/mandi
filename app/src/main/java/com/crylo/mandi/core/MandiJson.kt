@@ -25,6 +25,12 @@ object MandiJson {
      */
     const val COMMODITY_VERSION = 1
 
+    /**
+     * The weekly files have a version of their own: they were added after v1 shipped, beside
+     * the v1 files rather than inside them, so neither can force a bump on the other.
+     */
+    const val WEEKLY_VERSION = 1
+
     class FormatException(message: String) : Exception(message)
 
     fun parseIndex(text: String): MandiIndex {
@@ -97,6 +103,20 @@ object MandiJson {
             key to values
         }.toMap()
         return StateHistory(root.string("generated"), days, series)
+    }
+
+    fun parseWeekly(text: String): WeeklyHistory {
+        val root = parseRoot(text, WEEKLY_VERSION)
+        val state = root.string("state")
+        val weeks = root.array("weeks").map { date((it as? JsonPrimitive)?.content) ?: throw FormatException("bad week") }
+        val series = root.array("series").mapNotNull { element ->
+            val s = element as? JsonArray ?: return@mapNotNull null
+            if (s.size < 6) return@mapNotNull null
+            val key = SeriesKey(state, s.text(0), s.text(1), s.text(2), s.text(3), s.text(4))
+            val values = (s[5] as? JsonArray)?.map { (it as? JsonPrimitive)?.doubleOrNull } ?: return@mapNotNull null
+            key to values
+        }.toMap()
+        return WeeklyHistory(root.string("generated"), weeks, series)
     }
 
     private fun parseRoot(text: String, supported: Int = SUPPORTED_VERSION): JsonObject {

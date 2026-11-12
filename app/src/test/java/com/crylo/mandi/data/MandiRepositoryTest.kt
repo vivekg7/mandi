@@ -1,5 +1,6 @@
 package com.crylo.mandi.data
 
+import com.crylo.mandi.core.SeriesKey
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -88,6 +89,27 @@ class MandiRepositoryTest {
         assertTrue(runCatching { repository.commodityList("g1") }.exceptionOrNull() is IOException)
         assertTrue(runCatching { repository.commodity("onion", "g1") }.exceptionOrNull() is IOException)
         assertEquals("Goa", repository.state("goa", "g1").value.name)
+    }
+
+    private val key = SeriesKey("Goa", "North Goa", "Mapusa", "Onion", "Red", "FAQ")
+    private val weekly = """{"v":1,"state":"Goa","generated":"g1","weeks":["2026-11-09"],"series":[["North Goa","Mapusa","Onion","Red","FAQ",[2100]]]}"""
+
+    @Test
+    fun weeklyIsCachedLikeHistory() = runBlocking {
+        var downloads = 0
+        val files = mapOf("base/weekly/goa/north-goa.json" to weekly)
+        val repository = MandiRepository(folder.root, "base") { url -> downloads++; files.getValue(url) }
+        assertEquals(listOf(2100.0), repository.weekly(key, "g1").value.valuesFor(key))
+        repository.weekly(key, "g1")
+        // Same stamp: memory, then disk, without another download.
+        MandiRepository(folder.root, "base") { throw AssertionError("downloaded $it") }.weekly(key, "g1")
+        assertEquals(1, downloads)
+    }
+
+    /** Data published before weekly files existed has none: a 404, which the caller ignores. */
+    @Test(expected = IOException::class)
+    fun aMissingWeeklyFileThrows(): Unit = runBlocking {
+        MandiRepository(folder.root, "base") { throw IOException("HTTP 404 for $it") }.weekly(key, "g1")
     }
 
     @Test(expected = IOException::class)

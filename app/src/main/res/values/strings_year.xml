@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A year of weekly prices, on the detail screen's trend card. -->
+<resources>
+    <!-- The two choices of the switch above the trend chart. -->
+    <string name="year_show_days">30 days</string>
+    <string name="year_show_year">1 year</string>
+    <!-- The trend card's title while it shows the weekly chart. -->
+    <string name="year_title">Last year, weekly average</string>
+    <!-- The week picked on the chart, by its Monday, then its price: "Week of 3 Nov 2025 · ₹2,450/qtl". -->
+    <string name="year_selected">Week of %1$s · %2$s</string>
+    <!-- Read by TalkBack for the weekly chart: first week's price and its Monday, last
+         week's price and its Monday, low, high. year_reported_of follows it. -->
+    <string name="year_chart_description">Weekly price chart. %1$s in the week of %2$s, %3$s in the week of %4$s. Low %5$s, high %6$s per quintal.</string>
+    <!-- The quantity is the number of weeks in the chart (%2$s), which the noun follows. -->
+    <plurals name="year_reported_of">
+        <item quantity="one">Reported in %1$s of %2$s week</item>
+        <item quantity="other">Reported in %1$s of %2$s weeks</item>
+    </plurals>
+    <string name="year_note">Each point is the average modal price of one week, Monday to Sunday.</string>
+    <string name="year_gap_note">Dashed line: no report in those weeks</string>
+    <!-- Above the average price in the same week a year earlier. -->
+    <string name="last_year_title">Same time last year</string>
+    <!-- Under that price; the date is the week's Monday, with its year. -->
+    <string name="last_year_week">Average for the week of %1$s</string>
+</resources>

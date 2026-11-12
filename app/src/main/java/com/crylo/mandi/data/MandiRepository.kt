@@ -4,8 +4,11 @@ import com.crylo.mandi.core.CommodityData
 import com.crylo.mandi.core.CommodityList
 import com.crylo.mandi.core.MandiIndex
 import com.crylo.mandi.core.MandiJson
+import com.crylo.mandi.core.SeriesKey
 import com.crylo.mandi.core.StateData
 import com.crylo.mandi.core.StateHistory
+import com.crylo.mandi.core.Weekly
+import com.crylo.mandi.core.WeeklyHistory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -33,6 +36,7 @@ class MandiRepository(
     private val histories = mutableMapOf<String, StateHistory>()
     private val commodityLists = mutableMapOf<String, CommodityList>()
     private val commodities = mutableMapOf<String, CommodityData>()
+    private val weeklies = mutableMapOf<String, WeeklyHistory>()
 
     /** Always tries the network: the index is what tells us whether anything changed. */
     suspend fun index(): Loaded<MandiIndex> = load("index.json", MandiJson::parseIndex)
@@ -67,6 +71,16 @@ class MandiRepository(
     /** One commodity's rows from every state, checked against the commodity list's stamp. */
     suspend fun commodity(slug: String, generated: String?): Loaded<CommodityData> =
         cachedOrLoad(commodities, "commodities/$slug.json", slug, generated, { it.generated }, MandiJson::parseCommodity)
+
+    /**
+     * The weekly prices of [key]'s district, cached like history. Only the detail screen asks for
+     * it. Throws when the file is missing, which is normal: the data branch had no weekly files
+     * before they were added, and a district that hasn't reported since has none yet.
+     */
+    suspend fun weekly(key: SeriesKey, generated: String?): Loaded<WeeklyHistory> {
+        val path = Weekly.path(key)
+        return cachedOrLoad(weeklies, path, path, generated, { it.generated }, MandiJson::parseWeekly)
+    }
 
     private suspend fun <T> cachedOrLoad(
         memory: MutableMap<String, T>,

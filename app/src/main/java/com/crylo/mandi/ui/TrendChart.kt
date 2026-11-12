@@ -3,20 +3,26 @@ package com.crylo.mandi.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -37,87 +43,176 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import com.crylo.mandi.R
 import com.crylo.mandi.core.Money
+import com.crylo.mandi.core.PriceRow
 import com.crylo.mandi.core.PriceScale
-import com.crylo.mandi.core.SeriesKey
 import com.crylo.mandi.core.TrendSummary
+import com.crylo.mandi.core.WeekPrice
+import com.crylo.mandi.core.Weekly
+import java.time.LocalDate
 
 /**
- * The detail screen's 30-day trend: the price of the selected day (the latest by
- * default), a chart with a rupee scale that can be tapped or dragged, and the dates and
- * the range under it.
+ * The detail screen's trend: the price of the selected day or week (the latest by default),
+ * a chart with a rupee scale that can be tapped or dragged, and the dates and the range under
+ * it. Once the district's weekly file has loaded and holds enough weeks ([Weekly.showsYear]),
+ * a switch offers a year of weekly averages beside the 30 days; and when it has the same week
+ * a year ago, the card ends with that price.
  */
 @Composable
-internal fun TrendCard(vm: MandiViewModel, key: SeriesKey) {
-    val values = vm.historyFor(key)
-    val days = vm.historyDays(key)
-    val summary = TrendSummary.of(values)
+internal fun TrendCard(vm: MandiViewModel, row: PriceRow) {
+    val key = row.key
+    val weekly = vm.weeklyFor(key)
+    val weeklyValues = weekly?.valuesFor(key).orEmpty()
+    val canShowYear = Weekly.showsYear(weeklyValues)
+    var yearPicked by rememberSaveable(key) { mutableStateOf(false) }
+    val showYear = yearPicked && canShowYear && weekly != null
+    val lastYear = weekly?.let { Weekly.lastYear(it, key, row.arrival) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
-            Text(stringResource(R.string.trend_title), style = MaterialTheme.typography.labelLarge)
-            Spacer(Modifier.height(8.dp))
-            if (summary == null) {
-                Text(
-                    stringResource(R.string.trend_not_enough),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                return@Column
+            Text(
+                stringResource(if (showYear) R.string.year_title else R.string.trend_title),
+                style = MaterialTheme.typography.labelLarge,
+            )
+            if (canShowYear) {
+                // A FlowRow, so at a large text size the second chip wraps instead of being cut.
+                FlowRow(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(
+                        selected = !showYear,
+                        onClick = { yearPicked = false },
+                        label = { Text(stringResource(R.string.year_show_days)) },
+                    )
+                    FilterChip(
+                        selected = showYear,
+                        onClick = { yearPicked = true },
+                        label = { Text(stringResource(R.string.year_show_year)) },
+                    )
+                }
             }
-            fun day(index: Int) = days.getOrNull(index)?.let(::formatDay).orEmpty()
-            fun price(value: Double) = Money.quintal(value)
-
-            var selected by remember(values) { mutableIntStateOf(summary.lastIndex) }
-            // Above the chart rather than beside the marker, where the finger would hide it.
-            Text(
-                stringResource(
-                    R.string.trend_selected,
-                    day(selected),
-                    stringResource(R.string.per_quintal, price(values[selected] ?: summary.last)),
-                ),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
             Spacer(Modifier.height(8.dp))
-            val reportedText = pluralStringResource(R.plurals.trend_reported_of, days.size, summary.reported.toString(), days.size.toString())
-            val description = stringResource(
-                R.string.trend_chart_description,
-                price(summary.first), day(summary.firstIndex),
-                price(summary.last), day(summary.lastIndex),
-                price(summary.low), price(summary.high),
-            ) + " " + reportedText
-            TrendChart(
-                values,
-                summary,
-                selected,
-                onSelect = { selected = it },
-                description = description,
-                startLabel = day(summary.firstIndex),
-                endLabel = day(summary.lastIndex),
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                stringResource(R.string.trend_range, price(summary.low), price(summary.high)),
-                style = MaterialTheme.typography.bodySmall,
-            )
-            Text(
-                reportedText,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            if (summary.hasGaps) {
-                Text(
-                    stringResource(R.string.trend_gap_note),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            if (showYear && weekly != null) {
+                TrendBody(weeklyValues, weekly.weeks, TrendLabels.Weeks)
+            } else {
+                TrendBody(vm.historyFor(key), vm.historyDays(key), TrendLabels.Days)
             }
+            lastYear?.let { LastYear(it) }
         }
     }
 }
 
+/** The strings and date format that differ between the daily and the weekly chart. */
+private enum class TrendLabels(
+    val selected: Int,
+    val description: Int,
+    val reportedOf: Int,
+    val gapNote: Int,
+    val note: Int?,
+    val date: (LocalDate) -> String,
+) {
+    Days(
+        R.string.trend_selected,
+        R.string.trend_chart_description,
+        R.plurals.trend_reported_of,
+        R.string.trend_gap_note,
+        null,
+        ::formatDay,
+    ),
+
+    // Weeks by their Monday, with the year, since the chart spans one.
+    Weeks(
+        R.string.year_selected,
+        R.string.year_chart_description,
+        R.plurals.year_reported_of,
+        R.string.year_gap_note,
+        R.string.year_note,
+        ::formatDayYear,
+    ),
+}
+
+@Composable
+private fun TrendBody(values: List<Double?>, dates: List<LocalDate>, labels: TrendLabels) {
+    val summary = TrendSummary.of(values)
+    if (summary == null) {
+        Text(
+            stringResource(R.string.trend_not_enough),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        return
+    }
+    fun date(index: Int) = dates.getOrNull(index)?.let(labels.date).orEmpty()
+    fun price(value: Double) = Money.quintal(value)
+
+    var selected by remember(values) { mutableIntStateOf(summary.lastIndex) }
+    // Above the chart rather than beside the marker, where the finger would hide it.
+    Text(
+        stringResource(
+            labels.selected,
+            date(selected),
+            stringResource(R.string.per_quintal, price(values[selected] ?: summary.last)),
+        ),
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.SemiBold,
+    )
+    Spacer(Modifier.height(8.dp))
+    val reportedText = pluralStringResource(labels.reportedOf, dates.size, summary.reported.toString(), dates.size.toString())
+    val description = stringResource(
+        labels.description,
+        price(summary.first), date(summary.firstIndex),
+        price(summary.last), date(summary.lastIndex),
+        price(summary.low), price(summary.high),
+    ) + " " + reportedText
+    TrendChart(
+        values,
+        summary,
+        selected,
+        onSelect = { selected = it },
+        description = description,
+        startLabel = date(summary.firstIndex),
+        endLabel = date(summary.lastIndex),
+    )
+    Spacer(Modifier.height(8.dp))
+    Text(
+        stringResource(R.string.trend_range, price(summary.low), price(summary.high)),
+        style = MaterialTheme.typography.bodySmall,
+    )
+    Text(
+        reportedText,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    val notes = listOfNotNull(labels.note, labels.gapNote.takeIf { summary.hasGaps })
+    notes.forEach {
+        Text(
+            stringResource(it),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
 /**
- * Modal price with a rupee scale on the left and a dot on every reported day. Days with
- * no report are bridged with a dashed line, so the trend reads through a holiday or a
+ * "Same time last year": the label above the price and the week under it, always stacked.
+ * Beside each other, as the detail facts are at normal size, the long label in most of the
+ * languages would leave the price a narrow column; stacked, it reads the same at any text size.
+ */
+@Composable
+private fun LastYear(price: WeekPrice) {
+    HorizontalDivider(Modifier.padding(vertical = 12.dp))
+    Text(stringResource(R.string.last_year_title), style = MaterialTheme.typography.labelLarge)
+    Text(
+        stringResource(R.string.per_quintal, Money.quintal(price.price)),
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.SemiBold,
+    )
+    Text(
+        stringResource(R.string.last_year_week, formatDayYear(price.week)),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+/**
+ * Modal price with a rupee scale on the left and a dot on every reported day (or week).
+ * Days with no report are bridged with a dashed line, so the trend reads through a holiday or a
  * missed report but nobody mistakes the bridge for prices. A tap or a horizontal drag
  * selects the nearest reported day; a vertical drag is left to the list, so the screen
  * still scrolls over the chart. [startLabel] and [endLabel] go under the plot's ends,
@@ -205,7 +300,11 @@ private fun TrendChart(
                     pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx())),
                 ),
             )
-            points.forEach { (_, p) -> drawCircle(line, radius = 3.dp.toPx(), center = p) }
+            // A year of weeks puts the points twice as close as 30 days do, and full-size dots
+            // would run together into a thick line; so they shrink to a third of the spacing.
+            val spacing = (right - plotLeft) / (summary.lastIndex - summary.firstIndex)
+            val dot = minOf(3.dp.toPx(), spacing / 3f)
+            points.forEach { (_, p) -> drawCircle(line, radius = dot, center = p) }
 
             val chosen = values.getOrNull(selected)
             if (chosen != null) {
