@@ -5,8 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,7 +56,8 @@ private fun LanguageDialog(onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.language_title)) },
         text = {
-            Column(Modifier.selectableGroup()) {
+            // Ten languages don't fit a phone screen at large text sizes; the last ones were cut off.
+            Column(Modifier.selectableGroup().verticalScroll(rememberScrollState())) {
                 choices.forEach { (tag, name) ->
                     Row(
                         Modifier

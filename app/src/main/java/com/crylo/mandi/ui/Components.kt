@@ -4,15 +4,19 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -148,39 +152,55 @@ fun ChangeText(change: PriceChange?, modifier: Modifier = Modifier) {
 @Composable
 fun PriceRowItem(row: PriceRow, showPlace: Boolean, onClick: () -> Unit) {
     val key = row.key
+    // The whole row in the headline slot, so PriceBeside can move the price under the details.
     ListItem(
         modifier = Modifier.clickable(onClick = onClick),
-        headlineContent = { Text(commodityLabel(key.commodity, key.stateSlug), fontWeight = FontWeight.Medium) },
-        supportingContent = {
-            Column {
-                val variety = listOf(key.variety, key.grade).filter { it.isNotBlank() }.joinToString(" · ")
-                if (variety.isNotEmpty()) Text(variety, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (showPlace) {
-                    Text(
-                        stringResource(R.string.place_line, key.market, key.district, key.state),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                ArrivalText(row.arrival)
-            }
-        },
-        trailingContent = {
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    stringResource(R.string.per_quintal, Money.quintal(row.modal)),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                Text(
-                    stringResource(R.string.per_kg, Money.kg(row.modal)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                ChangeText(row.change)
-            }
+        headlineContent = {
+            PriceBeside(
+                details = {
+                    Text(commodityLabel(key.commodity, key.stateSlug), fontWeight = FontWeight.Medium)
+                    SupportingText {
+                        val variety = listOf(key.variety, key.grade).filter { it.isNotBlank() }.joinToString(" · ")
+                        if (variety.isNotEmpty()) Text(variety, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (showPlace) {
+                            Text(
+                                stringResource(R.string.place_line, key.market, key.district, key.state),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        ArrivalText(row.arrival)
+                    }
+                },
+                price = { RowPrice(row, it) },
+            )
         },
     )
+}
+
+@Composable
+private fun RowPrice(row: PriceRow, alignment: Alignment.Horizontal) {
+    Column(horizontalAlignment = alignment) {
+        Text(
+            stringResource(R.string.per_quintal, Money.quintal(row.modal)),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Text(
+            stringResource(R.string.per_kg, Money.kg(row.modal)),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        ChangeText(row.change)
+    }
+}
+
+/** A list item's supporting style, for rows that put everything in the headline slot. */
+@Composable
+fun SupportingText(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant) {
+        ProvideTextStyle(MaterialTheme.typography.bodyMedium) { Column { content() } }
+    }
 }
 
 @Composable

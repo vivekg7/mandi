@@ -118,29 +118,34 @@ private fun AreaCommodityRow(item: AreaCommodity, stateSlug: String, onClick: ()
     ListItem(
         modifier = Modifier.clickable(onClick = onClick),
         headlineContent = {
-            Text(commodityLabel(item.commodity, stateSlug), fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        },
-        supportingContent = {
-            Column {
-                Text(pluralStringResource(R.plurals.market_count, item.markets, item.markets.toString()))
-                ArrivalText(item.latest)
-            }
-        },
-        trailingContent = {
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    priceRange(item, perKg = false),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                Text(
-                    priceRange(item, perKg = true),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            PriceBeside(
+                details = {
+                    Text(commodityLabel(item.commodity, stateSlug), fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    SupportingText {
+                        Text(pluralStringResource(R.plurals.market_count, item.markets, item.markets.toString()))
+                        ArrivalText(item.latest)
+                    }
+                },
+                price = { AreaPrice(item, it) },
+            )
         },
     )
+}
+
+@Composable
+private fun AreaPrice(item: AreaCommodity, alignment: Alignment.Horizontal) {
+    Column(horizontalAlignment = alignment) {
+        Text(
+            priceRange(item, perKg = false),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Text(
+            priceRange(item, perKg = true),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 }
 
 /** "₹1,800 – ₹2,400/qtl", or a single price when every market agrees. */

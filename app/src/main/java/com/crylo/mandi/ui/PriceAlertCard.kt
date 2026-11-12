@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
@@ -87,6 +89,7 @@ fun PriceAlertCard(row: PriceRow) {
         PriceCheckWorker.sync(context)
     }
 
+    val large = largeText()
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -109,10 +112,10 @@ fun PriceAlertCard(row: PriceRow) {
                         Text(levelsText(current), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
                     }
                 }
-                TextButton(onClick = { editing = true }) {
-                    Text(stringResource(if (current == null) R.string.alert_set else R.string.alert_change))
-                }
+                if (!large) EditButton(current != null) { editing = true }
             }
+            // At large text sizes the button beside the text squeezed it to a word a line.
+            if (large) EditButton(alert != null, Modifier.align(Alignment.End)) { editing = true }
             if (alert != null && !notificationsOn && !asking) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -147,6 +150,13 @@ fun PriceAlertCard(row: PriceRow) {
 }
 
 @Composable
+private fun EditButton(set: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    TextButton(onClick = onClick, modifier = modifier) {
+        Text(stringResource(if (set) R.string.alert_change else R.string.alert_set))
+    }
+}
+
+@Composable
 private fun levelsText(alert: PriceAlert): String = listOfNotNull(
     alert.above?.let { stringResource(R.string.alert_above, Money.quintal(it.toDouble())) },
     alert.below?.let { stringResource(R.string.alert_below, Money.quintal(it.toDouble())) },
@@ -173,7 +183,8 @@ private fun PriceAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.alert_dialog_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // Scrolls: at large text sizes the two fields and their help don't fit on one screen.
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.alert_dialog_text, latest, formatDay(row.arrival)))
                 LevelField(
                     value = above,

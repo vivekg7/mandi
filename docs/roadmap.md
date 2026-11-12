@@ -30,7 +30,7 @@ work as well as app work.
 | 13  | Useful first launch (home district)          | UI/UX    | P1       | M    | Done                                    |
 | 14  | Filter and group a market's commodities      | UI/UX    | P1       | S    | Done                                    |
 | 15  | Readable trend chart                         | UI/UX    | P1       | S    | Done                                    |
-| 16  | Large-text pass                              | UI/UX    | P2       | S    | Planned                                 |
+| 16  | Large-text pass                              | UI/UX    | P2       | S    | Done                                    |
 | 17  | Voice search                                 | UI/UX    | P2       | S    | Done                                    |
 | 18  | Per-commodity files so search downloads less | Data     | P3       | L    | Planned                                 |
 | 19  | Publish on F-Droid                           | Reach    | P2       | S    | Planned                                 |
@@ -127,7 +127,11 @@ barrier.
     inspected. Add a few price labels and tap or drag to see one day's price.
 16. **Large-text pass.** Many users are older and run large system fonts. Check
     every screen at 150–200% font scale, especially the price column in search
-    results.
+    results. _Done:_ checked at 200%. Price rows now put the price under the
+    details when it would take more than 45% of the row, which also fixes
+    Tamil's long unit at normal size; the detail facts, alert card and
+    language list were fixed too. The widget hasn't been checked at large
+    sizes.
 17. **Voice search.** Add a mic button that starts the system speech recogniser
     (`RecognizerIntent`) in the app's language. The recogniser runs in its own
     process, so the app needs no microphone permission.

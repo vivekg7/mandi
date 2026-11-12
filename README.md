@@ -316,6 +316,14 @@ release.
   come before those without one, and the header shows the oldest file's update
   time, so it never claims a fresher price than the stalest row. Rows show the
   arrival date, never "today": nothing redraws the widget at midnight.
+- **The price moves under the details when it doesn't fit beside them.** At a
+  large system text size (many users are older and raise it), or in a language
+  that spells out quintal (Tamil's `/குவிண்டால்`), a price column beside the
+  details squeezed the commodity and market to a few letters. Price rows
+  measure the price (`PriceBeside` in `ui/LargeText.kt`) and stack it when it
+  would take more than 45% of the row, which a font-size threshold alone would
+  miss for the long units. Label-and-value layouts (the detail screen's facts,
+  the alert card) stack from 150% text size.
 - **Strings are split by area** (`values/strings_<area>.xml`), each with a copy
   per language in `values-<lang>/`. Lint's `MissingTranslation` is an error, so a
   new string without every translation fails `lintRelease`.

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -175,19 +176,20 @@ private fun FavouriteCard(vm: MandiViewModel, key: SeriesKey) {
         onClick = { vm.navigate(Screen.Detail(key)) },
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
     ) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
+        PriceBeside(
+            modifier = Modifier.padding(16.dp),
+            details = {
                 Text(
                     commodityLabel(key.commodity, key.stateSlug),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     stringResource(R.string.market_line, key.market, key.district),
                     style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 val variety = listOf(key.variety, key.grade).filter { it.isNotBlank() }.joinToString(" · ")
@@ -201,39 +203,56 @@ private fun FavouriteCard(vm: MandiViewModel, key: SeriesKey) {
                     )
                 }
                 if (row != null) ArrivalText(row.arrival, Modifier.padding(top = 4.dp))
-            }
-            if (row == null) {
-                val loading = key.stateSlug in vm.loadingStates || vm.refreshing
-                Text(
-                    stringResource(if (loading) R.string.loading else R.string.no_recent_report),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.End,
-                    modifier = Modifier.width(120.dp),
-                )
-            } else {
-                Sparkline(
-                    vm.historyFor(key),
-                    modifier = Modifier.size(width = 64.dp, height = 32.dp),
-                    description = stringResource(R.string.trend_description),
-                )
-                HSpace(12)
-                Column(horizontalAlignment = Alignment.End) {
+            },
+            price = { alignment ->
+                val under = alignment == Alignment.Start
+                if (row == null) {
+                    val loading = key.stateSlug in vm.loadingStates || vm.refreshing
                     Text(
-                        stringResource(R.string.per_quintal, Money.quintal(row.modal)),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text(
-                        stringResource(R.string.per_kg, Money.kg(row.modal)),
+                        stringResource(if (loading) R.string.loading else R.string.no_recent_report),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = if (under) TextAlign.Start else TextAlign.End,
+                        modifier = Modifier.widthIn(max = 120.dp),
                     )
-                    ChangeText(row.change)
+                } else {
+                    // Beside the details the sparkline leads; under them the price does.
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (!under) {
+                            FavouriteSparkline(vm, key)
+                            HSpace(12)
+                        }
+                        Column(horizontalAlignment = alignment) {
+                            Text(
+                                stringResource(R.string.per_quintal, Money.quintal(row.modal)),
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                stringResource(R.string.per_kg, Money.kg(row.modal)),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            ChangeText(row.change)
+                        }
+                        if (under) {
+                            HSpace(24)
+                            FavouriteSparkline(vm, key)
+                        }
+                    }
                 }
-            }
-        }
+            },
+        )
     }
+}
+
+@Composable
+private fun FavouriteSparkline(vm: MandiViewModel, key: SeriesKey) {
+    Sparkline(
+        vm.historyFor(key),
+        modifier = Modifier.size(width = 64.dp, height = 32.dp),
+        description = stringResource(R.string.trend_description),
+    )
 }
 
 private const val SOURCE_URL =
@@ -598,8 +617,17 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
 @Composable
 private fun Fact(label: String, value: String) {
     if (value.isBlank()) return
-    Row {
-        Text(label, Modifier.width(96.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value)
+    if (largeText()) {
+        // A fixed label column can't hold "District" at large sizes, and the value ran into it.
+        Column(Modifier.padding(bottom = 4.dp)) {
+            Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+            Text(value)
+        }
+    } else {
+        Row {
+            // At least 96dp so values line up; wider when a translated label needs it, with a gap.
+            Text(label, Modifier.widthIn(min = 96.dp).padding(end = 12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(value)
+        }
     }
 }
