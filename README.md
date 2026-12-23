@@ -241,6 +241,9 @@ Indian IP, so run it on the pipeline host, and check its counts before pushing.
 It only fills weeks that are empty, and only for series the published files
 already have, so rerunning it is harmless.
 
+Upstream's typing errors come along with the rest. The next pipeline run leaves out
+the prices that can't be right (docs/data-format.md, `weekly/`).
+
 Upstream renamed most markets during 2026, and some districts and commodities
 with them, so the script also matches former names: "Hosur(Uzhavar Sandhai ) APMC"
 is today's "Hosur(Uzhavar Sandhai )". It ignores the district, and "APMC",

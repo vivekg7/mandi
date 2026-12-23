@@ -512,5 +512,83 @@ class WeeklyTest(unittest.TestCase):
         )
 
 
+class ImplausibleWeeksTest(unittest.TestCase):
+    """Twenty weeks of one commodity in ten markets, each around 4,000."""
+
+    WEEKS = tuple(
+        (dt.date(2026, 1, 5) + dt.timedelta(weeks=i)).isoformat() for i in range(20)
+    )
+
+    def weekly(self, markets=10, price=4000):
+        return {
+            "Goa": {
+                self.key(i): dict.fromkeys(self.WEEKS, price) for i in range(markets)
+            }
+        }
+
+    def key(self, i):
+        return ("District", f"Market {i}", "Mango", "Other", "FAQ")
+
+    def check(self, weekly, dropped):
+        result, count = fm.drop_implausible_weeks(weekly)
+        self.assertEqual(count, dropped)
+        return result["Goa"]
+
+    def test_typing_errors_are_dropped_in_both_directions(self):
+        weekly = self.weekly()
+        weekly["Goa"][self.key(0)][self.WEEKS[3]] = 400000
+        weekly["Goa"][self.key(1)][self.WEEKS[3]] = 40
+        result = self.check(weekly, 2)
+        self.assertNotIn(self.WEEKS[3], result[self.key(0)])
+        self.assertNotIn(self.WEEKS[3], result[self.key(1)])
+        self.assertEqual(len(result[self.key(0)]), 19)
+
+    def test_an_off_season_rise_everywhere_is_kept(self):
+        weekly = self.weekly()
+        for points in weekly["Goa"].values():
+            for week in self.WEEKS[-4:]:
+                points[week] = 80000
+        self.check(weekly, 0)
+
+    def test_an_off_season_rise_steeper_than_elsewhere_is_kept(self):
+        # 40 to 800 rupees a kg here, while the others only reach 100.
+        weekly = self.weekly()
+        for i, points in enumerate(weekly["Goa"].values()):
+            for week in self.WEEKS[-4:]:
+                points[week] = 80000 if i == 0 else 10000
+        self.check(weekly, 0)
+
+    def test_a_market_quoting_per_bunch_is_kept(self):
+        weekly = self.weekly()
+        weekly["Goa"][self.key(0)] = dict.fromkeys(self.WEEKS, 8)
+        self.check(weekly, 0)
+
+    def test_too_few_markets_or_weeks_to_judge(self):
+        weekly = self.weekly(markets=4)
+        weekly["Goa"][self.key(0)][self.WEEKS[3]] = 400000
+        self.check(weekly, 0)
+        weekly = self.weekly()
+        short = dict.fromkeys(self.WEEKS[:7], 4000)
+        short[self.WEEKS[3]] = 400000
+        weekly["Goa"][self.key(0)] = short
+        self.check(weekly, 0)
+
+    def test_zero_is_always_dropped_and_an_empty_series_goes(self):
+        weekly = self.weekly(markets=1)
+        weekly["Goa"][self.key(1)] = {self.WEEKS[0]: 0}
+        self.assertNotIn(self.key(1), self.check(weekly, 1))
+
+    def test_a_second_run_changes_nothing(self):
+        # 300 only looks wrong once the zeros no longer pull the median down.
+        weekly = self.weekly()
+        points = weekly["Goa"][self.key(0)]
+        for week in self.WEEKS[:12]:
+            points[week] = 0
+        points[self.WEEKS[12]] = 300
+        once, dropped = fm.drop_implausible_weeks(weekly)
+        self.assertEqual(dropped, 13)
+        self.assertEqual(fm.drop_implausible_weeks(once), (once, 0))
+
+
 if __name__ == "__main__":
     unittest.main()

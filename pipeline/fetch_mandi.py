@@ -40,6 +40,7 @@ import json
 import math
 import os
 import re
+import statistics
 import sys
 import time
 import urllib.error
@@ -513,6 +514,11 @@ def write_outputs(out: Path, files: dict[str, dict]) -> None:
 WEEKLY_WEEKS = 60
 WEEKLY_FORMAT_VERSION = 1
 
+# See drop_implausible_weeks.
+IMPLAUSIBLE_FACTOR = 10
+MIN_WEEKS_TO_JUDGE = 8
+MIN_MARKETS_TO_JUDGE = 5
+
 
 def week_start(day: str) -> str:
     """The Monday of the week ``day`` falls in."""
@@ -601,6 +607,86 @@ def roll_up_weekly(
     return result
 
 
+def drop_implausible_weeks(
+    weekly: dict[str, dict[tuple, dict[str, int]]],
+) -> tuple[dict[str, dict[tuple, dict[str, int]]], int]:
+    """``weekly`` without prices that must be typing errors, and how many went.
+
+    Some markets report a price with extra or missing digits (apples at 10 lakh
+    rupees a quintal). One such week flattens a year's chart. But a real price can
+    also rise many times over out of season, so distance from a series' own usual
+    price proves nothing by itself. A week is dropped only if it is at least
+    IMPLAUSIBLE_FACTOR above both of these, or that far below both:
+
+    * the series' own median. This keeps markets that quote per bunch or per
+      piece, which are always far below the others.
+    * the median of what all markets got for that commodity from the week before
+      to the week after. This keeps seasonal prices, which rise everywhere.
+
+    With too few weeks or markets to tell, the price is kept. Zero is the
+    exception: an average that rounds to it is never a price.
+
+    Dropping errors moves the medians, which can expose more of them, so this
+    repeats until nothing goes. Otherwise each run would drop a few more.
+    """
+    total = 0
+    while True:
+        weekly, dropped = _drop_implausible_once(weekly)
+        if not dropped:
+            return weekly, total
+        total += dropped
+
+
+def _drop_implausible_once(
+    weekly: dict[str, dict[tuple, dict[str, int]]],
+) -> tuple[dict[str, dict[tuple, dict[str, int]]], int]:
+    # {(commodity, monday): {(state, series key): price}}
+    reports: dict[tuple[str, str], dict[tuple, int]] = {}
+    for name, series in weekly.items():
+        for key, points in series.items():
+            for monday, price in points.items():
+                reports.setdefault((key[2], monday), {})[(name, key)] = price
+
+    def usual_elsewhere(commodity: str, monday: str) -> float | None:
+        date = dt.date.fromisoformat(monday)
+        prices: dict[tuple, list[int]] = {}
+        for days in (-7, 0, 7):
+            near = (date + dt.timedelta(days=days)).isoformat()
+            for who, price in reports.get((commodity, near), {}).items():
+                prices.setdefault(who, []).append(price)
+        markets = {(name, key[0], key[1]) for name, key in prices}
+        if len(markets) < MIN_MARKETS_TO_JUDGE:
+            return None
+        # A median per series first, so each counts once however often it reported.
+        return statistics.median(statistics.median(p) for p in prices.values())
+
+    dropped = 0
+    result: dict[str, dict[tuple, dict[str, int]]] = {}
+    for name, series in weekly.items():
+        for key, points in series.items():
+            own = statistics.median(points.values())
+            kept = {}
+            for monday, price in points.items():
+                bad = price <= 0
+                if not bad and len(points) >= MIN_WEEKS_TO_JUDGE:
+                    high = price >= own * IMPLAUSIBLE_FACTOR
+                    low = price * IMPLAUSIBLE_FACTOR <= own
+                    if high or low:
+                        others = usual_elsewhere(key[2], monday)
+                        bad = others is not None and (
+                            price >= others * IMPLAUSIBLE_FACTOR
+                            if high
+                            else price * IMPLAUSIBLE_FACTOR <= others
+                        )
+                if bad:
+                    dropped += 1
+                else:
+                    kept[monday] = price
+            if kept:
+                result.setdefault(name, {})[key] = kept
+    return result, dropped
+
+
 def build_weekly(
     weekly: dict[str, dict[tuple, dict[str, int]]], generated: str
 ) -> dict[str, dict]:
@@ -652,7 +738,9 @@ def run(out: Path, records: list[dict], now: dt.datetime) -> dict[str, dict]:
     states = merge(load_previous(out), rows, now.astimezone(IST).date())
     generated = now.astimezone(dt.UTC).isoformat(timespec="seconds")
     files = build_outputs(states, generated)
-    files.update(build_weekly(roll_up_weekly(previous_weekly, states), generated))
+    weekly, dropped = drop_implausible_weeks(roll_up_weekly(previous_weekly, states))
+    print(f"dropped {dropped} implausible weekly prices", file=sys.stderr)
+    files.update(build_weekly(weekly, generated))
     write_outputs(out, files)
     remove_stale_weekly(out, files)
     return files

@@ -299,6 +299,20 @@ persist on their own:
   its state and history files are deleted, but its weekly files stay, frozen,
   until nothing in them is inside the 60 weeks.
 
+**Prices that can't be right are left out.** Some markets mistype a price (Mapusa
+reported apples at ₹1,64,286 to ₹10,00,000 a quintal for seven weeks), and one such week
+flattens a year's chart. Distance from the usual price isn't proof, though: out of
+season a crop can really cost 20 times as much. So on every run
+`drop_implausible_weeks` leaves out a week only if its price is at least 10 times
+above both the series' own median and what all markets got for that commodity
+around that week, or that far below both. Markets that quote per bunch pass,
+since they are always low, and so do seasonal rises, which show in other markets
+too. It doesn't judge a series with fewer than 8 weeks or a commodity reported by fewer
+than 5 markets. An average that rounds to zero always goes. On the files of 23 December
+2026 this left out 766 of 929,000 values, and no mango price among them. Errors smaller
+than 10 times still get through. `states/` and `history/` are not filtered: they show what
+the market reported.
+
 **Where the past year came from.** The one-year switch needs 8 reported weeks and
 "Same time last year" needs a year, so the weeks from 3 November 2025 were
 backfilled from data.gov.in's historical resource with
