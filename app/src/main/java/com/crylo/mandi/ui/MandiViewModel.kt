@@ -151,7 +151,11 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         viewModelScope.launch {
-            // Show the saved copy straight away, then refresh over it.
+            // Show the saved copy straight away, then refresh over it. The prices go in as well as
+            // the index: the refresh asks the network for the index before it reads any state, and
+            // on a connection that is up but passes nothing that wait can last over a minute.
+            // They go in first, so the home screen never shows an index with no prices under it.
+            homeSlugs().forEach { showSaved(it) }
             repository.cachedIndex()?.let { index = it }
             refresh()
         }
@@ -210,8 +214,7 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
                 if (!loaded.offline && commodityList == null) commodityListAsked = false
                 // States already opened, every state that holds a favourite, and the home
                 // state, whose markets the home screen summarises.
-                val slugs = (states.keys + histories.keys + favourites.map { it.stateSlug } + listOfNotNull(homeArea?.stateSlug))
-                    .toSet()
+                val slugs = states.keys + histories.keys + homeSlugs()
                 slugs.map { slug ->
                     async {
                         loadState(slug)
@@ -236,10 +239,25 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun generatedFor(slug: String): String? = index?.generated?.takeIf { index?.states?.any { it.slug == slug } == true }
 
+    /** The states the home screen shows prices from: those with a favourite, and the home area's. */
+    private fun homeSlugs(): Set<String> = (favourites.map { it.stateSlug } + listOfNotNull(homeArea?.stateSlug)).toSet()
+
+    /** Puts a state's saved prices on screen, however old, unless something is there already. */
+    private suspend fun showSaved(slug: String) {
+        if (slug !in states) {
+            // Looked at again after reading: a download may have finished meanwhile.
+            repository.cachedState(slug)?.let { if (slug !in states) states[slug] = it }
+        }
+        if (slug !in histories && favourites.any { it.stateSlug == slug }) {
+            repository.cachedHistory(slug)?.let { if (slug !in histories) histories[slug] = it }
+        }
+    }
+
     private suspend fun loadState(slug: String) {
         if (slug in loadingStates) return
         loadingStates.add(slug)
         try {
+            showSaved(slug)
             val loaded = repository.state(slug, generatedFor(slug))
             states[slug] = loaded.value
             if (loaded.offline) offline = true

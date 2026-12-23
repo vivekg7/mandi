@@ -61,6 +61,16 @@ class MandiRepositoryTest {
         assertEquals(1, downloads)
     }
 
+    @Test
+    fun cachedHistoryNeverDownloads() = runBlocking {
+        val history = """{"v":1,"state":"Goa","generated":"g1","days":["2026-11-10"],"series":[["North Goa","Mapusa","Onion","Red","FAQ",[2100]]]}"""
+        val offline = MandiRepository(folder.root, "base") { throw AssertionError("downloaded $it") }
+        assertNull(offline.cachedHistory("goa"))
+
+        MandiRepository(folder.root, "base") { history }.history("goa", "g1")
+        assertEquals("g1", offline.cachedHistory("goa")?.generated)
+    }
+
     private val list = """{"v":1,"generated":"g1","commodities":[["Onion","onion"]]}"""
     private val onion = """{"v":1,"generated":"g1","rows":[["Goa","North Goa","Mapusa","Onion","Red","FAQ","2026-11-10",2000,2200,2100,null,null]]}"""
 

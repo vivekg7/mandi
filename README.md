@@ -65,7 +65,8 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
   past prices.
 - Refreshes by itself when you come back to it after 15 minutes or more, and says
   so when the published prices are more than a day old.
-- Works offline: the last downloaded prices stay on the device.
+- Works offline: the last downloaded prices stay on the device, and are shown
+  while new ones download, so a weak connection never hides them.
 - Local names next to common commodities, in Hindi, Marathi, Gujarati, Punjabi,
   Bengali, Tamil, Telugu, Kannada or Malayalam: the app's language if it is one
   of these, otherwise the language of the market's state ("Onion · कांदा" in
