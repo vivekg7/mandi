@@ -29,4 +29,7 @@
     <string name="alert_notification_below">%1$s below %2$s/qtl</string>
     <!-- Notification text: price, market, district, arrival date. -->
     <string name="alert_notification_text">%1$s/qtl at %2$s, %3$s · %4$s</string>
+
+    <!-- The list of alerts, once the last one is removed. Its title is alert_channel. -->
+    <string name="alerts_empty">No price alerts. Open a price to set one.</string>
 </resources>

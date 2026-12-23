@@ -40,6 +40,7 @@ import com.crylo.mandi.core.LevelError
 import com.crylo.mandi.core.Money
 import com.crylo.mandi.core.PriceAlert
 import com.crylo.mandi.core.PriceRow
+import com.crylo.mandi.core.SeriesKey
 import com.crylo.mandi.data.AlertStore
 
 /**
@@ -48,11 +49,13 @@ import com.crylo.mandi.data.AlertStore
  *
  * The notification permission is asked for here, when the first alert is saved, and nowhere
  * else: someone who never sets an alert is never asked.
+ *
+ * With no recent report ([row] is null) there is no price to set a level against, so an alert
+ * already there can only be removed, and without one the card isn't shown.
  */
 @Composable
-fun PriceAlertCard(row: PriceRow) {
+fun PriceAlertCard(key: SeriesKey, row: PriceRow?) {
     val context = LocalContext.current
-    val key = row.key
     val store = remember(context) { AlertStore(context) }
     var alert by remember(key) { mutableStateOf(store.get(key)?.alert) }
     var editing by rememberSaveable(key) { mutableStateOf(false) }
@@ -70,7 +73,7 @@ fun PriceAlertCard(row: PriceRow) {
         notificationsOn = AlertNotification.enabled(context)
     }
 
-    fun save(new: PriceAlert) {
+    fun save(new: PriceAlert, row: PriceRow) {
         val first = store.isEmpty()
         store.save(key, new, Alerts.start(new, row))
         alert = new
@@ -89,7 +92,15 @@ fun PriceAlertCard(row: PriceRow) {
         PriceCheckWorker.sync(context)
     }
 
+    if (row == null && alert == null) return
     val large = largeText()
+    val button: @Composable (Modifier) -> Unit = { modifier ->
+        if (row == null) {
+            TextButton(onClick = ::remove, modifier = modifier) { Text(stringResource(R.string.alert_remove)) }
+        } else {
+            EditButton(alert != null, modifier) { editing = true }
+        }
+    }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -112,10 +123,10 @@ fun PriceAlertCard(row: PriceRow) {
                         Text(levelsText(current), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
                     }
                 }
-                if (!large) EditButton(current != null) { editing = true }
+                if (!large) button(Modifier)
             }
             // At large text sizes the button beside the text squeezed it to a word a line.
-            if (large) EditButton(alert != null, Modifier.align(Alignment.End)) { editing = true }
+            if (large) button(Modifier.align(Alignment.End))
             if (alert != null && !notificationsOn && !asking) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -132,14 +143,14 @@ fun PriceAlertCard(row: PriceRow) {
         }
     }
 
-    if (editing) {
+    if (editing && row != null) {
         PriceAlertDialog(
             row = row,
             current = alert,
             onDismiss = { editing = false },
             onSave = {
                 editing = false
-                save(it)
+                save(it, row)
             },
             onRemove = {
                 editing = false
@@ -157,7 +168,7 @@ private fun EditButton(set: Boolean, modifier: Modifier = Modifier, onClick: () 
 }
 
 @Composable
-private fun levelsText(alert: PriceAlert): String = listOfNotNull(
+fun levelsText(alert: PriceAlert): String = listOfNotNull(
     alert.above?.let { stringResource(R.string.alert_above, Money.quintal(it.toDouble())) },
     alert.below?.let { stringResource(R.string.alert_below, Money.quintal(it.toDouble())) },
 ).joinToString(" · ")

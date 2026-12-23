@@ -25,4 +25,6 @@
     <string name="alert_notification_above">%1$s: %2$s/ಕ್ವಿಂಟಾಲ್‌ಗಿಂತ ಹೆಚ್ಚು</string>
     <string name="alert_notification_below">%1$s: %2$s/ಕ್ವಿಂಟಾಲ್‌ಗಿಂತ ಕಡಿಮೆ</string>
     <string name="alert_notification_text">%2$s, %3$s: %1$s/ಕ್ವಿಂಟಾಲ್ · %4$s</string>
+
+    <string name="alerts_empty">ಬೆಲೆ ಅಲರ್ಟ್‌ಗಳಿಲ್ಲ. ಅಲರ್ಟ್ ಇಡಲು ಒಂದು ಬೆಲೆಯನ್ನು ತೆರೆಯಿರಿ.</string>
 </resources>

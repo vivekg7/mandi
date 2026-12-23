@@ -71,6 +71,7 @@ import com.crylo.mandi.core.Search
 import com.crylo.mandi.core.SearchResult
 import com.crylo.mandi.core.StateMatches
 import com.crylo.mandi.core.SeriesKey
+import com.crylo.mandi.data.AlertStore
 import java.time.Instant
 
 @Composable
@@ -98,6 +99,7 @@ fun MandiApp(vm: MandiViewModel) {
                 is Screen.Markets -> MarketsScreen(vm, screen.slug, screen.district)
                 is Screen.Market -> MarketScreen(vm, screen)
                 Screen.Search -> SearchScreen(vm)
+                Screen.Alerts -> AlertsScreen(vm)
                 is Screen.Detail -> DetailScreen(vm, screen.key)
             }
         }
@@ -132,9 +134,18 @@ private fun HomeScreen(vm: MandiViewModel) {
     // Set by the area section's "Change" link; the picker also shows until an area is set or skipped.
     var changingArea by rememberSaveable { mutableStateOf(false) }
     val pickingArea = changingArea || (vm.homeArea == null && !vm.homeAreaSkipped)
+    val context = LocalContext.current
+    // Read on every visit: an alert can only be set or removed on another screen.
+    val hasAlerts = remember { !AlertStore(context).isEmpty() }
     Scaffold(
         topBar = {
             MandiTopBar(stringResource(R.string.app_name), onBack = null) {
+                // Only with an alert to show: without one, the way in is a price's own screen.
+                if (hasAlerts) {
+                    IconButton(onClick = { vm.navigate(Screen.Alerts) }) {
+                        Icon(painterResource(R.drawable.ic_bell), stringResource(R.string.alert_channel))
+                    }
+                }
                 LanguageButton()
                 IconButton(onClick = { vm.navigate(Screen.Search) }) {
                     Icon(painterResource(R.drawable.ic_search), stringResource(R.string.search))
@@ -565,12 +576,21 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
                 Text(placeLine(key), style = MaterialTheme.typography.bodyMedium)
             }
             if (row == null) {
+                val loading = key.stateSlug in vm.loadingStates
                 item {
                     Text(
                         stringResource(
-                            if (key.stateSlug in vm.loadingStates) R.string.loading else R.string.no_recent_report,
+                            if (loading) R.string.loading else R.string.no_recent_report,
                         ),
                     )
+                }
+                // A crop out of season still has its past prices, and an alert on it still has
+                // to be somewhere the user can remove it.
+                if (!loading) {
+                    if ((vm.historyFor(key) + vm.weeklyFor(key)?.valuesFor(key).orEmpty()).any { it != null }) {
+                        item { TrendCard(vm, key, vm.today) }
+                    }
+                    item { PriceAlertCard(key, null) }
                 }
                 return@LazyColumn
             }
@@ -611,8 +631,8 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
             // Right under the price: "where do I get more for this" is the question a
             // seller brings to this screen.
             item { CompareCard(vm, row) }
-            item { TrendCard(vm, row) }
-            item { PriceAlertCard(row) }
+            item { TrendCard(vm, key, row.arrival) }
+            item { PriceAlertCard(key, row) }
             item {
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

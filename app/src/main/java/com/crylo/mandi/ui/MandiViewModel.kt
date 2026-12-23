@@ -25,6 +25,7 @@ import com.crylo.mandi.core.StateData
 import com.crylo.mandi.core.StateHistory
 import com.crylo.mandi.core.Weekly
 import com.crylo.mandi.core.WeeklyHistory
+import com.crylo.mandi.data.AlertStore
 import com.crylo.mandi.data.Favourites
 import com.crylo.mandi.data.HomeArea
 import com.crylo.mandi.data.MandiRepository
@@ -46,6 +47,7 @@ sealed interface Screen {
     data class Markets(val slug: String, val district: String) : Screen
     data class Market(val slug: String, val district: String, val market: String) : Screen
     data object Search : Screen
+    data object Alerts : Screen
     data class Detail(val key: SeriesKey) : Screen
 }
 
@@ -161,6 +163,7 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
                 ensureHistory(screen.key.stateSlug)
                 ensureWeekly(screen.key)
             }
+            Screen.Alerts -> AlertStore(getApplication()).all().keys.map { it.stateSlug }.distinct().forEach(::ensureState)
             Screen.Search -> {
                 if (!searchStatePicked) searchState = homeState()
                 // Now, even with no query: the commodity list is what tells the first keystrokes

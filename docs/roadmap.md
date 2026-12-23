@@ -34,6 +34,7 @@ work as well as app work.
 | 17  | Voice search                                 | UI/UX    | P2       | S    | Done                                    |
 | 18  | Per-commodity files so search downloads less | Data     | P3       | L    | Done                                    |
 | 19  | Publish on F-Droid                           | Reach    | P2       | S    | Ready to submit                         |
+| 20  | List of all price alerts                     | Feature  | P1       | S    | Done                                    |
 | 22  | Fresh prices on return, and a late-data note | UI/UX    | P1       | S    | Done                                    |
 
 ## Language
@@ -149,6 +150,13 @@ barrier.
     file small), and any use outside the detail screen (search, widget,
     alerts). The new strings are machine translations in every language,
     Hindi included.
+
+13. **List of all price alerts.** An alert can be set on a price that isn't
+    starred, and the only way back to it was to find that market again. Worse,
+    once the market stopped reporting, its screen hid the alert, so it couldn't
+    be removed at all. _Done:_ a bell on the home screen, shown once an alert
+    exists, opens the list; and a price with no recent report keeps its alert
+    and its past prices on screen.
 
 ## UI/UX
 

@@ -25,4 +25,6 @@
     <string name="alert_notification_above">%1$s: %2$s/குவிண்டாலுக்கு மேல்</string>
     <string name="alert_notification_below">%1$s: %2$s/குவிண்டாலுக்குக் கீழ்</string>
     <string name="alert_notification_text">%2$s, %3$s: %1$s/குவிண்டால் · %4$s</string>
+
+    <string name="alerts_empty">விலை அலர்ட் எதுவும் இல்லை. அலர்ட் வைக்க ஒரு விலையைத் திறக்கவும்.</string>
 </resources>

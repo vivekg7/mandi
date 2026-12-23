@@ -25,4 +25,6 @@
     <string name="alert_notification_above">%1$s: %2$s/ક્વિન્ટલ થી ઉપર</string>
     <string name="alert_notification_below">%1$s: %2$s/ક્વિન્ટલ થી નીચે</string>
     <string name="alert_notification_text">%2$s, %3$s માં %1$s/ક્વિન્ટલ · %4$s</string>
+
+    <string name="alerts_empty">કોઈ ભાવ અલર્ટ નથી. અલર્ટ મૂકવા માટે કોઈ ભાવ ખોલો.</string>
 </resources>

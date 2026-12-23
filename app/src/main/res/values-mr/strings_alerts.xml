@@ -25,4 +25,6 @@
     <string name="alert_notification_above">%1$s: %2$s/क्विंटल च्या वर</string>
     <string name="alert_notification_below">%1$s: %2$s/क्विंटल च्या खाली</string>
     <string name="alert_notification_text">%2$s, %3$s येथे %1$s/क्विंटल · %4$s</string>
+
+    <string name="alerts_empty">एकही भाव अलर्ट नाही. अलर्ट लावण्यासाठी एखादा भाव उघडा.</string>
 </resources>

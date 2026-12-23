@@ -47,7 +47,8 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
   the starred prices about every three hours.
 - Price alerts: on any price, ask to be told when it goes above or below a rupee
   level. The phone checks the published files about every three hours and sends
-  one notification per crossing; tapping it opens that price.
+  one notification per crossing; tapping it opens that price. The bell on the
+  home screen lists every alert, with a button to remove it.
 - Prices per quintal and per kg.
 - A 30-day trend chart with a rupee scale. Tap or drag to see one day's price.
   Days the market did not report are shown as gaps, not filled in.
@@ -57,6 +58,8 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
   screen, for that market's district.
 - The arrival date is always shown. Markets report late and not every day, so a
   price two or more days old is highlighted.
+- A price with no recent report, such as a crop out of season, still shows its
+  past prices.
 - Refreshes by itself when you come back to it after 15 minutes or more, and says
   so when the published prices are more than a day old.
 - Works offline: the last downloaded prices stay on the device.

@@ -25,4 +25,6 @@
     <string name="alert_notification_above">%1$s: %2$s/క్వింటాల్ కంటే ఎక్కువ</string>
     <string name="alert_notification_below">%1$s: %2$s/క్వింటాల్ కంటే తక్కువ</string>
     <string name="alert_notification_text">%2$s, %3$s: %1$s/క్వింటాల్ · %4$s</string>
+
+    <string name="alerts_empty">ధర అలర్ట్‌లు లేవు. అలర్ట్ పెట్టడానికి ఒక ధరను తెరవండి.</string>
 </resources>

@@ -43,8 +43,8 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import com.crylo.mandi.R
 import com.crylo.mandi.core.Money
-import com.crylo.mandi.core.PriceRow
 import com.crylo.mandi.core.PriceScale
+import com.crylo.mandi.core.SeriesKey
 import com.crylo.mandi.core.TrendSummary
 import com.crylo.mandi.core.WeekPrice
 import com.crylo.mandi.core.Weekly
@@ -55,17 +55,17 @@ import java.time.LocalDate
  * a chart with a rupee scale that can be tapped or dragged, and the dates and the range under
  * it. Once the district's weekly file has loaded and holds enough weeks ([Weekly.showsYear]),
  * a switch offers a year of weekly averages beside the 30 days; and when it has the same week
- * a year ago, the card ends with that price.
+ * a year ago, the card ends with that price. [day] is the day "a year ago" counts from: the
+ * price's arrival date, or today for a price no longer reported, such as a crop out of season.
  */
 @Composable
-internal fun TrendCard(vm: MandiViewModel, row: PriceRow) {
-    val key = row.key
+internal fun TrendCard(vm: MandiViewModel, key: SeriesKey, day: LocalDate) {
     val weekly = vm.weeklyFor(key)
     val weeklyValues = weekly?.valuesFor(key).orEmpty()
     val canShowYear = Weekly.showsYear(weeklyValues)
     var yearPicked by rememberSaveable(key) { mutableStateOf(false) }
     val showYear = yearPicked && canShowYear && weekly != null
-    val lastYear = weekly?.let { Weekly.lastYear(it, key, row.arrival) }
+    val lastYear = weekly?.let { Weekly.lastYear(it, key, day) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Text(
