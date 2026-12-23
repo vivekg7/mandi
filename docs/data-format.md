@@ -299,9 +299,9 @@ persist on their own:
   its state and history files are deleted, but its weekly files stay, frozen,
   until nothing in them is inside the 60 weeks.
 
-**It starts empty.** Like history, it fills as the pipeline runs: the one-year
-switch appears once a series has 8 reported weeks, and "Same time last year"
-after a year, unless the weeks are backfilled from data.gov.in's historical
-resource with `pipeline/backfill_weekly.py` (README, "Backfilling a year of
-weekly prices"). Backfill fills only weeks that are empty, and only for series
-the published files already have.
+**Where the past year came from.** The one-year switch needs 8 reported weeks and
+"Same time last year" needs a year, so the weeks from 3 November 2025 were
+backfilled from data.gov.in's historical resource with
+`pipeline/backfill_weekly.py` (README, "Backfilling a year of weekly prices").
+Backfill fills only weeks that are empty, and only for series the published files
+already have, so a series first reported later starts with no past.

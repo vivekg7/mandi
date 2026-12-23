@@ -12,7 +12,7 @@ week the same way the pipeline does, and writes them into ``weekly/``.
 The API needs a key and answers only from an Indian IP address, so it runs on the
 pipeline host. Because the filter's behaviour isn't documented, every record is
 checked against the day asked for, and records for any other day are dropped.
-(First run live for one week, in December 2026: the filter was exact.)
+(In the first full run, for the year to December 2026, the filter was exact.)
 
 What it changes, so it can be rerun safely:
 
@@ -20,10 +20,11 @@ What it changes, so it can be rerun safely:
   never replaced, so running it twice, or over weeks the pipeline already
   covers, changes nothing.
 * Only series the published files already know (from ``states/``, ``history/``
-  or ``weekly/``) are filled. The historical resource may spell a market or a
-  state differently from the current one (Kerala and Keralam); such rows can't
-  match what the app shows, and are counted and dropped instead of adding
-  series nobody can open. ``--rename-state Kerala=Keralam`` maps a state name.
+  or ``weekly/``) are filled. Upstream renamed most markets, and some districts
+  and commodities, during 2026, so rows are also matched by ``loose_key``. What
+  still matches nothing is counted and dropped instead of adding series nobody
+  can open. ``--rename-state Kerala=Keralam`` maps a state name, which is needed
+  for any day before Kerala was renamed.
 * Weeks outside the pipeline's WEEKLY_WEEKS window are ignored, since the next
   run would prune them.
 * It writes weekly files only, stamped with the index's ``generated`` time, so
@@ -48,6 +49,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 from collections import Counter
@@ -106,25 +108,94 @@ def known_series(out: Path, weekly: Weekly) -> dict[str, set[tuple]]:
     return known
 
 
+# Commodities renamed upstream by more than punctuation, as plain_name() leaves
+# them. Only names that mean the same thing: a wrong pair would draw one crop's
+# prices in another's chart.
+RENAMED_COMMODITIES = {
+    "arhar tur red gram whole": "red gram arhar tur whole",
+    "arhar dal tur dal": "red gram split arhar dal tur dal",
+    "elephant yam suran": "elephant yam suran amorphophallus",
+    "jaggery": "gur jaggery",
+    "mashrooms": "mushroom",
+    "paddy dhan basmati": "paddy basmati",
+    "paddy dhan common": "paddy common",
+    "peas cod": "pea pod pea cod",
+}
+
+
+def plain_name(name: str) -> str:
+    """``name`` without case, punctuation or spacing differences."""
+    return " ".join(re.findall(r"[a-z0-9]+", name.lower()))
+
+
+def loose_key(key: tuple) -> tuple:
+    """What is left of a series key once upstream's respellings are ignored.
+
+    Market names gained, lost or moved "APMC", "Market" and "Mandi" during 2026
+    ("Hosur(Uzhavar Sandhai ) APMC", "Palakkad APMC" and then "Palakkad Market").
+    Districts were respelled outright (Sholapur, Solapur), so they are left out.
+    Variety and grade still have to match: another grade is another price.
+    """
+    _, market, commodity, variety, grade = key
+    words = plain_name(market).split()
+    place = " ".join(w for w in words if w not in ("apmc", "market", "mandi"))
+    commodity = plain_name(commodity)
+    return (
+        place,
+        RENAMED_COMMODITIES.get(commodity, commodity),
+        plain_name(variety),
+        grade,
+    )
+
+
+class Matcher:
+    """Finds the published series a historical row belongs to."""
+
+    def __init__(self, known: dict[str, set[tuple]]):
+        self.known = known
+        self.loose: dict[tuple[str, tuple], set[tuple]] = {}
+        for state, keys in known.items():
+            for key in keys:
+                self.loose.setdefault((state, loose_key(key)), set()).add(key)
+
+    def find(self, state: str, key: tuple) -> tuple | None:
+        if key in self.known.get(state, ()):
+            return key
+        candidates = self.loose.get((state, loose_key(key)), ())
+        # Two markets of one name in different districts: no telling which.
+        return next(iter(candidates)) if len(candidates) == 1 else None
+
+
 def fold(
     weekly: Weekly,
     rows: list[dict],
-    known: dict[str, set[tuple]],
+    matcher: Matcher,
     oldest: str,
     stats: Counter,
 ) -> None:
     """Average ``rows`` (normalised, any number of weeks) into empty weeks."""
-    daily: dict[tuple[str, tuple], dict[str, float]] = {}
+    spelled: dict[tuple[str, tuple], dict[str, float]] = {}
     for row in rows:
         # One price per series and day, as in the pipeline's daily history.
-        daily.setdefault((row["state"], fm.series_key(row)), {})[row["date"]] = row[
+        spelled.setdefault((row["state"], fm.series_key(row)), {})[row["date"]] = row[
             "modal"
         ]
-    for (state, key), points in daily.items():
-        if key not in known.get(state, ()):
+    daily: dict[tuple[str, tuple], dict[str, float]] = {}
+    for (state, key), points in spelled.items():
+        found = matcher.find(state, key)
+        if found is None:
             stats["unmatched series per week"] += 1
             stats[f"unmatched in {state}"] += 1
             continue
+        merged = daily.setdefault((state, found), {})
+        # Around a rename both spellings are reported; today's is preferred.
+        if found == key:
+            merged.update(points)
+        else:
+            stats["series matched by a former name"] += 1
+            for day, modal in points.items():
+                merged.setdefault(day, modal)
+    for (state, key), points in daily.items():
         by_week: dict[str, list] = {}
         for day, modal in points.items():
             by_week.setdefault(fm.week_start(day), []).append(modal)
@@ -182,7 +253,7 @@ def backfill(
     renames = renames or {}
 
     weekly = fm.load_previous_weekly(out)
-    known = known_series(out, weekly)
+    matcher = Matcher(known_series(out, weekly))
     stats: Counter = Counter()
     while monday <= end:
         rows = []
@@ -198,7 +269,7 @@ def backfill(
                     continue
                 row["state"] = renames.get(row["state"], row["state"])
                 rows.append(row)
-        fold(weekly, rows, known, oldest.isoformat(), stats)
+        fold(weekly, rows, matcher, oldest.isoformat(), stats)
         # After every week, so an interrupted run keeps what it fetched.
         write_weekly(out, fm.build_weekly(weekly, generated))
         print(f"week of {monday}: {len(rows)} rows; {dict(stats)}", file=sys.stderr)

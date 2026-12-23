@@ -126,7 +126,7 @@ class BackfillTest(unittest.TestCase):
     def test_unknown_series_are_dropped(self):
         api = FakeApi(
             [
-                historical("2025-11-10", 1800, Market="Achnera APMC"),
+                historical("2025-11-10", 1800, Market="Fatehpur Sikri"),
                 historical("2025-11-10", 1800, State="Kerala", District="Ernakulam"),
             ]
         )
@@ -135,6 +135,50 @@ class BackfillTest(unittest.TestCase):
         self.assertEqual(stats["unmatched series per week"], 2)
         self.assertEqual(stats["unmatched in Kerala"], 1)
         self.assertFalse((self.out / "weekly/kerala").exists())
+
+    def test_a_former_spelling_matches(self):
+        api = FakeApi(
+            [
+                historical(
+                    "2025-11-10", 1800, District="Agra City", Market="ACHNERA  APMC"
+                )
+            ]
+        )
+        stats = self.backfill(api)
+        self.assertEqual(self.weeks()["2025-11-10"], 1800)
+        self.assertEqual(stats["series matched by a former name"], 1)
+
+    def test_the_present_spelling_wins_over_a_former_one(self):
+        now, before = (
+            historical("2025-11-10", 1800),
+            historical("2025-11-10", 9999, Market="Achnera APMC"),
+        )
+        for records in ([now, before], [before, now]):
+            self.tearDown()
+            self.setUp()
+            self.backfill(FakeApi(records))
+            self.assertEqual(self.weeks()["2025-11-10"], 1800)
+
+    def test_another_variety_or_grade_does_not_match(self):
+        api = FakeApi(
+            [
+                historical("2025-11-10", 1800, Grade="Medium"),
+                historical("2025-11-11", 1800, Variety="Lokwan"),
+            ]
+        )
+        self.assertEqual(self.backfill(api)["weeks filled"], 0)
+
+    def test_an_ambiguous_former_name_is_dropped(self):
+        a = ("Chittor", "Rompicherla APMC", "Onion", "Red", "FAQ")
+        b = ("Palnadu", "Rompicherla APMC", "Onion", "Red", "FAQ")
+        matcher = bw.Matcher({"Andhra Pradesh": {a, b}})
+        old = ("Guntur", "Rompicherla", "Onion", "Red", "FAQ")
+        self.assertIsNone(matcher.find("Andhra Pradesh", old))
+        self.assertEqual(matcher.find("Andhra Pradesh", a), a)
+
+    def test_renamed_commodities_point_at_plain_names(self):
+        for old, new in bw.RENAMED_COMMODITIES.items():
+            self.assertEqual((bw.plain_name(old), bw.plain_name(new)), (old, new))
 
     def test_a_renamed_state_matches(self):
         api = FakeApi([historical("2025-11-10", 1800, State="UP")])

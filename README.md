@@ -235,14 +235,21 @@ _Variety-wise Daily Market Prices Data of Commodity_ (resource
 back years. `pipeline/backfill_weekly.py` asks for it one day at a time and folds
 the days into `weekly/`.
 
-**Only the week of 9 November 2026 has been backfilled so far**, not the whole
-year. The API needs the key and an Indian IP, so run it on the pipeline host, and
-check its counts before pushing. It only fills weeks that are empty, and only
-for series the published files already have. The two resources name series the
-same way, but about a quarter of the historical one's prices belong to series the
-daily one has not served; they are counted as unmatched rather than added. A state
-that is renamed upstream can be mapped with `--rename-state Kerala=Keralam`.
-Rerunning it is harmless.
+This was done in December 2026, back to the week of 3 November 2025. It is
+needed again only if the `data` branch is lost. The API needs the key and an
+Indian IP, so run it on the pipeline host, and check its counts before pushing.
+It only fills weeks that are empty, and only for series the published files
+already have, so rerunning it is harmless.
+
+Upstream renamed most markets during 2026, and some districts and commodities
+with them, so the script also matches former names: "Hosur(Uzhavar Sandhai ) APMC"
+is today's "Hosur(Uzhavar Sandhai )". It ignores the district, and "APMC",
+"Market", "Mandi", case and punctuation in the rest. The variety and grade must
+still match, and a name that fits two markets is dropped. Prices that match
+nothing, mostly crops, varieties and grades a market no longer reports, are
+counted and left out: a gap in a chart is better than another crop's price. The
+first run was checked by comparing prices across each change of name: they moved
+no more than on any other day. The state's own name has to be mapped by hand, hence `--rename-state` below.
 
 Run it between the 19:45 and 10:45 IST runs, so cron doesn't publish in the
 middle, against a fresh copy of the `data` branch:
@@ -253,7 +260,7 @@ set -a && . ~/.config/mandi/env && set +a
 git clone -q --depth 1 -b data git@github.com:vivekg7/mandi.git /tmp/mandi-data
 # A trial first: four weeks of one small state, then check the counts it prints.
 python3 pipeline/backfill_weekly.py --out /tmp/mandi-data --state Goa --from 2026-01-05 --to 2026-02-01
-python3 pipeline/backfill_weekly.py --out /tmp/mandi-data   # all India, the whole window
+python3 pipeline/backfill_weekly.py --out /tmp/mandi-data --rename-state Kerala=Keralam   # all India
 cd /tmp/mandi-data && git add -A weekly && git commit -q --amend --no-edit && git push -f origin data
 ```
 

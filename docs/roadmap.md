@@ -26,7 +26,7 @@ work as well as app work.
 | 9   | Local price alerts                           | Feature  | P2       | M    | Done                                    |
 | 10  | Share a price to WhatsApp                    | Feature  | P1       | S    | Done                                    |
 | 11  | Home-screen widget                           | Feature  | P2       | M    | Done                                    |
-| 12  | A year of history                            | Feature  | P3       | L    | Done; fills from now unless backfilled  |
+| 12  | A year of history                            | Feature  | P3       | L    | Done; backfilled to November 2025       |
 | 13  | Useful first launch (home district)          | UI/UX    | P1       | M    | Done                                    |
 | 14  | Filter and group a market's commodities      | UI/UX    | P1       | S    | Done                                    |
 | 15  | Readable trend chart                         | UI/UX    | P1       | S    | Done                                    |
@@ -140,10 +140,9 @@ barrier.
     file, and offers a 30 days / 1 year switch once a series has 8 reported
     weeks, plus "Same time last year" (52 weeks back, else 51 or 53) with the
     week it is from. Details in [data-format.md](data-format.md).
-    `pipeline/backfill_weekly.py` can fill the past year from data.gov.in's
-    historical resource, but **has only been run for one week so far**; until
-    the rest is, the switch appears after two months and the comparison after a
-    year. Left out: how much higher or lower
+    `pipeline/backfill_weekly.py` filled the past year from data.gov.in's
+    historical resource in December 2026: 93% of series have the 8 weeks the
+    switch needs, and 61% have a price from a year before. Left out: how much higher or lower
     the price is than last year (a weekly average against one day's price
     needs care to word honestly), weekly min and max (the modal alone keeps the
     file small), and any use outside the detail screen (search, widget,
