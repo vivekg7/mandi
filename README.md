@@ -102,7 +102,8 @@ talks to data.gov.in:
 - `pipeline/publish.sh` runs from cron four times a day, at 10:45, 13:45, 16:45
   and 19:45 IST, when markets report. It runs the pipeline's tests, fetches the
   previous output from the `data` branch, runs the fetch and pushes the result.
-  `.github/workflows/check-data-age.yml` checks once a day that this is working.
+  The morning run also fills in the last three days' late reports, with
+  `pipeline/backfill_daily.py`. `.github/workflows/check-data-age.yml` checks once a day that this is working.
 - `pipeline/fetch_mandi.py` (Python standard library only) pages through the whole
   dataset and normalises names, dates and prices. It merges the result with the
   previous run's files and writes compact JSON: an index, one file per state, a
@@ -142,6 +143,11 @@ after a few thousand rows. Now every page must report the same total, all its
 rows must arrive, and the total must still hold after the last page. If not, the
 run throws the download away and starts over five minutes later, up to six times.
 If it never gets a whole dataset it publishes nothing, and the last prices stay.
+
+**Why the morning run tops up past days:** many markets report after the evening
+run, and the daily dataset drops a day at midnight, so on a good day about a tenth
+of the prices never reached the charts. The historical dataset has the whole day
+by about 05:00. If the top-up fails, the run still publishes today's prices.
 
 **Why a check on the data's age:** a run that publishes nothing looks the same
 from outside as a quiet day, and nobody noticed for a week. The _Check data age_
@@ -200,7 +206,8 @@ records, which the pipeline rejects as an incomplete download.
 
 ### Filling days the pipeline missed
 
-If every run of a day failed, that day is a hole in the 30-day chart.
+The morning run fills the last three days by itself. If the host was down for
+longer, the older days are holes in the 30-day chart.
 `pipeline/backfill_daily.py` fills it from the historical resource described
 below, by passing the missing prices through the pipeline's own merge. It never
 replaces a price that is there, and rerunning it is harmless. Run it between two

@@ -27,6 +27,17 @@ if git ls-remote --exit-code --heads "$remote" data >/dev/null; then
   git archive FETCH_HEAD | tar -x -C "$work/out"
 fi
 
+# Many markets report after the evening run, and the daily resource drops a day at
+# midnight. The historical one has the full day by early morning, so the morning
+# run picks up what was missed. Three days, so one failed morning loses nothing.
+# It is only a top-up: today's prices are published whether or not it works.
+if [ -f "$work/out/index.json" ] && [ "$(TZ=Asia/Kolkata date +%H)" -lt 12 ]; then
+  python3 pipeline/backfill_daily.py --out "$work/out" \
+    --from "$(TZ=Asia/Kolkata date -d '3 days ago' +%F)" \
+    --to "$(TZ=Asia/Kolkata date -d yesterday +%F)" ||
+    echo "top-up failed; publishing without it"
+fi
+
 python3 pipeline/fetch_mandi.py --out "$work/out"
 cp pipeline/DATA_BRANCH_README.md "$work/out/README.md"
 
