@@ -5,7 +5,9 @@ import json
 import shutil
 import tempfile
 import unittest
+from http.client import IncompleteRead
 from pathlib import Path
+from unittest import mock
 
 import fetch_mandi as fm
 
@@ -82,6 +84,81 @@ class NormaliseTest(unittest.TestCase):
     def test_slugify(self):
         self.assertEqual(fm.slugify("Andaman and Nicobar"), "andaman-and-nicobar")
         self.assertEqual(fm.slugify("NCT of Delhi"), "nct-of-delhi")
+
+
+class FetchTest(unittest.TestCase):
+    """What the API does while upstream reloads the dataset."""
+
+    @staticmethod
+    def api(*totals, rows=5):
+        """Serves ``rows`` records; call n reports totals[n], and 0 has no rows."""
+        calls = iter(totals)
+
+        def fetch(api_key, offset, limit):
+            total = next(calls)
+            records = [{"n": i} for i in range(rows)][offset : offset + limit]
+            return {"total": total, "records": records if total else []}
+
+        return fetch
+
+    def test_retries_a_connection_lost_while_reading(self):
+        # Both seen or possible after a 200, where urllib raises no URLError.
+        failures = [ConnectionResetError(104, "reset"), IncompleteRead(b"{")]
+        reply = {"total": 1, "records": [{}]}
+        with (
+            mock.patch.object(fm.urllib.request, "urlopen"),
+            mock.patch.object(fm.json, "load", side_effect=[*failures, reply]),
+            mock.patch.object(fm.time, "sleep") as sleep,
+        ):
+            self.assertEqual(fm.fetch_page("key", 0, 1), reply)
+        self.assertEqual(sleep.call_count, 2)
+
+    def test_pages_through_a_steady_dataset(self):
+        got = fm.fetch_all("key", 2, self.api(5, 5, 5, 5))
+        self.assertEqual([r["n"] for r in got], [0, 1, 2, 3, 4])
+
+    def test_emptied_between_pages_is_rejected(self):
+        # Seen live: "fetched 1000 of 0", which used to be published.
+        with self.assertRaises(fm.IncompleteFetch):
+            fm.fetch_all("key", 2, self.api(5, 0))
+
+    def test_empty_dataset_is_rejected(self):
+        with self.assertRaises(fm.IncompleteFetch):
+            fm.fetch_all("key", 2, self.api(0))
+
+    def test_refilling_dataset_is_rejected(self):
+        with self.assertRaises(fm.IncompleteFetch):
+            fm.fetch_all("key", 2, self.api(5, 9))
+        # Only the closing check can see this one.
+        with self.assertRaises(fm.IncompleteFetch):
+            fm.fetch_all("key", 5, self.api(5, 9))
+
+    def test_missing_rows_are_rejected(self):
+        with self.assertRaises(fm.IncompleteFetch):
+            fm.fetch_all("key", 5, self.api(8, 8, 8))
+
+    def test_starts_over_until_the_dataset_is_whole(self):
+        results = iter([fm.IncompleteFetch("empty"), [{"n": 1}]])
+        waits = []
+
+        def fetch(api_key):
+            result = next(results)
+            if isinstance(result, Exception):
+                raise result
+            return result
+
+        got = fm.fetch_when_ready("key", 3, 300, fetch, waits.append)
+        self.assertEqual(got, [{"n": 1}])
+        self.assertEqual(waits, [300])
+
+    def test_gives_up_after_the_last_attempt(self):
+        def fetch(api_key):
+            raise fm.IncompleteFetch("empty")
+
+        waits = []
+        with self.assertRaises(fm.IncompleteFetch):
+            fm.fetch_when_ready("key", 3, 300, fetch, waits.append)
+        self.assertEqual(len(waits), 2)
 
 
 class PipelineTest(unittest.TestCase):

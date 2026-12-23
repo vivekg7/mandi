@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import http.client
 import json
 import math
 import os
@@ -51,6 +52,10 @@ API_URL = f"https://api.data.gov.in/resource/{RESOURCE_ID}"
 PAGE_SIZE = 1000
 HISTORY_DAYS = 30
 LATEST_MAX_AGE_DAYS = 7
+# Upstream empties the dataset while it reloads. Half an hour of retries outlasts
+# a reload and still ends long before the next cron run, three hours later.
+FETCH_ATTEMPTS = 7
+FETCH_RETRY_SECONDS = 300
 FORMAT_VERSION = 1
 # The commodity files are versioned on their own: only search reads them, and
 # only app versions that know them, so their layout can change without bumping
@@ -184,7 +189,9 @@ def fetch_page(
         try:
             with urllib.request.urlopen(request, timeout=90) as response:
                 return json.load(response)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
+        # OSError covers URLError, timeouts and a connection reset while reading the
+        # body, which urllib does not wrap; HTTPException covers a body cut short.
+        except (OSError, http.client.HTTPException, json.JSONDecodeError) as error:
             # 403 means a bad key; retrying will not help.
             if isinstance(error, urllib.error.HTTPError) and error.code == 403:
                 raise
@@ -198,19 +205,70 @@ def fetch_page(
     raise AssertionError("unreachable")
 
 
-def fetch_all(api_key: str, page_size: int = PAGE_SIZE) -> list[dict]:
-    """Page through the whole dataset. The sample key stops after 10 records."""
+class IncompleteFetch(Exception):
+    """The API did not serve one whole, unchanging dataset."""
+
+
+def fetch_pages(get_page, page_size: int = PAGE_SIZE) -> list[dict]:
+    """Every record of a resource, or IncompleteFetch.
+
+    ``get_page(offset, limit)`` returns one API response. The API keeps answering
+    200 while upstream reloads a dataset, with a total that drops to 0 or climbs
+    as rows come back. Trusting that total published days cut off after a page or
+    two, so every page has to report the same one and all its rows have to arrive.
+    An empty dataset is not an error here: the caller knows if it can be empty.
+    """
     records: list[dict] = []
-    offset = 0
-    while True:
-        page = fetch_page(api_key, offset, page_size)
+    expected: int | None = None
+    while expected is None or len(records) < expected:
+        page = get_page(len(records), page_size)
         batch = page.get("records") or []
-        records.extend(batch)
         total = int(page.get("total") or 0)
-        print(f"fetched {len(records)} of {total}", file=sys.stderr)
-        offset += len(batch)
-        if not batch or len(batch) < page_size or offset >= total:
-            return records
+        if expected is None:
+            expected = total
+        records.extend(batch)
+        if total != expected:
+            raise IncompleteFetch(f"total changed from {expected} to {total}")
+        if not batch and len(records) < expected:
+            raise IncompleteFetch(f"stopped at {len(records)} of {expected}")
+    if len(records) != expected:
+        raise IncompleteFetch(f"got {len(records)} records of {expected}")
+    return records
+
+
+def fetch_all(api_key: str, page_size: int = PAGE_SIZE, fetch=fetch_page) -> list[dict]:
+    """The whole current dataset, which is never empty when it is healthy."""
+    records = fetch_pages(
+        lambda offset, limit: fetch(api_key, offset, limit), page_size
+    )
+    if not records:
+        raise IncompleteFetch("the dataset is empty")
+    # A reload can begin or be under way without any page showing it, so ask once
+    # more: a total that is still moving means the rows above are not all of them.
+    total = int(fetch(api_key, 0, 1).get("total") or 0)
+    if total != len(records):
+        raise IncompleteFetch(f"total changed from {len(records)} to {total}")
+    print(f"fetched {len(records)} of {total}", file=sys.stderr)
+    return records
+
+
+def fetch_when_ready(
+    api_key: str,
+    attempts: int = FETCH_ATTEMPTS,
+    wait: float = FETCH_RETRY_SECONDS,
+    fetch=fetch_all,
+    sleep=time.sleep,
+) -> list[dict]:
+    """fetch_all, started over after a wait while upstream is reloading."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return fetch(api_key)
+        except IncompleteFetch as error:
+            if attempt == attempts:
+                raise
+            print(f"{error}; starting over in {wait:.0f}s", file=sys.stderr)
+            sleep(wait)
+    raise AssertionError("unreachable")
 
 
 # ------------------------------------------------------------------------- merge
@@ -615,7 +673,11 @@ def main() -> int:
         if not api_key:
             print("DATA_GOV_IN_API_KEY is not set", file=sys.stderr)
             return 2
-        records = fetch_all(api_key)
+        try:
+            records = fetch_when_ready(api_key)
+        except IncompleteFetch as error:
+            print(f"{error}; leaving the previous output alone", file=sys.stderr)
+            return 1
     if not records:
         # Publishing nothing would wipe the app's data; keep the last good run.
         print("no records fetched; leaving the previous output alone", file=sys.stderr)

@@ -130,6 +130,15 @@ Without carrying prices forward, half the markets would vanish from the app ever
 morning. The arrival date is shown on every price so an old price is never
 mistaken for today's.
 
+**Why a run may start over for half an hour:** data.gov.in empties the dataset
+while it reloads it, and goes on answering 200 with a total of 0 or a total that
+climbs. The first version of the pipeline believed that total, so for its first
+six weeks most runs found nothing and half of the rest published a day cut off
+after a few thousand rows. Now every page must report the same total, all its
+rows must arrive, and the total must still hold after the last page. If not, the
+run throws the download away and starts over five minutes later, up to six times.
+If it never gets a whole dataset it publishes nothing, and the last prices stay.
+
 **Why history starts empty:** data.gov.in serves only the current day, so the
 pipeline builds history itself, run by run. Trend lines fill in over the first
 month after the pipeline starts running, and the weekly averages over the first
@@ -175,8 +184,8 @@ DATA_GOV_IN_API_KEY=… python3 pipeline/fetch_mandi.py --out local/data
 python3 -m unittest discover -s pipeline        # normaliser and merge tests
 ```
 
-The sample key on data.gov.in's API page also works, but it returns only 10
-records and is often rate-limited.
+The sample key on data.gov.in's API page does not work here: it returns only 10
+records, which the pipeline rejects as an incomplete download.
 
 ### Backfilling a year of weekly prices
 

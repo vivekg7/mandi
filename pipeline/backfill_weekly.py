@@ -77,19 +77,16 @@ def fetch_day(
         filters = {"filters[Arrival_Date]": day.strftime("%d/%m/%Y")}
         if state:
             filters["filters[State]"] = state
-        offset = 0
-        while True:
+
+        def get_page(offset: int, limit: int, filters=filters) -> dict:
             page = fetch(
-                api_key, offset, page_size, url=HISTORICAL_API_URL, filters=filters
+                api_key, offset, limit, url=HISTORICAL_API_URL, filters=filters
             )
-            batch = page.get("records") or []
-            records.extend(batch)
-            offset += len(batch)
-            total = int(page.get("total") or 0)
             if pause:
                 time.sleep(pause)
-            if not batch or len(batch) < page_size or offset >= total:
-                break
+            return page
+
+        records.extend(fm.fetch_pages(get_page, page_size))
     return records
 
 
