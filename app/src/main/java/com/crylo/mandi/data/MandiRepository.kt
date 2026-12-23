@@ -136,7 +136,7 @@ class MandiRepository(
             connection.connectTimeout = 15_000
             connection.readTimeout = 30_000
             // A generic client name; nothing that identifies the user or device.
-            connection.setRequestProperty("User-Agent", "Mandi/1.0")
+            connection.setRequestProperty("User-Agent", "Mandi")
             try {
                 val code = connection.responseCode
                 if (code != HttpURLConnection.HTTP_OK) throw IOException("HTTP $code for $url")

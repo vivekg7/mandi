@@ -8,12 +8,13 @@ Daily wholesale (APMC mandi) crop prices from markets across India, from the gov
 <li>Search a commodity across all markets in India, in English, Hindi, Hindi typed in English letters (pyaz) or a regional language, highest, lowest or latest price first, and narrow it to one state</li>
 <li>Voice search through your phone's own speech recogniser; the app has no microphone permission</li>
 <li>Where to sell: the same crop at other markets in the district and state, highest price first</li>
+<li>The value of your load: type a quantity to see what it would fetch at that market</li>
 <li>The Minimum Support Price for crops that have one, with a note when the mandi price is below it</li>
 <li>Favourites on the home screen with today's price and the change since the previous report</li>
-<li>Price alerts: a notification when a price goes above or below a level you set, checked on the phone</li>
+<li>Price alerts: a notification when a price goes above or below a level you set, checked on the phone, with a list of all your alerts</li>
 <li>A home-screen widget with up to five starred prices</li>
 <li>Share a price to WhatsApp or any app</li>
-<li>Price per quintal and per kg, and a 30-day trend chart with a rupee scale; as a year of prices builds up, a one-year chart and the price in the same week last year</li>
+<li>Price per quintal and per kg, and a 30-day trend chart with a rupee scale, a one-year chart, and the price in the same week last year</li>
 <li>Arrival date always shown, and highlighted when a price is two or more days old</li>
 <li>Works offline with the last downloaded prices</li>
 <li>Commodity, state and district names in your language</li>

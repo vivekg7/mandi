@@ -1,6 +1,6 @@
 # Roadmap
 
-What to build next, in order, and why. As of 2026-11-12 (app v1.0). "Done"
+What to build next, in order, and why. As of 2026-12-23 (app v1.0 released, v1.1 being prepared). "Done"
 means built and in the working tree, not yet released.
 
 The order weighs how much an item helps a farmer or trader against how much it
