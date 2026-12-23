@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="load_title">உங்கள் சரக்கின் மதிப்பு</string>
+    <string name="load_quantity">அளவு</string>
+    <string name="load_unit_quintal">குவிண்டால்</string>
+    <string name="load_unit_kg">கிலோ</string>
+    <string name="load_at_modal">மாடல் விலையில்</string>
+    <string name="load_range">குறைந்த விலையில் %1$s, அதிக விலையில் %2$s</string>
+    <string name="load_note">கமிஷன், வண்டி வாடகை, மற்ற செலவுகளைக் கழிக்கும் முன்.</string>
+</resources>

@@ -37,7 +37,10 @@ object Money {
     fun perKg(perQuintal: Double): Double = perQuintal / KG_PER_QUINTAL
 
     /** Whole rupees per quintal: "₹2,450". */
-    fun quintal(perQuintal: Double): String = "₹" + group(perQuintal.roundToLong())
+    fun quintal(perQuintal: Double): String = rupees(perQuintal)
+
+    /** An amount in whole rupees: "₹24,500". */
+    fun rupees(amount: Double): String = "₹" + group(amount.roundToLong())
 
     /** Rupees and paise per kg: "₹24.50". One paisa per kg is one rupee per quintal. */
     fun kg(perQuintal: Double): String {

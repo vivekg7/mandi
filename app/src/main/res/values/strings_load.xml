@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Detail screen: what a load of a typed quantity would fetch. -->
+<resources>
+    <string name="load_title">Value of your load</string>
+    <string name="load_quantity">Quantity</string>
+    <string name="load_unit_quintal">Quintal</string>
+    <string name="load_unit_kg">kg</string>
+    <!-- Under the rupee amount. -->
+    <string name="load_at_modal">at the modal price</string>
+    <string name="load_range">%1$s to %2$s at the lowest and highest price</string>
+    <string name="load_note">Before commission, transport and other charges.</string>
+</resources>

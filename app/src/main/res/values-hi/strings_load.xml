@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="load_title">आपके माल की कीमत</string>
+    <string name="load_quantity">मात्रा</string>
+    <string name="load_unit_quintal">क्विंटल</string>
+    <string name="load_unit_kg">किलो</string>
+    <string name="load_at_modal">मॉडल भाव पर</string>
+    <string name="load_range">सबसे कम और सबसे ज़्यादा भाव पर %1$s से %2$s</string>
+    <string name="load_note">कमीशन, भाड़ा और दूसरे खर्च घटाने से पहले।</string>
+</resources>

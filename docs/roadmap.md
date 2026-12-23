@@ -35,6 +35,7 @@ work as well as app work.
 | 18  | Per-commodity files so search downloads less | Data     | P3       | L    | Done                                    |
 | 19  | Publish on F-Droid                           | Reach    | P2       | S    | Ready to submit                         |
 | 20  | List of all price alerts                     | Feature  | P1       | S    | Done                                    |
+| 21  | Value of a load                              | Feature  | P2       | S    | Done                                    |
 | 22  | Fresh prices on return, and a late-data note | UI/UX    | P1       | S    | Done                                    |
 
 ## Language
@@ -157,6 +158,11 @@ barrier.
     be removed at all. _Done:_ a bell on the home screen, shown once an alert
     exists, opens the list; and a price with no recent report keeps its alert
     and its past prices on screen.
+14. **Value of a load.** Sellers think in loads, not quintals. _Done:_ a quantity
+    in quintals or kg on the detail screen gives rupees at the modal, lowest and
+    highest price. Left out: commission and transport, which aren't in the data,
+    and a load-sized difference in "Where to sell". The new strings are machine
+    translations in every language, Hindi included.
 
 ## UI/UX
 

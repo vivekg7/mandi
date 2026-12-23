@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="load_title">আপনার মালের দাম</string>
+    <string name="load_quantity">পরিমাণ</string>
+    <string name="load_unit_quintal">কুইন্টাল</string>
+    <string name="load_unit_kg">কেজি</string>
+    <string name="load_at_modal">মডেল দামে</string>
+    <string name="load_range">সবচেয়ে কম আর সবচেয়ে বেশি দামে %1$s থেকে %2$s</string>
+    <string name="load_note">কমিশন, গাড়িভাড়া আর অন্য খরচ বাদ দেওয়ার আগে।</string>
+</resources>

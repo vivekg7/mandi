@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="load_title">ನಿಮ್ಮ ಸರಕಿನ ಮೌಲ್ಯ</string>
+    <string name="load_quantity">ಪ್ರಮಾಣ</string>
+    <string name="load_unit_quintal">ಕ್ವಿಂಟಾಲ್</string>
+    <string name="load_unit_kg">ಕೆಜಿ</string>
+    <string name="load_at_modal">ಮಾದರಿ ಬೆಲೆಯಲ್ಲಿ</string>
+    <string name="load_range">ಕಡಿಮೆ ಬೆಲೆಯಲ್ಲಿ %1$s, ಹೆಚ್ಚು ಬೆಲೆಯಲ್ಲಿ %2$s</string>
+    <string name="load_note">ಕಮಿಷನ್, ಸಾಗಣೆ ಮತ್ತು ಇತರ ಖರ್ಚು ಕಳೆಯುವ ಮೊದಲು.</string>
+</resources>

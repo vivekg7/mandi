@@ -15,6 +15,7 @@ import com.crylo.mandi.core.AreaCommodity
 import com.crylo.mandi.core.AreaSummary
 import com.crylo.mandi.core.CommodityData
 import com.crylo.mandi.core.CommodityList
+import com.crylo.mandi.core.LoadUnit
 import com.crylo.mandi.core.MandiIndex
 import com.crylo.mandi.core.PriceRow
 import com.crylo.mandi.core.Search
@@ -77,6 +78,10 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
 
     /** When the last refresh began, on the clock that keeps counting while the phone sleeps. */
     private var refreshedAt = SystemClock.elapsedRealtime()
+
+    /** The load typed on a detail screen. Kept here so it is still filled in at the next market opened. */
+    var loadQuantity by mutableStateOf("")
+    var loadUnit by mutableStateOf(LoadUnit.QUINTAL)
 
     val states = mutableStateMapOf<String, StateData>()
     val histories = mutableStateMapOf<String, StateHistory>()

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="load_title">તમારા માલની કિંમત</string>
+    <string name="load_quantity">જથ્થો</string>
+    <string name="load_unit_quintal">ક્વિન્ટલ</string>
+    <string name="load_unit_kg">કિલો</string>
+    <string name="load_at_modal">મોડલ ભાવે</string>
+    <string name="load_range">સૌથી નીચા અને ઊંચા ભાવે %1$s થી %2$s</string>
+    <string name="load_note">કમિશન, ભાડું અને બીજા ખર્ચ બાદ કરતાં પહેલાં.</string>
+</resources>

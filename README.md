@@ -40,6 +40,9 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
 - The Minimum Support Price for crops that have one (paddy, wheat, millets,
   pulses, oilseeds, cotton), for the marketing season of the arrival date, with a
   note when the mandi price is below it.
+- "Value of your load": type a quantity in quintals or kg to see what it would
+  fetch at the modal price, and at the market's lowest and highest. The quantity
+  stays filled in as you open other markets.
 - Share a price as a short text to WhatsApp or any app.
 - A home-screen widget with up to five starred prices: commodity, market, modal
   price per quintal and arrival date, in Material You colours and the app's
@@ -594,6 +597,9 @@ commit, or a dirty tree, can't match F-Droid's build.
   for days, so refreshing only at launch showed last night's prices in the
   morning, still marked "Reported today". The limit is there because coming back
   from a share sheet or a rotation also counts as a return.
+- **The load's value is before costs, and says so.** Commission, transport and
+  other charges differ by market and aren't in the data, so the app doesn't guess
+  them. The quantity is kept only while the app runs, and never leaves the phone.
 - **Prices stay in 0–9 in every language.** Mandi boards and most users read
   prices that way, so `Money` builds digits from `Long.toString`, which never
   switches script. Counts go into strings the same way, as `%s` with

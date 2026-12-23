@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="load_title">നിങ്ങളുടെ ചരക്കിന്റെ വില</string>
+    <string name="load_quantity">അളവ്</string>
+    <string name="load_unit_quintal">ക്വിന്റൽ</string>
+    <string name="load_unit_kg">കിലോ</string>
+    <string name="load_at_modal">മോഡൽ വിലയിൽ</string>
+    <string name="load_range">കുറഞ്ഞ വിലയിൽ %1$s, കൂടിയ വിലയിൽ %2$s</string>
+    <string name="load_note">കമ്മീഷൻ, വണ്ടിക്കൂലി, മറ്റ് ചെലവുകൾ കുറയ്ക്കുന്നതിന് മുമ്പ്.</string>
+</resources>

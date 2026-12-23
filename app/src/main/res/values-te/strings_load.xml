@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="load_title">మీ సరుకు విలువ</string>
+    <string name="load_quantity">పరిమాణం</string>
+    <string name="load_unit_quintal">క్వింటాల్</string>
+    <string name="load_unit_kg">కిలో</string>
+    <string name="load_at_modal">మోడల్ ధర ప్రకారం</string>
+    <string name="load_range">తక్కువ ధరకు %1$s, ఎక్కువ ధరకు %2$s</string>
+    <string name="load_note">కమీషన్, రవాణా, ఇతర ఖర్చులు తీసేయక ముందు.</string>
+</resources>

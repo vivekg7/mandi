@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -567,7 +569,8 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
         }
     }) { padding ->
         LazyColumn(
-            Modifier.fillMaxSize().padding(padding),
+            // Above the keyboard, which would otherwise cover the load card's box and result.
+            Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -628,7 +631,8 @@ private fun DetailScreen(vm: MandiViewModel, key: SeriesKey) {
                     }
                 }
             }
-            // Right under the price: "where do I get more for this" is the question a
+            item { LoadCard(vm, row) }
+            // Near the top: "where do I get more for this" is the question a
             // seller brings to this screen.
             item { CompareCard(vm, row) }
             item { TrendCard(vm, key, row.arrival) }
