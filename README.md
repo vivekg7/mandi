@@ -29,9 +29,9 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
   or more days old sort after fresh ones. Search starts in your home state, or the
   state most of your starred prices are in.
 - Voice search: tap the mic in the search box and say the crop ("pyaz ka bhav",
-  "प्याज का भाव", "onion price"). It listens in the app's language and drops
-  words like price, rate, bhav and today. The mic only shows on phones that have
-  a speech recogniser.
+  "प्याज का भाव", "onion price"). It listens in the app's language and, in all ten, drops words
+  like price, rate, bhav and today and understands "of" endings ("कांद्याचा भाव").
+  The mic only shows on phones that have a speech recogniser.
 - Favourites (a commodity, variety and grade at a market) on the home screen with
   today's modal price and the change against the previous reported day.
 - "Where to sell": the same commodity, variety and grade at other markets in the
@@ -574,12 +574,15 @@ commit, or a dirty tree, can't match F-Droid's build.
   in-app recogniser would need `RECORD_AUDIO`; `RecognizerIntent` opens the
   phone's own recogniser in its own process, under its own permission. It runs in
   `<language>-IN` (`hi-IN`, `en-IN`), from the app's language or else the phone's,
-  so new interface languages need no change here. People say "pyaz ka bhav", not
+  so a new interface language needs only its filler words and endings. People say "pyaz ka bhav", not
   "pyaz", so `core/VoiceQuery.kt` drops filler words (a list that leaves out any
   word inside a commodity name, such as green or dal) and picks the first of the
   recogniser's guesses that names a commodity, falling back to the first guess,
   cleaned. A nukta (प्याज़) or an English plural (tomatoes) is stripped only when no
-  guess matches as heard.
+  guess matches as heard. The same goes for the endings most of these languages put
+  on the crop itself (कांदा, कांद्याचा; পেঁয়াজ, পেঁয়াজের): `core/SpokenForms.kt` checks
+  whether a known name with one of its own language's endings gives the word heard,
+  rather than cutting words down, so a word that is no crop is left alone.
 - **Alerts run on the phone, once per crossing.** WorkManager (`PriceCheckWorker`)
   downloads the state files for alerted prices into the app's own cache every
   three hours, and is scheduled only while an alert exists or a widget is

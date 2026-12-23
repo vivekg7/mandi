@@ -93,4 +93,69 @@ class VoiceQueryTest {
         assertEquals("ta-IN", VoiceQuery.recognitionTag("TA"))
         assertEquals("en-IN", VoiceQuery.recognitionTag(""))
     }
+
+    /**
+     * "Price of onion" the everyday way in each language, and a few crops whose names change more.
+     * A form that is the start of the name (வெங்காய, గోధుమల) already finds it, so it stays as heard.
+     */
+    @Test
+    fun understandsPriceQuestionsInEveryLanguage() {
+        val crops = listOf(
+            "Onion", "Potato", "Tomato", "Garlic", "Green Chilli", "Wheat", "Rice", "Cotton", "Banana", "Mango", "Coconut",
+            "Jaggery(Gur)", "Turmeric", "Paddy(Dhan)(Common)", "Maize", "Bengal Gram(Gram)(Whole)", "Black Gram (Urd Beans)(Whole)",
+            "Arhar (Tur/Red Gram)(Whole)", "Sesamum(Sesame,Gingelly,Til)", "Soyabean",
+        )
+        val cases = mapOf(
+            // Hindi
+            "केले का भाव" to "केला", "टमाटरों का दाम" to "टमाटर",
+            // Marathi
+            "कांदा भाव" to "कांदा", "कांद्याचा भाव" to "कांदा", "आजचा कांद्याचा दर काय आहे" to "कांदा",
+            "बटाट्याचे दर" to "बटाटा", "गव्हाचा भाव" to "गहू", "लसणाचा भाव" to "लसूण", "कापसाचा भाव" to "कापूस",
+            "तांदळाची किंमत" to "तांदूळ", "उडदाचा भाव" to "उडीद", "गुळाचा भाव" to "गूळ", "तुरीचा भाव" to "तूर",
+            "हरभऱ्याचा भाव" to "हरभरा", "हरभर\u094D\u200Dयाचा भाव" to "हरभरा", "हळदीचा भाव" to "हळद",
+            "हिरव्या मिरचीचा भाव" to "हिरवी मिरची", "मिरचीचा भाव" to "मिरची",
+            // Gujarati
+            "ડુંગળીનો ભાવ" to "ડુંગળી", "બટાટાનો ભાવ" to "બટાટા", "ઘઉંના ભાવ" to "ઘઉં", "આજનો કપાસનો ભાવ શું છે" to "કપાસ",
+            // Punjabi
+            "ਪਿਆਜ਼ ਦਾ ਭਾਅ" to "ਪਿਆਜ਼", "ਕੇਲੇ ਦਾ ਰੇਟ" to "ਕੇਲਾ", "ਕਣਕ ਦਾ ਕੀ ਭਾਅ ਹੈ" to "ਕਣਕ",
+            // Bengali
+            "পেঁয়াজের দাম" to "পেঁয়াজ", "আলুর দাম কত" to "আলু", "আজকের ধানের দর" to "ধান", "কলার দাম" to "কলা",
+            // Tamil
+            "வெங்காயம் விலை" to "வெங்காயம்", "இன்றைய வெங்காய விலை என்ன" to "வெங்காய", "வெங்காயத்தின் விலை" to "வெங்காயம்",
+            "தக்காளியின் விலை" to "தக்காளி", "உருளைக்கிழங்கின் விலை" to "உருளைக்கிழங்கு", "நெல்லின் விலை" to "நெல்",
+            // Telugu
+            "ఉల్లిపాయ ధర" to "ఉల్లిపాయ", "ఉల్లిపాయల ధర ఎంత" to "ఉల్లిపాయ", "గోధుమల ధర" to "గోధుమల", "అరటిపండ్ల ధర" to "అరటిపండు",
+            // Kannada
+            "ಈರುಳ್ಳಿ ಬೆಲೆ" to "ಈರುಳ್ಳಿ", "ಈರುಳ್ಳಿಯ ಬೆಲೆ ಎಷ್ಟು" to "ಈರುಳ್ಳಿ", "ಭತ್ತದ ದರ" to "ಭತ್ತ", "ಬಾಳೆಹಣ್ಣಿನ ಬೆಲೆ" to "ಬಾಳೆಹಣ್ಣು",
+            // Malayalam
+            "സവാള വില" to "സവാള", "സവാളയുടെ വില എത്ര" to "സവാള", "നെല്ലിന്റെ വില" to "നെല്ല്", "ചോളത്തിന്റെ വില" to "ചോളം",
+            "മഞ്ഞളിൻറെ വില" to "മഞ്ഞൾ",
+        )
+        val wrong = cases.mapNotNull { (said, crop) ->
+            val query = VoiceQuery.best(listOf(said), crops)
+            val finds = query != null && crops.any { CommodityNames.matches(it, query) }
+            // Compared after clean(), which writes letters like য় the one way the names may not.
+            if (finds && VoiceQuery.clean(query!!) == VoiceQuery.clean(crop)) null else "$said -> $query, not $crop"
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    @Test
+    fun wordsThatAreNoCropAreLeftAsHeard() {
+        val all = CommodityNames.hindiBaseNames()
+        for (word in listOf("আমার", "ट्रॅक्टरचा", "ਟਰੈਕਟਰ", "வீட்டின்", "ಮನೆಯ")) {
+            assertEquals(VoiceQuery.clean(word), VoiceQuery.best(listOf(word), all))
+        }
+    }
+
+    /** Every name of every crop still searches as itself, so no filler word or ending damages one. */
+    @Test
+    fun everyLocalNameSurvives() {
+        val all = CommodityNames.hindiBaseNames()
+        val damaged = all.flatMap { CommodityNames.namesByLanguage(it) }.map { it.second }.distinct().filter { name ->
+            name.split(' ').any { it in VoiceQuery.FILLER } ||
+                all.none { CommodityNames.matches(it, VoiceQuery.best(listOf(name), all).orEmpty()) }
+        }
+        assertEquals(emptyList<String>(), damaged)
+    }
 }

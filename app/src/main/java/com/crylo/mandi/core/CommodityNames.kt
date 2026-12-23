@@ -55,11 +55,19 @@ object CommodityNames {
     private fun primaryLanguage(tag: String): String = tag.substringBefore('-').substringBefore('_').lowercase()
 
     /** Every local name of [commodity], Hindi first, for matching a query typed in any script. */
-    private fun localNames(commodity: String): List<String> {
+    private fun localNames(commodity: String): List<String> = namesByLanguage(commodity).map { it.second }
+
+    /** Language tag and name, Hindi first. */
+    internal fun namesByLanguage(commodity: String): List<Pair<String, String>> {
         val base = baseName(commodity)
         val regional = RegionalNames.canonical(base)
-        return listOfNotNull(HINDI[base]) + RegionalNames.byLanguage.values.mapNotNull { it[regional] }
+        return listOfNotNull(HINDI[base]?.let { StateLanguages.HINDI to it }) +
+            RegionalNames.byLanguage.mapNotNull { (language, names) -> names[regional]?.let { language to it } }
     }
+
+    /** The local name of [commodity] that [spoken] is an inflected form of, or null; see [SpokenForms]. */
+    internal fun plainName(commodity: String, spoken: String): String? =
+        namesByLanguage(commodity).firstNotNullOfOrNull { (language, name) -> SpokenForms.plainName(spoken, name, language) }
 
     /** Lowercase, trimmed, runs of spaces made one, so "Pyaz " and "patta  gobhi" still match. */
     fun normalise(text: String): String = text.trim().lowercase().replace(Regex("\\s+"), " ")
