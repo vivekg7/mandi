@@ -13,6 +13,7 @@
 
     <string name="updated_status">விலை அப்டேட் ஆனது: %1$s</string>
     <string name="offline_status">ஆஃப்லைன் · சேமித்த விலைகள் காட்டப்படுகின்றன (%1$s)</string>
+    <string name="late_status">அப்டேட் தாமதம் · கடைசி விலைகள்: %1$s</string>
     <string name="load_failed">விலைகளைக் கொண்டுவர முடியவில்லை. இன்டர்நெட் இணைப்பைப் பார்த்துவிட்டு மீண்டும் முயற்சி செய்யுங்கள்.</string>
     <string name="no_favourites">ஒரு சந்தையில் ஒரு பயிருக்கு ஸ்டார் (★) போடுங்கள், அதன் விலை தினமும் இங்கே தெரியும்.</string>
     <string name="no_recent_report">கடந்த 7 நாளில் விலை வரவில்லை</string>

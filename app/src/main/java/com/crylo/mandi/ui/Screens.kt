@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -63,12 +64,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.LaunchedEffect
 import com.crylo.mandi.R
+import com.crylo.mandi.core.Freshness
 import com.crylo.mandi.core.Money
 import com.crylo.mandi.core.PlaceNames
 import com.crylo.mandi.core.Search
 import com.crylo.mandi.core.SearchResult
 import com.crylo.mandi.core.StateMatches
 import com.crylo.mandi.core.SeriesKey
+import java.time.Instant
 
 @Composable
 fun MandiApp(vm: MandiViewModel) {
@@ -86,15 +89,17 @@ fun MandiApp(vm: MandiViewModel) {
         saved += keys.last()
     }
     val screen = vm.backStack.last()
-    holder.SaveableStateProvider(keys.last()) {
-        when (screen) {
-            Screen.Home -> HomeScreen(vm)
-            Screen.States -> StatesScreen(vm)
-            is Screen.Districts -> DistrictsScreen(vm, screen.slug)
-            is Screen.Markets -> MarketsScreen(vm, screen.slug, screen.district)
-            is Screen.Market -> MarketScreen(vm, screen)
-            Screen.Search -> SearchScreen(vm)
-            is Screen.Detail -> DetailScreen(vm, screen.key)
+    CompositionLocalProvider(LocalToday provides vm.today) {
+        holder.SaveableStateProvider(keys.last()) {
+            when (screen) {
+                Screen.Home -> HomeScreen(vm)
+                Screen.States -> StatesScreen(vm)
+                is Screen.Districts -> DistrictsScreen(vm, screen.slug)
+                is Screen.Markets -> MarketsScreen(vm, screen.slug, screen.district)
+                is Screen.Market -> MarketScreen(vm, screen)
+                Screen.Search -> SearchScreen(vm)
+                is Screen.Detail -> DetailScreen(vm, screen.key)
+            }
         }
     }
 }
@@ -102,16 +107,22 @@ fun MandiApp(vm: MandiViewModel) {
 @Composable
 private fun StatusLine(vm: MandiViewModel) {
     val index = vm.index ?: return
-    val text = if (vm.offline) {
-        stringResource(R.string.offline_status, formatStamp(index.generated))
-    } else {
-        stringResource(R.string.updated_status, formatStamp(index.generated))
-    }
+    // Offline first: then the prices may be old only because this phone hasn't had a connection.
+    // Read again after each refresh, which is when the answer can change.
+    val late = remember(index, vm.refreshing, vm.today) { Freshness.publishedLate(index.generated, Instant.now()) }
+    val text = stringResource(
+        when {
+            vm.offline -> R.string.offline_status
+            late -> R.string.late_status
+            else -> R.string.updated_status
+        },
+        formatStamp(index.generated),
+    )
     Text(
         text,
         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         style = MaterialTheme.typography.labelMedium,
-        color = if (vm.offline) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+        color = if (vm.offline || late) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
@@ -423,7 +434,7 @@ private fun SearchScreen(vm: MandiViewModel) {
             val atTop by remember {
                 derivedStateOf { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 }
             }
-            val results = remember(vm.query, vm.states.size, vm.searchData, vm.index, vm.searchState, vm.searchSort, vm.searchLimit) {
+            val results = remember(vm.query, vm.states.size, vm.searchData, vm.index, vm.today, vm.searchState, vm.searchSort, vm.searchLimit) {
                 vm.searchResults()
             }
             if (vm.query.trim().length >= Search.MIN_QUERY) {

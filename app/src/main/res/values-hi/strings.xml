@@ -17,6 +17,7 @@
 
     <string name="updated_status">भाव अपडेट हुए: %1$s</string>
     <string name="offline_status">ऑफ़लाइन · %1$s के सहेजे हुए भाव दिख रहे हैं</string>
+    <string name="late_status">अपडेट में देरी · सबसे नए भाव %1$s के हैं</string>
     <string name="load_failed">भाव लोड नहीं हो सके। इंटरनेट कनेक्शन देखें और फिर से कोशिश करें।</string>
     <string name="no_favourites">किसी मंडी में किसी फसल पर स्टार (★) लगाएँ, उसका भाव रोज़ यहाँ दिखेगा।</string>
     <string name="no_recent_report">पिछले 7 दिन में भाव नहीं आया</string>

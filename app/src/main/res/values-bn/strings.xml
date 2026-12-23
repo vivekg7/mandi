@@ -13,6 +13,7 @@
 
     <string name="updated_status">দাম আপডেট হয়েছে: %1$s</string>
     <string name="offline_status">অফলাইন · %1$s-এর সেভ করা দাম দেখানো হচ্ছে</string>
+    <string name="late_status">আপডেটে দেরি হচ্ছে · সবচেয়ে নতুন দাম %1$s-এর</string>
     <string name="load_failed">দাম লোড করা গেল না। ইন্টারনেট কানেকশন দেখে আবার চেষ্টা করুন।</string>
     <string name="no_favourites">কোনো বাজারে কোনো ফসলে স্টার (★) দিন, তার দাম রোজ এখানে দেখাবে।</string>
     <string name="no_recent_report">গত 7 দিনে দাম আসেনি</string>

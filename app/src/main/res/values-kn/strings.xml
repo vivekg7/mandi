@@ -13,6 +13,7 @@
 
     <string name="updated_status">ಬೆಲೆಗಳು ಅಪ್‌ಡೇಟ್ ಆಗಿವೆ: %1$s</string>
     <string name="offline_status">ಆಫ್‌ಲೈನ್ · ಉಳಿಸಿದ ಬೆಲೆಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ (%1$s)</string>
+    <string name="late_status">ಅಪ್‌ಡೇಟ್ ತಡವಾಗಿದೆ · ಕೊನೆಯ ಬೆಲೆಗಳು: %1$s</string>
     <string name="load_failed">ಬೆಲೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="no_favourites">ಯಾವುದಾದರೂ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಒಂದು ಬೆಳೆಗೆ ಸ್ಟಾರ್ (★) ಹಾಕಿ, ಅದರ ಬೆಲೆ ದಿನಾ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.</string>
     <string name="no_recent_report">ಕಳೆದ 7 ದಿನಗಳಲ್ಲಿ ಬೆಲೆ ಬಂದಿಲ್ಲ</string>

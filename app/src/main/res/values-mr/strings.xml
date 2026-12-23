@@ -13,6 +13,7 @@
 
     <string name="updated_status">भाव अपडेट झाले: %1$s</string>
     <string name="offline_status">ऑफलाइन · %1$s चे सेव्ह केलेले भाव दिसत आहेत</string>
+    <string name="late_status">अपडेटला उशीर · सर्वात नवे भाव %1$s चे आहेत</string>
     <string name="load_failed">भाव लोड झाले नाहीत. इंटरनेट कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
     <string name="no_favourites">एखाद्या बाजारातील शेतमालाला स्टार (★) लावा, त्याचा भाव रोज इथे दिसेल.</string>
     <string name="no_recent_report">गेल्या 7 दिवसांत भाव आलेला नाही</string>

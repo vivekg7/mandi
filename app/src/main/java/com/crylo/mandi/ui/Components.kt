@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -163,13 +164,16 @@ fun placeLine(key: SeriesKey): String =
 fun marketLine(key: SeriesKey): String =
     stringResource(R.string.market_line, key.market, districtLabel(key.district, key.state))
 
+/** Today, from [MandiViewModel.today], so every "Reported today" on screen moves on when the day does. */
+val LocalToday = compositionLocalOf<LocalDate> { LocalDate.now() }
+
 /**
  * Markets report late and some not every day, so the arrival date is always shown,
  * and highlighted once it is two or more days old.
  */
 @Composable
 fun ArrivalText(date: LocalDate, modifier: Modifier = Modifier) {
-    val days = Freshness.daysOld(date, LocalDate.now())
+    val days = Freshness.daysOld(date, LocalToday.current)
     val text = when (days) {
         0L -> stringResource(R.string.arrival_today)
         1L -> stringResource(R.string.arrival_yesterday)

@@ -43,6 +43,11 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        vm.onStart()
+    }
+
     /** A link (a tapped notification, say) while the app is already running: show its price over the current screen. */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)

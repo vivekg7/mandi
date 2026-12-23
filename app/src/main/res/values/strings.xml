@@ -15,6 +15,8 @@
 
     <string name="updated_status">Prices updated %1$s</string>
     <string name="offline_status">Offline · showing saved prices from %1$s</string>
+    <!-- The published prices are over a day old, though the phone is online. -->
+    <string name="late_status">Updates are late · latest prices are from %1$s</string>
     <string name="load_failed">Could not load prices. Check your connection and try again.</string>
     <string name="no_favourites">Star a commodity at a market to see its price here every day.</string>
     <string name="no_recent_report">No report in the last 7 days</string>

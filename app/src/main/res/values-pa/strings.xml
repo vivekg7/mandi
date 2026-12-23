@@ -13,6 +13,7 @@
 
     <string name="updated_status">ਭਾਅ ਅੱਪਡੇਟ ਹੋਏ: %1$s</string>
     <string name="offline_status">ਆਫ਼ਲਾਈਨ · %1$s ਦੇ ਸੇਵ ਕੀਤੇ ਭਾਅ ਦਿਖ ਰਹੇ ਹਨ</string>
+    <string name="late_status">ਅੱਪਡੇਟ ਵਿੱਚ ਦੇਰੀ · ਸਭ ਤੋਂ ਨਵੇਂ ਭਾਅ %1$s ਦੇ ਹਨ</string>
     <string name="load_failed">ਭਾਅ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ। ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਵੇਖੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="no_favourites">ਕਿਸੇ ਮੰਡੀ ਵਿੱਚ ਕਿਸੇ ਫ਼ਸਲ ਉੱਤੇ ਸਟਾਰ (★) ਲਾਓ, ਉਸਦਾ ਭਾਅ ਰੋਜ਼ ਇੱਥੇ ਦਿਖੇਗਾ।</string>
     <string name="no_recent_report">ਪਿਛਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ ਭਾਅ ਨਹੀਂ ਆਇਆ</string>

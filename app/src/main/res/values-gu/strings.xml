@@ -14,6 +14,7 @@
 
     <string name="updated_status">ભાવ અપડેટ થયા: %1$s</string>
     <string name="offline_status">ઑફલાઇન · %1$s ના સેવ કરેલા ભાવ દેખાય છે</string>
+    <string name="late_status">અપડેટમાં મોડું · સૌથી નવા ભાવ %1$s ના છે</string>
     <string name="load_failed">ભાવ લોડ ન થઈ શક્યા. ઇન્ટરનેટ કનેક્શન તપાસો અને ફરી પ્રયત્ન કરો.</string>
     <string name="no_favourites">કોઈ બજારમાં કોઈ જણસી પર સ્ટાર (★) લગાવો, તેનો ભાવ રોજ અહીં દેખાશે.</string>
     <string name="no_recent_report">છેલ્લા 7 દિવસમાં ભાવ આવ્યો નથી</string>

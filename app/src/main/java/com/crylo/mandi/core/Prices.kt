@@ -1,6 +1,9 @@
 package com.crylo.mandi.core
 
+import java.time.Duration
+import java.time.Instant
 import java.time.LocalDate
+import java.time.OffsetDateTime
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 import kotlin.math.roundToLong
@@ -72,6 +75,18 @@ object Freshness {
     /** Whole days between the arrival date and today; 0 for today, never negative. */
     fun daysOld(arrival: LocalDate, today: LocalDate): Long =
         ChronoUnit.DAYS.between(arrival, today).coerceAtLeast(0)
+
+    /**
+     * True when the published files are over a day old, so the pipeline has missed at least
+     * four runs in a row (it runs four times a day, 15 hours apart at most). The phone may be
+     * online and the download fine, so without this an outage looks like a quiet market.
+     * The same limit as the repository's "Check data age" workflow.
+     */
+    fun publishedLate(generated: String, now: Instant): Boolean = runCatching {
+        Duration.between(OffsetDateTime.parse(generated).toInstant(), now) >= PUBLISH_LIMIT
+    }.getOrDefault(false)
+
+    private val PUBLISH_LIMIT = Duration.ofHours(24)
 }
 
 /** Must match `slugify` in pipeline/fetch_mandi.py: it names the published files. */

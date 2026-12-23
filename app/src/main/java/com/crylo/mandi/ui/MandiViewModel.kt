@@ -1,6 +1,7 @@
 package com.crylo.mandi.ui
 
 import android.app.Application
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -67,6 +68,13 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
     /** True when there is nothing to show at all: no network and nothing cached. */
     var failed by mutableStateOf(false)
         private set
+
+    /** The day "Reported today" is counted from; moved on by [onStart], as the app can stay in memory overnight. */
+    var today: LocalDate by mutableStateOf(LocalDate.now())
+        private set
+
+    /** When the last refresh began, on the clock that keeps counting while the phone sleeps. */
+    private var refreshedAt = SystemClock.elapsedRealtime()
 
     val states = mutableStateMapOf<String, StateData>()
     val histories = mutableStateMapOf<String, StateHistory>()
@@ -169,8 +177,20 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
         return true
     }
 
+    /**
+     * The app came to the front. Android keeps it in memory for days, so without this, opening
+     * it in the morning showed last night's prices, still marked "Reported today", until the
+     * user thought to refresh. Not more than every [REFRESH_AFTER_MS], unless the last try
+     * failed: this also runs on every rotation and on coming back from the share sheet.
+     */
+    fun onStart() {
+        today = LocalDate.now()
+        if (offline || failed || SystemClock.elapsedRealtime() - refreshedAt >= REFRESH_AFTER_MS) refresh()
+    }
+
     fun refresh() {
         if (refreshing) return
+        refreshedAt = SystemClock.elapsedRealtime()
         viewModelScope.launch {
             refreshing = true
             try {
@@ -193,6 +213,8 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
                 // Weekly files only for the price on screen: they are fetched lazily, and a
                 // refresh shouldn't download one for every price opened since the app started.
                 (backStack.lastOrNull() as? Screen.Detail)?.let { ensureWeekly(it.key) }
+                // Search reads its own files, which the loop above doesn't cover.
+                if (backStack.lastOrNull() == Screen.Search) loadSearchData(wait = false)
                 MandiWidget.requestRefresh(getApplication())
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
@@ -449,7 +471,7 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
             searchState,
             searchLimit,
             searchSort,
-            LocalDate.now(),
+            today,
         )
 
     fun pickSearchState(slug: String?) {
@@ -485,5 +507,8 @@ class MandiViewModel(app: Application) : AndroidViewModel(app) {
 
         /** A pause in typing, long enough to skip the letters of a word typed in one go. */
         const val SEARCH_WAIT_MS = 400L
+
+        /** Prices change every three hours; this keeps quick app switches from downloading anything. */
+        const val REFRESH_AFTER_MS = 15 * 60 * 1000L
     }
 }

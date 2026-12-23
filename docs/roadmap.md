@@ -34,6 +34,7 @@ work as well as app work.
 | 17  | Voice search                                 | UI/UX    | P2       | S    | Done                                    |
 | 18  | Per-commodity files so search downloads less | Data     | P3       | L    | Done                                    |
 | 19  | Publish on F-Droid                           | Reach    | P2       | S    | Ready to submit                         |
+| 22  | Fresh prices on return, and a late-data note | UI/UX    | P1       | S    | Done                                    |
 
 ## Language
 
@@ -173,6 +174,12 @@ barrier.
 17. **Voice search.** Add a mic button that starts the system speech recogniser
     (`RecognizerIntent`) in the app's language. The recogniser runs in its own
     process, so the app needs no microphone permission.
+
+18. **Fresh prices on return, and a late-data note.** The app refreshed only when
+    its process started, so opened the next morning it could still show last
+    night's prices as today's. And when the pipeline stopped for a week in
+    December 2026, nothing on screen said so. _Done:_ it refreshes on return
+    after 15 minutes, and says when the published prices are over a day old.
 
 ## Data and reach
 

@@ -57,6 +57,8 @@ open source (MIT), and has **no ads, no tracking, no analytics and no account**.
   screen, for that market's district.
 - The arrival date is always shown. Markets report late and not every day, so a
   price two or more days old is highlighted.
+- Refreshes by itself when you come back to it after 15 minutes or more, and says
+  so when the published prices are more than a day old.
 - Works offline: the last downloaded prices stay on the device.
 - Local names next to common commodities, in Hindi, Marathi, Gujarati, Punjabi,
   Bengali, Tamil, Telugu, Kannada or Malayalam: the app's language if it is one
@@ -581,6 +583,14 @@ commit, or a dirty tree, can't match F-Droid's build.
   once (`core/Alerts.kt`). A new alert starts from the price on screen, so
   saving never notifies at once, and each level must be on its own side of
   that price.
+- **Late data is said out loud.** The app can download perfectly well while the
+  pipeline is stuck, as it was for a week in December 2026, and "Prices updated
+  15 Dec" in grey looked normal. Once `generated` is 24 hours old, the limit the
+  _Check data age_ workflow uses, the home screen says in red that updates are late.
+- **Refresh on return, at most every 15 minutes.** Android keeps the app in memory
+  for days, so refreshing only at launch showed last night's prices in the
+  morning, still marked "Reported today". The limit is there because coming back
+  from a share sheet or a rotation also counts as a return.
 - **Prices stay in 0–9 in every language.** Mandi boards and most users read
   prices that way, so `Money` builds digits from `Long.toString`, which never
   switches script. Counts go into strings the same way, as `%s` with

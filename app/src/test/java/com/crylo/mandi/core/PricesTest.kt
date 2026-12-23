@@ -97,4 +97,14 @@ class PricesTest {
         assertTrue(CommodityNames.matches("Onion", "प्याज"))
         assertFalse(CommodityNames.matches("Onion", " "))
     }
+
+    @Test
+    fun publishedLateAfterADay() {
+        val now = java.time.Instant.parse("2026-12-23T12:00:00Z")
+        assertEquals(false, Freshness.publishedLate("2026-12-22T14:15:00+00:00", now))
+        assertEquals(true, Freshness.publishedLate("2026-12-22T12:00:00+00:00", now))
+        // The offset counts: this is 06:30 UTC.
+        assertEquals(true, Freshness.publishedLate("2026-12-22T12:00:00+05:30", now))
+        assertEquals(false, Freshness.publishedLate("not a date", now))
+    }
 }

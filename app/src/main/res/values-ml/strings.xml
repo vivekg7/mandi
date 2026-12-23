@@ -13,6 +13,7 @@
 
     <string name="updated_status">വില അപ്‌ഡേറ്റ് ചെയ്തത്: %1$s</string>
     <string name="offline_status">ഓഫ്‌ലൈൻ · സേവ് ചെയ്ത വിലകൾ കാണിക്കുന്നു (%1$s)</string>
+    <string name="late_status">അപ്‌ഡേറ്റ് വൈകുന്നു · അവസാന വിലകൾ: %1$s</string>
     <string name="load_failed">വിലകൾ ലോഡ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ നോക്കിയിട്ട് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="no_favourites">ഏതെങ്കിലും മാർക്കറ്റിലെ ഒരു വിളയ്ക്ക് സ്റ്റാർ (★) ഇടുക, അതിന്റെ വില ദിവസവും ഇവിടെ കാണാം.</string>
     <string name="no_recent_report">കഴിഞ്ഞ 7 ദിവസത്തിൽ വില വന്നിട്ടില്ല</string>

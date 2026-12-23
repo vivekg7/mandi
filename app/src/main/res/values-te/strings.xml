@@ -13,6 +13,7 @@
 
     <string name="updated_status">ధరలు అప్‌డేట్ అయ్యాయి: %1$s</string>
     <string name="offline_status">ఆఫ్‌లైన్ · సేవ్ చేసిన ధరలు చూపిస్తున్నాం (%1$s)</string>
+    <string name="late_status">అప్‌డేట్ ఆలస్యం · చివరి ధరలు: %1$s</string>
     <string name="load_failed">ధరలు లోడ్ కాలేదు. ఇంటర్నెట్ కనెక్షన్ చూసి మళ్ళీ ప్రయత్నించండి.</string>
     <string name="no_favourites">ఏదైనా మార్కెట్‌లో ఒక పంటకు స్టార్ (★) పెట్టండి, దాని ధర రోజూ ఇక్కడ కనిపిస్తుంది.</string>
     <string name="no_recent_report">గత 7 రోజుల్లో ధర రాలేదు</string>
