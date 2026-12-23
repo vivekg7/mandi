@@ -114,7 +114,7 @@ barrier.
    it. It's a small yearly table bundled in the app, citing the government press
    release it came from, and it gives the farmer a fair-price baseline.
 9. **Local price alerts.** WorkManager checks the published files every three
-   hours, which catches each pipeline run (10:30, 13:30, 16:30 and 19:30 IST)
+   hours, which catches each pipeline run (10:45, 13:45, 16:45 and 19:45 IST)
    within a few hours, and notifies when a price crosses a level the user set.
    The check runs on the phone, so there's no server and nothing about the user
    leaves the device. It needs the notification permission, which is asked for

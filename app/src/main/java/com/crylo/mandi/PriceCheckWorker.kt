@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit
  * last check saw and redraws the widget. The widget itself never downloads (see MandiWidget). Nothing about the alerts leaves the device: the requests are the same plain file
  * downloads the app makes when it is open.
  *
- * The pipeline publishes at about 10:30, 13:30, 16:30 and 19:30 IST, so a run every three
+ * The pipeline publishes at about 10:45, 13:45, 16:45 and 19:45 IST, so a run every three
  * hours sees each publish within a few hours without trying to line up with it. Periodic work
  * drifts with Doze and the network constraint anyway, and a run that finds nothing new costs
  * one small index download.

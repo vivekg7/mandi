@@ -99,8 +99,8 @@ Its API needs a personal key, and a key built into an open-source APK is a publi
 key that anyone could copy and get rate-limited or revoked. So the app never
 talks to data.gov.in:
 
-- `pipeline/publish.sh` runs from cron four times a day, at 10:30, 13:30, 16:30
-  and 19:30 IST, when markets report. It runs the pipeline's tests, fetches the
+- `pipeline/publish.sh` runs from cron four times a day, at 10:45, 13:45, 16:45
+  and 19:45 IST, when markets report. It runs the pipeline's tests, fetches the
   previous output from the `data` branch, runs the fetch and pushes the result.
   `.github/workflows/check-data-age.yml` checks once a day that this is working.
 - `pipeline/fetch_mandi.py` (Python standard library only) pages through the whole
@@ -131,8 +131,11 @@ Without carrying prices forward, half the markets would vanish from the app ever
 morning. The arrival date is shown on every price so an old price is never
 mistaken for today's.
 
-**Why a run may start over for half an hour:** data.gov.in empties the dataset
-while it reloads it, and goes on answering 200 with a total of 0 or a total that
+**Why the runs are at a quarter to:** data.gov.in reloads the dataset at half past
+the hour, and it is empty for up to a minute. Cron used to run at exactly that
+moment.
+
+**Why a run may start over for half an hour:** during a reload the API goes on answering 200 with a total of 0 or a total that
 climbs. The first version of the pipeline believed that total, so for its first
 six weeks most runs found nothing and half of the rest published a day cut off
 after a few thousand rows. Now every page must report the same total, all its
@@ -176,7 +179,7 @@ year, unless they are backfilled (below).
 5. Add a cron entry (`crontab -e`; the times assume the host's clock is IST). It
    pulls `main` first, so pipeline changes reach the host without logging in:
    ```cron
-   30 10,13,16,19 * * * cd $HOME/Developer/mandi && set -a && . $HOME/.config/mandi/env && set +a && export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/mandi_deploy -o IdentitiesOnly=yes" && git pull -q --ff-only && pipeline/publish.sh >> $HOME/mandi-data.log 2>&1
+   45 10,13,16,19 * * * cd $HOME/Developer/mandi && set -a && . $HOME/.config/mandi/env && set +a && export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/mandi_deploy -o IdentitiesOnly=yes" && git pull -q --ff-only && pipeline/publish.sh >> $HOME/mandi-data.log 2>&1
    ```
 6. Run the same command once by hand to create the `data` branch, then check that
    <https://raw.githubusercontent.com/vivekg7/mandi/data/index.json> lists the
@@ -234,7 +237,7 @@ daily one has not served; they are counted as unmatched rather than added. A sta
 that is renamed upstream can be mapped with `--rename-state Kerala=Keralam`.
 Rerunning it is harmless.
 
-Run it between the 19:30 and 10:30 IST runs, so cron doesn't publish in the
+Run it between the 19:45 and 10:45 IST runs, so cron doesn't publish in the
 middle, against a fresh copy of the `data` branch:
 
 ```sh
@@ -251,7 +254,7 @@ By default it covers the 60 weeks the pipeline keeps, up to the day before the
 30-day daily history starts, widened to whole weeks: about 400 days, each paged
 5,000 records at a time with a one-second pause (`--pause`), so all India takes a
 few hours. Split it into a few nights with `--from` and `--to` if it would run past
-10:30. It writes after every week, so an interrupted run keeps what it
+10:45. It writes after every week, so an interrupted run keeps what it
 fetched; restart it with `--from`. The next cron run carries the backfilled
 weeks forward like any others. Format Python with
 `ruff format pipeline && ruff check --fix pipeline`.
