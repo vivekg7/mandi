@@ -141,9 +141,9 @@ barrier.
     weeks, plus "Same time last year" (52 weeks back, else 51 or 53) with the
     week it is from. Details in [data-format.md](data-format.md).
     `pipeline/backfill_weekly.py` can fill the past year from data.gov.in's
-    historical resource, but **has not been run against the live API** (it
-    needs the key and an Indian IP); until it is, the switch appears after two
-    months and the comparison after a year. Left out: how much higher or lower
+    historical resource, but **has only been run for one week so far**; until
+    the rest is, the switch appears after two months and the comparison after a
+    year. Left out: how much higher or lower
     the price is than last year (a weekly average against one day's price
     needs care to word honestly), weekly min and max (the modal alone keeps the
     file small), and any use outside the detail screen (search, widget,

@@ -1,8 +1,7 @@
 """Tests for backfill_weekly.py against a fake of the historical API.
 
-The fake answers the way other clients of resource 35985678-... document it:
-capitalised field names, ``Arrival_Date`` as dd/mm/yyyy, and ``filters[...]``
-query parameters. None of this has been checked against the live API.
+The fake answers the way resource 35985678-... does: capitalised field names,
+``Arrival_Date`` as dd/mm/yyyy, and ``filters[...]`` query parameters.
 """
 
 import datetime as dt

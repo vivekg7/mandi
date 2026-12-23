@@ -97,7 +97,9 @@ Up to 30 days of modal prices per series, for the trend lines.
 
 Each series' value list is aligned with `days`. `null` means no report that
 day. The history is built up by the pipeline itself, run by run. data.gov.in
-does not provide it, so it starts empty and fills over the first month.
+does not provide it, so it starts empty and fills over the first month. Days on
+which no run succeeded can be filled afterwards with
+`pipeline/backfill_daily.py` (README, "Filling days the pipeline missed").
 
 ## Commodity files, for search
 

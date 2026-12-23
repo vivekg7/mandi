@@ -187,23 +187,44 @@ python3 -m unittest discover -s pipeline        # normaliser and merge tests
 The sample key on data.gov.in's API page does not work here: it returns only 10
 records, which the pipeline rejects as an incomplete download.
 
+### Filling days the pipeline missed
+
+If every run of a day failed, that day is a hole in the 30-day chart.
+`pipeline/backfill_daily.py` fills it from the historical resource described
+below, by passing the missing prices through the pipeline's own merge. It never
+replaces a price that is there, and rerunning it is harmless. Run it between two
+cron runs, against a fresh copy of the `data` branch:
+
+```sh
+export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/mandi_deploy -o IdentitiesOnly=yes"
+set -a && . ~/.config/mandi/env && set +a
+git clone -q --depth 1 -b data git@github.com:vivekg7/mandi.git /tmp/mandi-data
+python3 pipeline/backfill_daily.py --out /tmp/mandi-data --from 2026-12-01 --to 2026-12-15
+cd /tmp/mandi-data && git add -A && git commit -q --amend --no-edit && git push -f origin data
+```
+
+If the branch is many days old, run it twice: first with `--to` set to the newest
+date in `index.json`, then for the days after that. Newer days move the 30-day
+window forward, and this order averages the oldest weeks from all their days
+before they leave it. The historical resource gets a day's reports by the next
+morning, so today can't be filled.
+
 ### Backfilling a year of weekly prices
 
 The weekly averages behind the one-year chart start empty. data.gov.in's
 _Variety-wise Daily Market Prices Data of Commodity_ (resource
 `35985678-0d79-46b4-9ed6-6f13308a1d24`) holds the same Agmarknet reports going
-back years, and other projects query it one day at a time with
-`filters[Arrival_Date]=dd/mm/yyyy`. `pipeline/backfill_weekly.py` does that and
-folds the days into `weekly/`.
+back years. `pipeline/backfill_weekly.py` asks for it one day at a time and folds
+the days into `weekly/`.
 
-**It has not been run against the live API yet.** It is tested against
-fixtures shaped like the responses those projects document; the API itself
-needs the key and an Indian IP, so the first real run is on the pipeline host.
-Check its counts before pushing. It only fills weeks that are empty, and only
-for series the published files already have, so a market or state spelled
-differently in the historical resource is counted as unmatched rather than
-added (map a state with `--rename-state Kerala=Keralam`). Rerunning it is
-harmless.
+**Only the week of 9 November 2026 has been backfilled so far**, not the whole
+year. The API needs the key and an Indian IP, so run it on the pipeline host, and
+check its counts before pushing. It only fills weeks that are empty, and only
+for series the published files already have. The two resources name series the
+same way, but about a quarter of the historical one's prices belong to series the
+daily one has not served; they are counted as unmatched rather than added. A state
+that is renamed upstream can be mapped with `--rename-state Kerala=Keralam`.
+Rerunning it is harmless.
 
 Run it between the 19:30 and 10:30 IST runs, so cron doesn't publish in the
 middle, against a fresh copy of the `data` branch:
@@ -220,8 +241,8 @@ cd /tmp/mandi-data && git add -A weekly && git commit -q --amend --no-edit && gi
 
 By default it covers the 60 weeks the pipeline keeps, up to the day before the
 30-day daily history starts, widened to whole weeks: about 400 days, each paged
-1,000 records at a time with a one-second pause (`--pause`), so all India takes
-hours. Split it into a few nights with `--from` and `--to` if it would run past
+5,000 records at a time with a one-second pause (`--pause`), so all India takes a
+few hours. Split it into a few nights with `--from` and `--to` if it would run past
 10:30. It writes after every week, so an interrupted run keeps what it
 fetched; restart it with `--from`. The next cron run carries the backfilled
 weeks forward like any others. Format Python with

@@ -9,12 +9,10 @@ back years, and its API takes a filter on the arrival date. This script asks for
 it one day at a time, averages each series' modal prices per Monday-to-Sunday
 week the same way the pipeline does, and writes them into ``weekly/``.
 
-**It has not been run against the live API.** The API needs a key and answers
-only from an Indian IP address, so it runs on the pipeline host. It is tested
-against fixtures shaped like the responses other projects document (field names
-``State``, ``Arrival_Date`` in ``dd/mm/yyyy``, ``Modal_Price``...). Because the
-filter's behaviour isn't documented, every record is checked against the day
-asked for, and records for any other day are dropped.
+The API needs a key and answers only from an Indian IP address, so it runs on the
+pipeline host. Because the filter's behaviour isn't documented, every record is
+checked against the day asked for, and records for any other day are dropped.
+(First run live for one week, in December 2026: the filter was exact.)
 
 What it changes, so it can be rerun safely:
 
@@ -59,6 +57,9 @@ import fetch_mandi as fm
 
 HISTORICAL_RESOURCE_ID = "35985678-0d79-46b4-9ed6-6f13308a1d24"
 HISTORICAL_API_URL = f"https://api.data.gov.in/resource/{HISTORICAL_RESOURCE_ID}"
+# A day is about 22,000 records. This resource serves 5,000 in about the time it
+# takes to serve 1,000, so a day needs 5 requests and not 23.
+HISTORICAL_PAGE_SIZE = 5000
 
 Weekly = dict[str, dict[tuple, dict[str, int]]]
 
@@ -68,7 +69,7 @@ def fetch_day(
     day: dt.date,
     states: list[str],
     fetch=fm.fetch_page,
-    page_size: int = fm.PAGE_SIZE,
+    page_size: int = HISTORICAL_PAGE_SIZE,
     pause: float = 0.0,
 ) -> list[dict]:
     """Every record reported on ``day``, for each of ``states`` or all of India."""
