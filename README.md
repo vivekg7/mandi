@@ -102,6 +102,7 @@ talks to data.gov.in:
 - `pipeline/publish.sh` runs from cron four times a day, at 10:30, 13:30, 16:30
   and 19:30 IST, when markets report. It runs the pipeline's tests, fetches the
   previous output from the `data` branch, runs the fetch and pushes the result.
+  `.github/workflows/check-data-age.yml` checks once a day that this is working.
 - `pipeline/fetch_mandi.py` (Python standard library only) pages through the whole
   dataset and normalises names, dates and prices. It merges the result with the
   previous run's files and writes compact JSON: an index, one file per state, a
@@ -138,6 +139,13 @@ after a few thousand rows. Now every page must report the same total, all its
 rows must arrive, and the total must still hold after the last page. If not, the
 run throws the download away and starts over five minutes later, up to six times.
 If it never gets a whole dataset it publishes nothing, and the last prices stay.
+
+**Why a check on the data's age:** a run that publishes nothing looks the same
+from outside as a quiet day, and nobody noticed for a week. The _Check data age_
+workflow fails, and GitHub emails the owner, when `index.json` is more than 24
+hours old. It runs on GitHub and not on the host so that it also notices a dead
+host. GitHub switches scheduled workflows off after 60 days without activity in a
+public repository; the Actions tab switches it back on.
 
 **Why history starts empty:** data.gov.in serves only the current day, so the
 pipeline builds history itself, run by run. Trend lines fill in over the first

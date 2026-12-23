@@ -1,0 +1,32 @@
+# Fails, which makes GitHub email the owner, when the published prices are more
+# than 24 hours old. It runs here and not on the pipeline host so that it also
+# notices when the host itself is down. It only reads the published index.
+#
+# The longest normal gap is about 15 hours, overnight. Upstream has
+# reports on Sundays too, so there is no weekly exception.
+name: Check data age
+
+on:
+  schedule:
+    - cron: "15 6 * * *" # 11:45 IST, after the morning run and its retries
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compare the published time with now
+        env:
+          INDEX: https://raw.githubusercontent.com/${{ github.repository }}/data/index.json
+        run: |
+          generated=$(curl -fsSL --retry 3 "$INDEX" | jq -r .generated)
+          age=$(( ($(date +%s) - $(date -d "$generated" +%s)) / 3600 ))
+          echo "Last published $generated, $age hours ago"
+          if [ "$age" -ge 24 ]; then
+            echo "::error::Prices were last published $age hours ago. Check ~/mandi-data.log on the pipeline host."
+            exit 1
+          fi
